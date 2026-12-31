@@ -124,11 +124,11 @@ const U=[
 <div class="xl-int"><b>Dificultad frecuente.</b> No se separa <i>haber</i> del participio: <i>*He ya comido</i> → <i>Ya he comido</i>.</div>`,
  q:['Esta mañana ___ al médico.|he ido|he iba|ido|ha ido yo|0|haber + participio.',
   '¿___ alguna vez paella?|Has comido|Has comida|Comiste alguna vez has|Has comer|0|Participio invariable.',
-  'Participio de «escribir»:|escribido|escrito|escribiendo|escrito|1|Irregular: escrito.',
+  'Participio de «escribir»:|escribido|escrito|escribiendo|escritado|1|Irregular: escrito.',
   'Nosotros todavía no ___ la película.|hemos visto|hemos vido|habemos visto|hemos veído|0|ver → visto.',
   '¿Dónde ___ (tú) las llaves?|has puesto|has ponido|has puestas|has poner|0|poner → puesto.',
   'Elige el orden correcto:|He ya terminado.|Ya he terminado.|He terminado ya ya.|Ya terminado he.|1|No se separa la forma compuesta.',
-  'Participio de «abrir»:|abrido|abierto|abrido|abriendo|1|Irregular.',
+  'Participio de «abrir»:|abrido|abierto|abiertado|abriendo|1|Irregular.',
   'En gran parte de América, «Hoy he comido» suele decirse…|Hoy comí.|Hoy como.|Hoy comía.|Hoy comeré.|0|Preferencia por el indefinido.']},
 {id:'es-a2-2',lvl:'A2',t:'Pretérito indefinido (perfecto simple)',sub:'Verbo',h:7,pre:['es-a1-4'],ref:[PRO,CVC],
  teoria:`<table class="oe-table"><tr><th></th><th>-ar (hablar)</th><th>-er / -ir (comer, vivir)</th></tr>
