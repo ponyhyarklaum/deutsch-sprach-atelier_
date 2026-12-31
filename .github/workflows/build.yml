@@ -36,3 +36,4 @@ jobs:
           files: |
             dist/deutsch-atelier.html
             dist/deutsch-atelier-scorm12.zip
+            dist/deutsch-atelier-web.zip
