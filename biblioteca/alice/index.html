@@ -1,0 +1,5520 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alice im Wunderland · A2</title>
+<link rel="stylesheet" href="../../css/fonts.css">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#d9c7a0;--paper:#f3e8cc;--ink:#3a2915;--acc:#7a4a22;--line:#b39a6e;--soft:#eadcb8;--ok:#d6dfb8;--bad:#e6c2b0;--img:none;--imgbg:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17110b;--paper:#2a2016;--ink:#e6d3b0;--acc:#cf9c5c;--line:#6b5233;--soft:#3a2d1f;--ok:#2f3a22;--bad:#4d2b20;--img:none;--imgbg:#efe4c6}}
+:root[data-theme="dark"]{--bg:#17110b;--paper:#2a2016;--ink:#e6d3b0;--acc:#cf9c5c;--line:#6b5233;--soft:#3a2d1f;--ok:#2f3a22;--bad:#4d2b20;--img:none;--imgbg:#efe4c6}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg) radial-gradient(ellipse at center,transparent 40%,rgba(60,35,10,.35));color:var(--ink);font:18px/1.65 "IM Fell English",Georgia,"Palatino Linotype",serif;min-height:100vh}
+#book{max-width:740px;margin:18px auto;background:var(--paper);border:4px double var(--acc);box-shadow:0 6px 24px rgba(40,20,0,.4);padding:30px 34px;position:relative}
+#book::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
+@media(max-width:560px){#book{margin:8px;padding:22px 16px}body{font-size:17px}.text p{text-align:left;hyphens:manual}}
+.c{text-align:center}.sc{font-family:"IM Fell English",Georgia,serif;letter-spacing:.14em}
+.orn{display:block;margin:10px auto;width:220px;max-width:80%;color:var(--acc)}
+h1{font:400 2.4rem/1.1 "IM Fell English",Georgia,serif;margin:.2em 0;color:var(--acc);text-align:center}
+h2{font:400 1.7rem/1.2 "IM Fell English",Georgia,serif;font-style:italic;text-align:center;margin:.1em 0}
+h2.sec{font-size:1.35rem;margin-top:8px}
+.k{font-size:.95rem;text-align:center}
+.text p{margin:.6em 0;text-align:justify;hyphens:auto}
+.text p.first::first-letter{float:left;font:400 3.6em/.8 "IM Fell English",Georgia,serif;padding:.07em .1em 0 0;color:var(--acc)}
+figure{margin:18px auto;text-align:center;break-inside:avoid}
+figure img{max-width:100%;max-height:520px;height:auto;filter:var(--img);background:var(--imgbg);padding:6px}
+figure.front img{max-height:none;width:88%}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.gal img{max-height:260px}
+figcaption{font-style:italic;font-size:.92rem;margin-top:4px}
+figcaption small{display:block;font-style:normal;font-size:.68rem;letter-spacing:.12em;opacity:.7;font-family:"IM Fell English",Georgia,serif}
+.w{border-bottom:1px dotted var(--acc);cursor:help;position:relative;outline:none}
+.w:hover::after,.w:focus::after{content:attr(data-es);position:absolute;left:50%;bottom:120%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font:400 .78rem/1.3 Georgia,serif;font-style:italic;padding:4px 8px;white-space:nowrap;z-index:5;border-radius:3px;pointer-events:none}
+.before{border:1px solid var(--line);background:var(--soft);padding:8px 14px;margin:14px 0;font-size:.95rem}
+.before b{font-family:"IM Fell English",Georgia,serif;letter-spacing:.08em;color:var(--acc);font-weight:400}
+.hint{font-size:.8rem;text-align:center;font-style:italic;opacity:.8}
+table.gl{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0}
+table.gl td{padding:3px 6px;border-bottom:1px dotted var(--line);vertical-align:top}
+table.gl td:first-child{font-weight:700;white-space:nowrap}
+table.gl td.t{font-style:italic;opacity:.75;white-space:nowrap;width:3.2em}
+table.gl tr:nth-child(odd){background:color-mix(in srgb,var(--soft) 55%,transparent)}
+@media(max-width:560px){table.gl td:first-child{white-space:normal}}
+.toc a{display:flex;gap:6px;cursor:pointer;margin:7px 0;text-decoration:none;color:inherit;align-items:baseline}
+.toc a:hover{color:var(--acc)}.toc i{flex:1;border-bottom:1px dotted var(--ink);transform:translateY(-6px);min-width:12px}
+.toc .rn{min-width:6.6em;font-size:.8rem;white-space:nowrap}.toc .tt{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:560px){.toc .rn{min-width:5.4em;font-size:.72rem}.toc .tt{font-size:.75rem}}
+h3{font:400 1rem "IM Fell English",Georgia,serif;letter-spacing:.1em;color:var(--acc);margin:24px 0 4px;border-bottom:1px solid var(--line)}
+.tip{font-size:.92rem;font-style:italic;border-left:3px solid var(--acc);padding:2px 10px;margin:6px 0}
+ol{padding-left:1.5em;margin:6px 0}li{margin:9px 0}
+select,input{font:inherit;font-size:.95em;padding:1px 5px;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;max-width:100%}
+select option{background:var(--paper);color:var(--ink)}
+.wide select{display:block;margin-top:3px;width:100%}
+.ok{background:var(--ok)!important}.bad{background:var(--bad)!important}
+button{font:inherit;font-variant:small-caps;letter-spacing:.06em;border:1px solid var(--acc);background:transparent;color:var(--acc);padding:3px 14px;cursor:pointer}
+button:hover:not(:disabled){background:var(--acc);color:var(--paper)}button:disabled{opacity:.35}
+.res{margin-left:10px;font-style:italic}
+.cr{overflow-x:auto}.row{display:flex;align-items:center;margin:3px 0;white-space:nowrap}
+.row .n{width:1.6em;flex:none}.row input{width:1.9em;height:1.9em;text-align:center;padding:0;text-transform:uppercase;border:1px solid var(--ink);margin-right:2px;flex:none}
+.row input.k{border:2px solid var(--acc);background:var(--soft)}
+.clue{font-size:.88rem;margin:8px 0 0 1.6em}
+.bib{padding-left:1.2em;font-size:.95rem}
+.pg{display:flex;justify-content:space-between;gap:6px;margin-top:28px;flex-wrap:wrap}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;user-select:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"▸";color:var(--acc);font-size:.9em;transition:transform .2s}
+details.fold[open]>summary::before{transform:rotate(90deg)}
+details.fold>summary .cnt{font-size:.75rem;font-style:italic;opacity:.7}
+details.fold>summary:hover h2,details.fold>summary:hover h4{color:var(--acc)}
+details.lt>summary{justify-content:flex-start;border-bottom:1px solid var(--line);margin-top:10px}
+details.lt>summary h4{border:0;margin:4px 0 2px}
+textarea.free{width:100%;font:inherit;font-size:.95rem;color:var(--ink);border:1px solid var(--line);padding:4px 8px;margin-top:6px;background:transparent repeating-linear-gradient(transparent,transparent 1.6em,var(--line) 1.6em,var(--line) calc(1.6em + 1px));line-height:1.6em;resize:vertical}
+.s3note{font-size:.88rem;text-align:center;font-style:italic;margin:0 0 6px}
+.tok,.opt,.cat,.chip,.qo,.pl,.pr{display:inline-block;border:1px solid var(--acc);padding:2px 9px;margin:3px;cursor:pointer;border-radius:3px;background:var(--paper);user-select:none;line-height:1.4}
+.tok:hover,.opt:hover,.cat:hover,.chip:hover,.qo:hover,.pl:hover,.pr:hover,.mv:hover{background:var(--soft)}
+.x3 .sel{background:var(--acc)!important;color:var(--paper)!important}
+.ord{margin:8px 0;padding:6px 8px;border-bottom:1px dotted var(--line)}
+.ans{display:inline-block;min-width:9em;min-height:1.9em;border-bottom:1px solid var(--ink);vertical-align:bottom}
+.ans .tok{background:var(--soft)}.pool{margin-top:4px;min-height:1.9em}
+table.g3 input{width:100%}
+.dlg{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.dlg .st{padding:6px 10px;border-radius:10px;max-width:88%}
+.dlg .them{background:var(--soft);align-self:flex-start}.dlg .me{background:var(--ok);align-self:flex-end}
+.dlg .choice:not(.solved){align-self:flex-end;border:1px dashed var(--acc)}
+.dlg .opt{display:block}.hid{display:none!important}.dres,.qinfo{font-style:italic;font-size:.9rem}
+.row3{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dotted var(--line);padding:5px 4px;flex-wrap:wrap}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:8px 0}
+.pl,.pr{display:block;margin:6px 0;position:relative;padding-left:2em}
+.pl[data-n]::before,.pr[data-n]::before{content:attr(data-n);position:absolute;left:4px;top:50%;transform:translateY(-50%);width:1.3em;height:1.3em;line-height:1.3em;text-align:center;border-radius:50%;background:var(--acc);color:var(--paper);font-size:.8rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.card{border:1px solid var(--line);padding:8px;text-align:center;background:var(--soft)}
+.card b{font:400 1.5rem "IM Fell English",Georgia,serif;color:var(--acc)}
+.bank{border:1px dashed var(--acc);padding:6px;margin:8px 0;text-align:center}
+.btext{line-height:2.2}.gap{display:inline-block;min-width:4.8em;min-height:1.3em;border-bottom:1px solid var(--ink);cursor:pointer;text-align:center;padding:0 4px;vertical-align:bottom}
+.gap.sel{background:var(--soft)!important;color:var(--ink)!important;outline:2px solid var(--acc)}
+.qbar{height:6px;background:var(--line);margin:8px 0}.qbar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.qq{font-size:1.08rem;margin:10px 0}.qo{display:block;margin:6px 0}
+.tiles span{display:inline-block;width:1.8em;height:1.8em;line-height:1.8em;text-align:center;border:1px solid var(--acc);margin:2px;font-family:"IM Fell English",Georgia,serif;background:var(--soft)}
+.clue2{font-size:.9rem;margin:2px 0}
+.seq{padding-left:1.6em}.seq li{display:flex;gap:6px;align-items:center;padding:4px;border-bottom:1px dotted var(--line)}
+.seq .mv{cursor:pointer;color:var(--acc);padding:0 5px;border:1px solid var(--line);flex:none;user-select:none}
+.sp{cursor:pointer;border-bottom:1px dotted transparent;padding:0 1px}.sp:hover{border-bottom-color:var(--acc)}
+.sp.hit{text-decoration:underline wavy var(--acc)}
+.chk3{padding-left:0}.chk3 li{list-style:none;margin:3px 0}.chk3 li::before{content:"☐ "}.chk3 li.on{color:var(--acc)}.chk3 li.on::before{content:"☑ "}
+.wc{font-size:.85rem;text-align:right;font-style:italic}
+.qprint{display:none}
+@media(max-width:560px){.pairs{grid-template-columns:1fr}.cards{gap:4px}.card{padding:4px;font-size:.8rem}.card b{font-size:1.2rem}}
+.foldbar{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.az input{width:100%;border:1px solid var(--line);padding:6px 10px;background:var(--paper);margin:8px 0}
+.az h4{font:400 1.3rem "IM Fell English",Georgia,serif;color:var(--acc);margin:16px 0 2px;border-bottom:1px solid var(--line)}
+.az .ch{font-size:.72rem;opacity:.7;white-space:nowrap}
+.letters{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-family:"IM Fell English",Georgia,serif}
+.letters a{color:var(--acc);text-decoration:none;padding:0 4px;cursor:pointer}
+.vuelta{display:block;max-width:740px;margin:14px auto -6px;padding:6px 12px;color:var(--ink);font-size:1rem}
+@media print{.vuelta{display:none}}
+</style></head><body><a class="vuelta" href="../../index.html#/de/cuentos/-/n%3AA2">‹ Bibliothek</a><div id="book"></div>
+<script>
+const CH=[
+{
+"title": "Lewis Carroll und seine Werke",
+"body": [
+"„Lewis Carroll“ ist nicht der echte Name des Autors. Er hieß Charles Dodgson und wurde am 27. Januar 1832 in Daresbury in England geboren. Sein Vater war Pfarrer. Charles hatte zehn Geschwister: sieben Schwestern und drei Brüder. Das Pfarrhaus hatte viele Zimmer: ein Wohnzimmer, eine Küche, ein Kinderzimmer und ein Arbeitszimmer. Im Wohnzimmer spielten die Kinder Theater, im Garten spielten sie Spiele.",
+"Charles war ein guter Schüler. Er studierte Mathematik in Oxford und blieb dort viele Jahre. Er war Lehrer an der Universität, aber auch Fotograf und Schriftsteller. Er hatte ein Schlafzimmer im College und ein kleines Fotostudio auf dem Dach. Er schrieb Bücher über Mathematik, und er erfand Rätsel und Geschichten.",
+"Am 4. Juli 1862 machte er einen Ausflug auf der Themse. Mit ihm waren drei Mädchen: Alice Liddell und ihre zwei Schwestern. Es war ein heißer Tag, und die Mädchen waren müde. Charles erzählte von einem Mädchen, das in ein Kaninchenloch fiel. Alice bat ihn: „Schreib die Geschichte auf!“ Drei Jahre später, 1865, erschien das Buch. John Tenniel machte die Bilder.",
+"Das Buch hatte großen Erfolg. 1871 schrieb Carroll den zweiten Teil. Charles Dodgson starb 1898 in Guildford. Er war 65 Jahre alt. Heute haben Millionen Menschen das Buch gelesen, und man hat es in mehr als 170 Sprachen übersetzt. Und morgen? Die Leser werden Alice weiter lieben, und Kinder werden weiter in das Kaninchenloch fallen."
+],
+"gl": [
+[
+"der Name",
+"n.",
+"nombre",
+"pl. die Namen"
+],
+[
+"echt",
+"adj.",
+"verdadero/a, auténtico/a"
+],
+[
+"heißen",
+"v.",
+"llamarse",
+"hieß – hat geheißen",
+"hieß"
+],
+[
+"geboren werden",
+"v.",
+"nacer",
+"wurde geboren – ist geboren worden",
+"geboren"
+],
+[
+"der Vater",
+"n.",
+"padre",
+"pl. die Väter"
+],
+[
+"der Pfarrer",
+"n.",
+"pastor, párroco",
+"pl. die Pfarrer"
+],
+[
+"die Geschwister",
+"n.",
+"hermanos (hermanos y hermanas)",
+"nur Plural"
+],
+[
+"die Schwester",
+"n.",
+"hermana",
+"pl. die Schwestern"
+],
+[
+"der Bruder",
+"n.",
+"hermano",
+"pl. die Brüder",
+"Brüder"
+],
+[
+"das Pfarrhaus",
+"n.",
+"casa parroquial",
+"pl. die Pfarrhäuser"
+],
+[
+"das Zimmer",
+"n.",
+"habitación, cuarto",
+"pl. die Zimmer"
+],
+[
+"das Wohnzimmer",
+"n.",
+"sala, salón",
+"pl. die Wohnzimmer"
+],
+[
+"die Küche",
+"n.",
+"cocina",
+"pl. die Küchen"
+],
+[
+"das Kinderzimmer",
+"n.",
+"cuarto de los niños",
+"pl. die Kinderzimmer"
+],
+[
+"das Arbeitszimmer",
+"n.",
+"estudio, despacho",
+"pl. die Arbeitszimmer"
+],
+[
+"spielen",
+"v.",
+"jugar; actuar",
+"",
+"spielten"
+],
+[
+"das Theater",
+"n.",
+"teatro"
+],
+[
+"der Schüler",
+"n.",
+"alumno, estudiante (de colegio)",
+"pl. die Schüler"
+],
+[
+"studieren",
+"v.",
+"estudiar (en la universidad)",
+"",
+"studierte"
+],
+[
+"bleiben",
+"v.",
+"quedarse, permanecer",
+"blieb – ist geblieben",
+"blieb"
+],
+[
+"das Jahr",
+"n.",
+"año",
+"pl. die Jahre"
+],
+[
+"der Lehrer",
+"n.",
+"profesor, maestro",
+"pl. die Lehrer"
+],
+[
+"der Fotograf",
+"n.",
+"fotógrafo",
+"pl. die Fotografen"
+],
+[
+"der Schriftsteller",
+"n.",
+"escritor",
+"pl. die Schriftsteller"
+],
+[
+"das Schlafzimmer",
+"n.",
+"dormitorio",
+"pl. die Schlafzimmer"
+],
+[
+"das Dach",
+"n.",
+"tejado, techo",
+"pl. die Dächer"
+],
+[
+"schreiben",
+"v.",
+"escribir",
+"schrieb – hat geschrieben",
+"schrieb"
+],
+[
+"erfinden",
+"v.",
+"inventar",
+"erfand – hat erfunden",
+"erfand"
+],
+[
+"das Rätsel",
+"n.",
+"acertijo, adivinanza",
+"pl. die Rätsel"
+],
+[
+"die Geschichte",
+"n.",
+"historia, cuento",
+"pl. die Geschichten"
+],
+[
+"der Ausflug",
+"n.",
+"excursión, paseo",
+"pl. die Ausflüge"
+],
+[
+"heiß",
+"adj.",
+"caluroso/a, caliente"
+],
+[
+"müde",
+"adj.",
+"cansado/a"
+],
+[
+"erzählen",
+"v.",
+"contar, narrar",
+"",
+"erzählte"
+],
+[
+"das Kaninchenloch",
+"n.",
+"madriguera de conejo",
+"pl. die Kaninchenlöcher"
+],
+[
+"fallen",
+"v.",
+"caer",
+"fiel – ist gefallen",
+"fiel"
+],
+[
+"bitten",
+"v.",
+"pedir",
+"bat – hat gebeten",
+"bat"
+],
+[
+"aufschreiben",
+"v.",
+"anotar, poner por escrito",
+"schrieb auf – hat aufgeschrieben",
+"Schreib"
+],
+[
+"erscheinen",
+"v.",
+"publicarse, aparecer",
+"erschien – ist erschienen",
+"erschien"
+],
+[
+"der Erfolg",
+"n.",
+"éxito",
+"pl. die Erfolge"
+],
+[
+"der Teil",
+"n.",
+"parte",
+"pl. die Teile"
+],
+[
+"sterben",
+"v.",
+"morir",
+"starb – ist gestorben",
+"starb"
+],
+[
+"die Sprache",
+"n.",
+"idioma, lengua",
+"pl. die Sprachen"
+],
+[
+"übersetzen",
+"v.",
+"traducir",
+"",
+"übersetzt"
+],
+[
+"der Leser",
+"n.",
+"lector",
+"pl. die Leser"
+],
+[
+"lieben",
+"v.",
+"amar, querer"
+],
+[
+"morgen",
+"adv.",
+"mañana"
+]
+],
+"ex": [
+{
+"h": "Textverständnis · R oder F?",
+"q": [
+[
+"„Lewis Carroll“ ist sein echter Name.",
+"F",
+[
+"R",
+"F"
+]
+],
+[
+"Sein Vater war Pfarrer.",
+"R",
+[
+"R",
+"F"
+]
+],
+[
+"Charles hatte drei Schwestern.",
+"F",
+[
+"R",
+"F"
+]
+],
+[
+"Er studierte Mathematik in Oxford.",
+"R",
+[
+"R",
+"F"
+]
+],
+[
+"John Tenniel schrieb das Buch.",
+"F",
+[
+"R",
+"F"
+]
+]
+]
+},
+{
+"h": "Grammatik · Präteritum von sein und haben",
+"tip": "ich war / hatte · du warst / hattest · er war / hatte · wir waren / hatten · ihr wart / hattet",
+"q": [
+[
+"Charles ___ ein guter Schüler.",
+"war"
+],
+[
+"Das Haus ___ viele Zimmer.",
+"hatte"
+],
+[
+"Die Mädchen ___ müde.",
+"waren"
+],
+[
+"Die Geschwister ___ viel Spaß.",
+"hatten"
+],
+[
+"Der Vater ___ Pfarrer.",
+"war"
+]
+]
+},
+{
+"h": "Grammatik · Präteritum (regelmäßig und unregelmäßig)",
+"q": [
+[
+"(studieren) Er ___ Mathematik.",
+"studierte"
+],
+[
+"(schreiben) Er ___ Bücher.",
+"schrieb"
+],
+[
+"(erzählen) Er ___ eine Geschichte.",
+"erzählte"
+],
+[
+"(sterben) Er ___ 1898.",
+"starb"
+],
+[
+"(erscheinen) Das Buch ___ 1865.",
+"erschien"
+]
+]
+},
+{
+"h": "Grammatik · Perfekt",
+"tip": "haben/sein + Partizip II: Er hat Fotos gemacht. · Sie sind nach Hause gelaufen.",
+"q": [
+[
+"Er ___ viele Fotos gemacht.",
+"hat",
+[
+"hat",
+"ist"
+]
+],
+[
+"Die Kinder ___ nach Hause gelaufen.",
+"sind",
+[
+"haben",
+"sind"
+]
+],
+[
+"Alice hat eine Geschichte ___. (hören)",
+"gehört",
+[
+"gehört",
+"gehören",
+"hörte"
+]
+],
+[
+"Tenniel hat die Bilder ___. (zeichnen)",
+"gezeichnet",
+[
+"gezeichnet",
+"zeichnete",
+"gezeichnen"
+]
+],
+[
+"Carroll ist nach Guildford ___. (fahren)",
+"gefahren",
+[
+"gefahren",
+"gefahrt",
+"fahren"
+]
+]
+]
+},
+{
+"h": "Grammatik · Futur (werden + Infinitiv)",
+"tip": "ich werde · du wirst · er wird · wir werden · ihr werdet · sie werden",
+"q": [
+[
+"Die Leser ___ Alice lieben.",
+"werden"
+],
+[
+"Ich ___ das Buch lesen.",
+"werde"
+],
+[
+"Du ___ viel lernen.",
+"wirst"
+],
+[
+"Er ___ bald ein Buch schreiben.",
+"wird"
+],
+[
+"Wir ___ ein Quiz machen.",
+"werden"
+]
+]
+},
+{
+"h": "Wortschatz · Räume: Wo?",
+"q": [
+[
+"Wo kocht man?",
+"Küche",
+[
+"Küche",
+"Schlafzimmer",
+"Arbeitszimmer",
+"Wohnzimmer",
+"Kinderzimmer"
+]
+],
+[
+"Wo schläft man?",
+"Schlafzimmer",
+[
+"Küche",
+"Schlafzimmer",
+"Arbeitszimmer",
+"Wohnzimmer",
+"Kinderzimmer"
+]
+],
+[
+"Wo arbeitet Charles?",
+"Arbeitszimmer",
+[
+"Küche",
+"Schlafzimmer",
+"Arbeitszimmer",
+"Wohnzimmer",
+"Kinderzimmer"
+]
+],
+[
+"Wo sitzt die Familie am Abend?",
+"Wohnzimmer",
+[
+"Küche",
+"Schlafzimmer",
+"Arbeitszimmer",
+"Wohnzimmer",
+"Kinderzimmer"
+]
+],
+[
+"Wo spielen die Kinder?",
+"Kinderzimmer",
+[
+"Küche",
+"Schlafzimmer",
+"Arbeitszimmer",
+"Wohnzimmer",
+"Kinderzimmer"
+]
+]
+]
+},
+{
+"h": "Bibliographie · Jahreszahlen",
+"q": [
+[
+"<i>Alice im Wunderland</i> erschien im Jahr ___.",
+"1865",
+[
+"1832",
+"1865",
+"1871",
+"1898"
+]
+],
+[
+"<i>Alice hinter den Spiegeln</i> erschien im Jahr ___.",
+"1871",
+[
+"1832",
+"1865",
+"1871",
+"1898"
+]
+],
+[
+"Charles wurde im Jahr ___ geboren.",
+"1832",
+[
+"1832",
+"1865",
+"1871",
+"1898"
+]
+],
+[
+"Er starb im Jahr ___.",
+"1898",
+[
+"1832",
+"1865",
+"1871",
+"1898"
+]
+]
+]
+},
+{
+"h": "Wortschatz · Kreuzworträtsel (Lösungswort)",
+"cross": [
+[
+"Charles hatte sieben Schwestern und drei ...",
+"BRÜDER",
+0
+],
+[
+"Man geht an die Universität, um zu ...",
+"STUDIEREN",
+2
+],
+[
+"Hier kocht die Mutter.",
+"KÜCHE",
+2
+],
+[
+"Ein Pfarrhaus ist ein großes ...",
+"HAUS",
+0
+]
+],
+"sol": "BUCH"
+}
+],
+"pre": 1,
+"bib": [
+"<i>Alice im Wunderland</i> (1865) · Illustrationen: John Tenniel",
+"<i>Alice hinter den Spiegeln</i> (1871)",
+"<i>Die Jagd nach dem Snark</i> (1876) · ein langes Gedicht",
+"<i>Sylvie und Bruno</i> (1889) · ein Roman"
+]
+},
+{
+"title": "Im Kaninchenbau",
+"body": [
+"Alice sitzt am Fluss neben ihrer Schwester. Es ist heiß und sie ist müde. Plötzlich läuft ein weißes Kaninchen an ihr vorbei. Es hat eine Uhr in der Hand und ruft: „Oh je, ich komme zu spät!“",
+{
+"img": 2,
+"cap": "„Oh je, ich komme zu spät!“"
+},
+"Alice steht auf und läuft hinter dem Kaninchen her. Das Kaninchen springt in ein großes Loch unter der Hecke. Alice springt auch in das Loch. Sie fällt und fällt, in einen tiefen Brunnen. An den Wänden hängen Bilder und stehen Regale. Dann landet sie auf trockenen Blättern.",
+"Vor ihr ist ein langer Gang. Alle Türen sind zu. Auf dem Glastisch liegt ein kleiner goldener Schlüssel. Hinter einem Vorhang findet Alice eine winzige Tür. Der Schlüssel passt! Aber Alice ist zu groß. Da steht eine Flasche auf dem Tisch: „Trink mich!“ Alice trinkt und wird ganz klein.",
+{
+"img": 3,
+"cap": "Hinter dem Vorhang findet Alice eine kleine Tür."
+},
+{
+"img": 4,
+"cap": "„Trink mich!“"
+}
+],
+"gl": [
+[
+"sitzen",
+"v.",
+"estar sentado/a",
+"saß – hat gesessen"
+],
+[
+"der Fluss",
+"n.",
+"río",
+"pl. die Flüsse"
+],
+[
+"neben",
+"präp.",
+"al lado de (+ Dativ / Akkusativ)"
+],
+[
+"plötzlich",
+"adv.",
+"de repente"
+],
+[
+"laufen",
+"v.",
+"correr",
+"lief – ist gelaufen",
+"läuft"
+],
+[
+"weiß",
+"adj.",
+"blanco/a"
+],
+[
+"das Kaninchen",
+"n.",
+"conejo",
+"pl. die Kaninchen"
+],
+[
+"vorbei",
+"adv.",
+"por delante, pasando"
+],
+[
+"die Uhr",
+"n.",
+"reloj",
+"pl. die Uhren"
+],
+[
+"die Hand",
+"n.",
+"mano",
+"pl. die Hände"
+],
+[
+"rufen",
+"v.",
+"gritar, llamar",
+"rief – hat gerufen"
+],
+[
+"zu spät",
+"phr.",
+"demasiado tarde"
+],
+[
+"aufstehen",
+"v.",
+"levantarse",
+"stand auf – ist aufgestanden",
+"steht auf"
+],
+[
+"hinter",
+"präp.",
+"detrás de (+ Dativ / Akkusativ)"
+],
+[
+"springen",
+"v.",
+"saltar",
+"sprang – ist gesprungen"
+],
+[
+"das Loch",
+"n.",
+"agujero, hoyo",
+"pl. die Löcher"
+],
+[
+"die Hecke",
+"n.",
+"seto",
+"pl. die Hecken"
+],
+[
+"fallen",
+"v.",
+"caer",
+"fiel – ist gefallen",
+"fällt"
+],
+[
+"tief",
+"adj.",
+"profundo/a"
+],
+[
+"der Brunnen",
+"n.",
+"pozo",
+"pl. die Brunnen"
+],
+[
+"die Wand",
+"n.",
+"pared",
+"pl. die Wände",
+"Wänden"
+],
+[
+"hängen",
+"v.",
+"estar colgado/a, colgar"
+],
+[
+"das Bild",
+"n.",
+"cuadro, imagen",
+"pl. die Bilder"
+],
+[
+"das Regal",
+"n.",
+"estante, estantería",
+"pl. die Regale"
+],
+[
+"landen",
+"v.",
+"aterrizar, caer"
+],
+[
+"trocken",
+"adj.",
+"seco/a"
+],
+[
+"das Blatt",
+"n.",
+"hoja",
+"pl. die Blätter",
+"Blättern"
+],
+[
+"der Gang",
+"n.",
+"pasillo",
+"pl. die Gänge"
+],
+[
+"die Tür",
+"n.",
+"puerta",
+"pl. die Türen"
+],
+[
+"der Glastisch",
+"n.",
+"mesa de cristal",
+"pl. die Glastische"
+],
+[
+"golden",
+"adj.",
+"dorado/a, de oro"
+],
+[
+"der Schlüssel",
+"n.",
+"llave",
+"pl. die Schlüssel"
+],
+[
+"der Vorhang",
+"n.",
+"cortina",
+"pl. die Vorhänge"
+],
+[
+"finden",
+"v.",
+"encontrar",
+"fand – hat gefunden"
+],
+[
+"winzig",
+"adj.",
+"diminuto/a"
+],
+[
+"passen",
+"v.",
+"encajar, quedar bien",
+"",
+"passt"
+],
+[
+"groß",
+"adj.",
+"grande"
+],
+[
+"die Flasche",
+"n.",
+"botella",
+"pl. die Flaschen"
+],
+[
+"trinken",
+"v.",
+"beber",
+"trank – hat getrunken",
+"Trink"
+],
+[
+"werden",
+"v.",
+"volverse, convertirse en",
+"wurde – ist geworden",
+"wird"
+],
+[
+"klein",
+"adj.",
+"pequeño/a"
+],
+[
+"weil",
+"konj.",
+"porque (Nebensatz, Verb am Ende)"
+],
+[
+"dass",
+"konj.",
+"que (sagen/denken, dass …)"
+],
+[
+"wenn",
+"konj.",
+"si; cuando (repetido o futuro)"
+],
+[
+"als",
+"konj.",
+"cuando (una vez en el pasado); que (en comparaciones)"
+],
+[
+"würde",
+"v.",
+"-ría (Konjunktiv II de werden: ich würde gehen = yo iría)"
+],
+[
+"wäre",
+"v.",
+"sería / estaría (Konjunktiv II de sein)"
+],
+[
+"hätte",
+"v.",
+"tendría (Konjunktiv II de haben)"
+],
+[
+"könnte",
+"v.",
+"podría (Konjunktiv II de können)"
+],
+[
+"möchte",
+"v.",
+"quisiera, me gustaría"
+]
+],
+"ex": [
+{
+"h": "Textverständnis · R oder F?",
+"q": [
+[
+"Alice sitzt am Fluss.",
+"R",
+[
+"R",
+"F"
+]
+],
+[
+"Das Kaninchen hat eine Uhr.",
+"R",
+[
+"R",
+"F"
+]
+],
+[
+"Alice bleibt bei ihrer Schwester.",
+"F",
+[
+"R",
+"F"
+]
+],
+[
+"Der Schlüssel liegt auf dem Glastisch.",
+"R",
+[
+"R",
+"F"
+]
+],
+[
+"Nach dem Trinken wird Alice groß.",
+"F",
+[
+"R",
+"F"
+]
+]
+]
+},
+{
+"h": "Grammatik · Wechselpräpositionen: Wo? (Dativ) oder Wohin? (Akkusativ)",
+"tip": "Wo? → Dativ (auf dem Tisch). Wohin? → Akkusativ (auf den Tisch). Präpositionen: an, auf, hinter, in, neben, über, unter, vor, zwischen.",
+"q": [
+[
+"Alice sitzt ___ Baum.",
+"unter dem",
+[
+"unter dem",
+"unter den"
+]
+],
+[
+"Sie springt ___ Loch.",
+"in das",
+[
+"in dem",
+"in das"
+]
+],
+[
+"Der Schlüssel liegt ___ Tisch.",
+"auf dem",
+[
+"auf dem",
+"auf den"
+]
+],
+[
+"Sie läuft ___ Garten.",
+"in den",
+[
+"in dem",
+"in den"
+]
+],
+[
+"Das Bild hängt ___ Wand.",
+"an der",
+[
+"an der",
+"an die"
+]
+]
+]
+},
+{
+"h": "Grammatik · Adjektivdeklination",
+"tip": "ein weißes Kaninchen (Nom. n.) · eine kleine Tür (Akk. f.) · den goldenen Schlüssel (Akk. m.) · der kleinen Flasche (Dat. f.)",
+"q": [
+[
+"Da läuft ein ___ Kaninchen. (weiß)",
+"weißes",
+[
+"weiße",
+"weißes",
+"weißen"
+]
+],
+[
+"Alice sieht eine ___ Tür. (klein)",
+"kleine",
+[
+"kleine",
+"kleinen",
+"kleines"
+]
+],
+[
+"Sie nimmt den ___ Schlüssel. (golden)",
+"goldenen",
+[
+"goldene",
+"goldenen",
+"goldenes"
+]
+],
+[
+"Sie trinkt aus der ___ Flasche. (klein)",
+"kleinen",
+[
+"kleine",
+"kleinen",
+"kleiner"
+]
+]
+]
+},
+{
+"h": "Grammatik · Imperativ (schreibe die richtige Form)",
+"tip": "du: Komm! Trink! Nimm! Sei! · ihr: Kommt! Wartet! Seid!",
+"q": [
+[
+"(kommen, du) ___ zurück, Kaninchen!",
+"Komm"
+],
+[
+"(trinken, du) ___ mich!",
+"Trink"
+],
+[
+"(nehmen, du) ___ den Schlüssel!",
+"Nimm"
+],
+[
+"(warten, ihr) ___ hier!",
+"Wartet"
+],
+[
+"(sein, du) ___ nicht traurig!",
+"Sei"
+]
+]
+},
+{
+"h": "Wortschatz · Kreuzworträtsel (Lösungswort in der roten Spalte)",
+"cross": [
+[
+"Darauf liegt der goldene Schlüssel.",
+"TISCH",
+0
+],
+[
+"Damit öffnet Alice die Tür.",
+"SCHLÜSSEL",
+4
+],
+[
+"Alice fällt in einen tiefen ...",
+"BRUNNEN",
+1
+]
+],
+"sol": "TÜR"
+},
+{
+"type": "order",
+"h": "Satzbau-Puzzle · Nebensätze (das Verb steht am Ende!)",
+"tip": "<b>weil</b> = Grund (Warum?) · <b>dass</b> = Inhalt (sagen, denken, glauben, dass …) · <b>wenn</b> = Bedingung oder „immer wenn“ · <b>als</b> = ein Mal in der Vergangenheit · Im Nebensatz steht das Verb <b>am Ende</b>!<br>Klicke die Wörter in der richtigen Reihenfolge an. Noch einmal klicken = zurück.",
+"s3": 1,
+"items": [
+{
+"pre": "Alice ist traurig,",
+"t": [
+"weil",
+"sie",
+"zu groß",
+"ist"
+],
+"post": "."
+},
+{
+"pre": "Alice glaubt,",
+"t": [
+"dass",
+"der Garten",
+"wunderschön",
+"ist"
+],
+"post": "."
+},
+{
+"t": [
+"Als",
+"Alice",
+"das Kaninchen",
+"sah,"
+],
+"post": " stand sie auf."
+},
+{
+"pre": "Sie wird ganz klein,",
+"t": [
+"wenn",
+"sie",
+"aus der Flasche",
+"trinkt"
+],
+"post": "."
+},
+{
+"t": [
+"Wenn",
+"ich",
+"den Schlüssel",
+"hätte,"
+],
+"post": " könnte ich die Tür öffnen."
+}
+]
+}
+]
+},
+{
+"title": "Die Tränenpfütze",
+"body": [
+"Alice isst den kleinen Kuchen und wird riesig. Sie weint so viel, dass neben ihr eine große Pfütze liegt. Das Kaninchen kommt und lässt den Fächer fallen. Alice nimmt den Fächer, wird wieder klein und fällt in ihre Tränen!",
+{
+"img": 5,
+"cap": "Alice wird riesig."
+},
+{
+"img": 6,
+"cap": "Das Kaninchen läuft schnell weg."
+},
+{
+"img": 7,
+"cap": "Platsch! Alice fällt ins Wasser."
+},
+"Im Wasser schwimmt eine Maus. „Entschuldigung, wo ist der Ausgang?“, fragt Alice. Die Maus antwortet: „Schwimm geradeaus, dann biege nach links ab. Geh am Ufer entlang und dann nach rechts. Vor dem großen Baum ist der Garten. Aber bitte, sprich nicht von Katzen!“",
+{
+"img": 8,
+"cap": "Alice und die Maus in der Tränenpfütze."
+},
+"Alice hat ihre Katze Dinah sehr lieb und erzählt trotzdem von ihr. Die nasse Maus hat Angst und schwimmt schnell weg. Nun ist Alice wieder allein."
+],
+"gl": [
+[
+"essen",
+"v.",
+"comer",
+"aß – hat gegessen",
+"isst"
+],
+[
+"der Kuchen",
+"n.",
+"pastel, torta",
+"pl. die Kuchen"
+],
+[
+"riesig",
+"adj.",
+"gigante, enorme"
+],
+[
+"weinen",
+"v.",
+"llorar"
+],
+[
+"die Pfütze",
+"n.",
+"charco",
+"pl. die Pfützen"
+],
+[
+"liegen",
+"v.",
+"estar (tumbado/a), encontrarse",
+"lag – hat gelegen"
+],
+[
+"fallen lassen",
+"v.",
+"dejar caer",
+"ließ fallen – hat fallen lassen",
+"lässt"
+],
+[
+"der Fächer",
+"n.",
+"abanico",
+"pl. die Fächer"
+],
+[
+"nehmen",
+"v.",
+"tomar, coger",
+"nahm – hat genommen",
+"nimmt"
+],
+[
+"die Träne",
+"n.",
+"lágrima",
+"pl. die Tränen"
+],
+[
+"schwimmen",
+"v.",
+"nadar",
+"schwamm – ist geschwommen",
+"Schwimm"
+],
+[
+"die Maus",
+"n.",
+"ratón",
+"pl. die Mäuse"
+],
+[
+"Entschuldigung!",
+"phr.",
+"¡perdón!, ¡disculpe!",
+"",
+"Entschuldigung"
+],
+[
+"der Ausgang",
+"n.",
+"salida",
+"pl. die Ausgänge"
+],
+[
+"fragen",
+"v.",
+"preguntar"
+],
+[
+"antworten",
+"v.",
+"responder"
+],
+[
+"geradeaus",
+"adv.",
+"todo recto, derecho"
+],
+[
+"abbiegen",
+"v.",
+"girar, doblar",
+"bog ab – ist abgebogen",
+"biege"
+],
+[
+"nach links",
+"phr.",
+"a la izquierda"
+],
+[
+"entlang",
+"präp.",
+"a lo largo de"
+],
+[
+"das Ufer",
+"n.",
+"orilla",
+"pl. die Ufer"
+],
+[
+"nach rechts",
+"phr.",
+"a la derecha"
+],
+[
+"der Baum",
+"n.",
+"árbol",
+"pl. die Bäume"
+],
+[
+"der Garten",
+"n.",
+"jardín",
+"pl. die Gärten"
+],
+[
+"sprechen",
+"v.",
+"hablar",
+"sprach – hat gesprochen",
+"sprich"
+],
+[
+"die Katze",
+"n.",
+"gato/a",
+"pl. die Katzen"
+],
+[
+"lieb haben",
+"v.",
+"querer (a alguien)",
+"",
+"lieb"
+],
+[
+"trotzdem",
+"adv.",
+"aun así, sin embargo"
+],
+[
+"nass",
+"adj.",
+"mojado/a"
+],
+[
+"Angst haben",
+"phr.",
+"tener miedo",
+"",
+"Angst"
+],
+[
+"schnell",
+"adv.",
+"rápido, rápidamente"
+],
+[
+"weg",
+"adv.",
+"fuera, lejos (wegschwimmen: alejarse nadando)"
+],
+[
+"allein",
+"adj.",
+"solo/a"
+]
+],
+"ex": [
+{
+"h": "Textverständnis · Wegbeschreibung",
+"tip": "geradeaus · nach links / nach rechts · am Ufer entlang · vor dem Baum · Biege ... ab!",
+"q": [
+[
+"Wohin schwimmt Alice zuerst?",
+"geradeaus",
+[
+"geradeaus",
+"nach links",
+"nach rechts"
+]
+],
+[
+"Und dann?",
+"nach links",
+[
+"geradeaus",
+"nach links",
+"nach rechts"
+]
+],
+[
+"Am Ufer geht sie ...",
+"entlang, dann rechts",
+[
+"entlang, dann rechts",
+"zurück",
+"nach oben"
+]
+],
+[
+"Wo ist der Garten?",
+"vor dem Baum",
+[
+"vor dem Baum",
+"hinter der Maus",
+"unter dem Wasser"
+]
+]
+]
+},
+{
+"h": "Grammatik · Wechselpräpositionen",
+"q": [
+[
+"Die Maus schwimmt ___ Pfütze.",
+"in der",
+[
+"in der",
+"in die"
+]
+],
+[
+"Alice fällt ___ Tränen.",
+"in die",
+[
+"in der",
+"in die"
+]
+],
+[
+"Der Fächer liegt ___ Boden.",
+"auf dem",
+[
+"auf dem",
+"auf den"
+]
+],
+[
+"Alice legt den Fächer ___ Tisch.",
+"auf den",
+[
+"auf dem",
+"auf den"
+]
+],
+[
+"Die Pfütze liegt ___ Alice.",
+"neben",
+[
+"neben",
+"nach"
+]
+]
+]
+},
+{
+"h": "Grammatik · Adjektivdeklination",
+"q": [
+[
+"Alice sieht die ___ Maus. (nass)",
+"nasse",
+[
+"nasse",
+"nassen",
+"nasser"
+]
+],
+[
+"Sie isst einen ___ Kuchen. (klein)",
+"kleinen",
+[
+"kleine",
+"kleinen",
+"kleiner"
+]
+],
+[
+"Da ist eine ___ Pfütze. (groß)",
+"große",
+[
+"große",
+"großen",
+"großes"
+]
+],
+[
+"Sie spricht mit der ___ Maus. (ängstlich)",
+"ängstlichen",
+[
+"ängstliche",
+"ängstlichen",
+"ängstlicher"
+]
+]
+]
+},
+{
+"h": "Grammatik · Imperativ (du / ihr / Sie)",
+"tip": "Sie: Gehen Sie! · du: Schwimm! Sprich! (e→i) · ihr: Schwimmt!",
+"q": [
+[
+"(gehen, Sie) ___ geradeaus!",
+"Gehen Sie"
+],
+[
+"(biegen, du) ___ links ab!",
+"Biege"
+],
+[
+"(sprechen, du) ___ nicht von Katzen!",
+"Sprich"
+],
+[
+"(schwimmen, ihr) ___ schnell!",
+"Schwimmt"
+],
+[
+"(sein, ihr) ___ leise!",
+"Seid"
+]
+]
+},
+{
+"h": "Wortschatz · Kreuzworträtsel (Lösungswort)",
+"cross": [
+[
+"Alice kann im Wasser ...",
+"SCHWIMMEN",
+3
+],
+[
+"Alice weint viele ...",
+"TRÄNEN",
+4
+],
+[
+"Nicht links, nicht rechts, sondern ...",
+"GERADEAUS",
+0
+]
+],
+"sol": "WEG"
+},
+{
+"type": "grid",
+"h": "Komparativ-Treppe · Positiv → Komparativ → Superlativ",
+"tip": "Komparativ: Adjektiv + <b>-er</b> (oft mit Umlaut: groß → größer, lang → länger) · Superlativ: <b>am -sten</b> / der, die, das <b>-ste</b> · unregelmäßig: gut → besser → am besten, viel → mehr → am meisten, gern → lieber → am liebsten · Vergleich: <b>als</b> (größer als) / <b>so … wie</b>",
+"s3": 1,
+"head": [
+"Positiv",
+"Komparativ",
+"Superlativ"
+],
+"rows": [
+[
+"groß",
+"größer",
+"am größten|größten"
+],
+[
+"klein",
+"kleiner",
+"am kleinsten|kleinsten"
+],
+[
+"tief",
+"tiefer",
+"am tiefsten|tiefsten"
+],
+[
+"schnell",
+"schneller",
+"am schnellsten|schnellsten"
+],
+[
+"gut",
+"besser",
+"am besten|besten"
+],
+[
+"viel",
+"mehr",
+"am meisten|meisten"
+]
+]
+}
+]
+},
+{
+"title": "Das Wettrennen und die lange Geschichte",
+"body": [
+"Am Ufer sind alle nass und schlecht gelaunt. „Wie werden wir wieder trocken?“, fragt Alice. Der Dodo hat eine Idee: „Wir machen ein Wettrennen!“ Er zeichnet einen Kreis auf den Boden. „Lauft los, wann ihr wollt!“ Alle laufen im Kreis, ohne Start und ohne Ziel.",
+{
+"img": 9,
+"cap": "Die Maus erzählt ihre lange Geschichte."
+},
+"Nach einer halben Stunde ruft der Dodo: „Stopp! Alle haben gewonnen, und alle bekommen einen Preis!“ Alice gibt jedem ein Bonbon aus ihrer Tasche. Sie selbst bekommt einen Fingerhut. Dann erzählt die Maus eine lange, traurige Geschichte. Aber Alice spricht von ihrer Katze Dinah, und die Tiere gehen schnell nach Hause. Alice ist wieder allein.",
+{
+"img": 10,
+"cap": "Der Dodo gibt Alice den Fingerhut."
+}
+],
+"gl": [
+[
+"das Wettrennen",
+"n.",
+"carrera (competición)",
+"pl. die Wettrennen"
+],
+[
+"schlecht gelaunt",
+"adj.",
+"de mal humor"
+],
+[
+"trocken werden",
+"v.",
+"secarse",
+"wurde trocken – ist trocken geworden",
+"trocken"
+],
+[
+"der Dodo",
+"n.",
+"dodo (ave extinta)",
+"pl. die Dodos"
+],
+[
+"die Idee",
+"n.",
+"idea",
+"pl. die Ideen"
+],
+[
+"zeichnen",
+"v.",
+"dibujar"
+],
+[
+"der Kreis",
+"n.",
+"círculo",
+"pl. die Kreise"
+],
+[
+"der Boden",
+"n.",
+"suelo",
+"pl. die Böden"
+],
+[
+"loslaufen",
+"v.",
+"echar a correr",
+"lief los – ist losgelaufen",
+"Lauft los"
+],
+[
+"wollen",
+"v.",
+"querer",
+"wollte – hat gewollt",
+"wollt"
+],
+[
+"ohne",
+"präp.",
+"sin (+ Akkusativ)"
+],
+[
+"das Ziel",
+"n.",
+"meta, objetivo",
+"pl. die Ziele"
+],
+[
+"halb",
+"adj.",
+"medio/a"
+],
+[
+"die Stunde",
+"n.",
+"hora",
+"pl. die Stunden"
+],
+[
+"gewinnen",
+"v.",
+"ganar",
+"gewann – hat gewonnen",
+"gewonnen"
+],
+[
+"bekommen",
+"v.",
+"recibir",
+"bekam – hat bekommen"
+],
+[
+"der Preis",
+"n.",
+"premio; precio",
+"pl. die Preise"
+],
+[
+"jeder",
+"pron.",
+"cada uno",
+"",
+"jedem"
+],
+[
+"das Bonbon",
+"n.",
+"caramelo",
+"pl. die Bonbons"
+],
+[
+"die Tasche",
+"n.",
+"bolsillo; bolso",
+"pl. die Taschen"
+],
+[
+"selbst",
+"pron.",
+"mismo/a"
+],
+[
+"der Fingerhut",
+"n.",
+"dedal",
+"pl. die Fingerhüte"
+],
+[
+"lang",
+"adj.",
+"largo/a"
+],
+[
+"traurig",
+"adj.",
+"triste"
+],
+[
+"die Geschichte",
+"n.",
+"historia, cuento",
+"pl. die Geschichten"
+],
+[
+"das Tier",
+"n.",
+"animal",
+"pl. die Tiere"
+],
+[
+"nach Hause",
+"phr.",
+"a casa"
+],
+[
+"allein",
+"adj.",
+"solo/a"
+],
+[
+"kosten",
+"v.",
+"costar"
+],
+[
+"teuer",
+"adj.",
+"caro/a"
+],
+[
+"billig",
+"adj.",
+"barato/a"
+],
+[
+"das Angebot",
+"n.",
+"oferta",
+"pl. die Angebote"
+],
+[
+"der Rabatt",
+"n.",
+"descuento",
+"pl. die Rabatte"
+],
+[
+"bezahlen",
+"v.",
+"pagar"
+],
+[
+"feilschen",
+"v.",
+"regatear"
+],
+[
+"der Markt",
+"n.",
+"mercado",
+"pl. die Märkte"
+]
+],
+"ex": [
+{
+"h": "Textverständnis · R oder F?",
+"q": [
+[
+"Die Tiere sind nach dem Schwimmen trocken.",
+"F",
+[
+"R",
+"F"
+]
+],
+[
+"Der Dodo sagt: „Alle haben gewonnen!“",
+"R",
+[
+"R",
+"F"
+]
+],
+[
+"Alice bekommt einen Fingerhut als Preis.",
+"R",
+[
+"R",
+"F"
+]
+]
+]
+},
+{
+"h": "Grammatik · Wechselpräpositionen",
+"tip": "Wo? → Dativ · Wohin? → Akkusativ",
+"q": [
+[
+"Die Tiere sitzen ___ Kreis.",
+"in einem",
+[
+"in einem",
+"in einen"
+]
+],
+[
+"Alice greift ___ Tasche.",
+"in die",
+[
+"in der",
+"in die"
+]
+],
+[
+"Alle stehen ___ Ufer.",
+"am",
+[
+"am",
+"ans"
+]
+],
+[
+"Die Vögel gehen ___ Hause.",
+"nach",
+[
+"zu",
+"nach"
+]
+]
+]
+},
+{
+"h": "Grammatik · Imperativ",
+"tip": "du: Komm! Nimm! Sei! · ihr: Kommt! Seid! · Sie: Kommen Sie!",
+"q": [
+[
+"(laufen, ihr) ___ im Kreis!",
+"Lauft"
+],
+[
+"(sitzen, ihr) ___ still!",
+"Sitzt"
+],
+[
+"(geben, du) ___ mir einen Preis!",
+"Gib"
+],
+[
+"(bleiben, ihr) ___ hier!",
+"Bleibt"
+]
+]
+},
+{
+"type": "dialog",
+"h": "Feilsch-Dialog · Bonbons auf dem Markt der Tiere",
+"tip": "Handel und Verhandlungen: <i>Was kostet …? · Das ist zu teuer! · Geht es billiger? (feilschen) · Ich mache Ihnen ein Angebot. · Bekomme ich einen Rabatt? · Ich nehme es, weil …</i><br>Wähle Alices beste Antwort – dann antwortet der Dodo.",
+"s3": 1,
+"steps": [
+{
+"who": "Dodo",
+"say": "„Guten Tag! Möchten Sie Bonbons für das Wettrennen kaufen?“"
+},
+{
+"opts": [
+"„Ja, gern. Was kostet ein Bonbon?“",
+"„Ja, gern. Wie alt ist ein Bonbon?“",
+"„Nein, ich kaufe ein Bonbon.“"
+],
+"a": 0
+},
+{
+"who": "Dodo",
+"say": "„Ein Bonbon kostet einen Euro.“"
+},
+{
+"opts": [
+"„Das ist zu teuer! Geht es billiger?“",
+"„Das ist zu billig! Geht es teurer?“",
+"„Das ist teuer, weil ich ein Bonbon.“"
+],
+"a": 0
+},
+{
+"who": "Dodo",
+"say": "„Hmm … Ich mache Ihnen ein Angebot: drei Bonbons für zwei Euro.“"
+},
+{
+"opts": [
+"„Gut! Ich nehme sechs, weil alle Tiere einen Preis bekommen.“",
+"„Gut! Ich nehme sechs, weil alle Tiere bekommen einen Preis.“",
+"„Gut! Ich nehme sechs, dass alle Tiere einen Preis bekommen.“"
+],
+"a": 0
+},
+{
+"who": "Dodo",
+"say": "„Wunderbar! Das macht vier Euro.“"
+},
+{
+"opts": [
+"„Könnte ich mit Karte bezahlen?“",
+"„Könnte ich mit Karte bezahlt?“",
+"„Hätte ich mit Karte bezahlen?“"
+],
+"a": 0
+},
+{
+"who": "Dodo",
+"say": "„Natürlich! Vielen Dank und viel Glück beim Wettrennen!“"
+}
+]
+}
+]
+},
+{
+"title": "Das Kaninchen schickt den kleinen Bill",
+"body": [
+"Das Weiße Kaninchen sucht seine Handschuhe und seinen Fächer. Es sieht Alice und ruft: „Mary Ann! Lauf nach Hause und hol meine Handschuhe!“ Alice läuft zum Haus des Kaninchens und geht die Treppe hinauf. Im Zimmer steht eine Flasche neben dem Spiegel. Alice trinkt und wird riesig: Ihr Kopf stößt an die Decke, ein Arm ist im Fenster und ein Fuß im Kamin.",
+{
+"img": 11,
+"cap": "Alice ist viel zu groß für das Haus."
+},
+{
+"img": 12,
+"cap": "Das Kaninchen fällt in ein kleines Gurken-Glashaus."
+},
+"Draußen rufen die Tiere: „Bill, geh durch den Schornstein!“ Alice tritt zu, und Bill fliegt hoch in die Luft. Dann werfen die Tiere Steinchen, die zu kleinen Kuchen werden. Alice isst einen Kuchen, wird klein und läuft in den Wald. Im Wald trifft sie einen riesigen Hund.",
+{
+"img": 13,
+"cap": "Bill fliegt hoch in die Luft!"
+},
+{
+"img": 14,
+"cap": "Alice und der riesige Hund."
+}
+],
+"gl": [
+[
+"schicken",
+"v.",
+"enviar, mandar"
+],
+[
+"suchen",
+"v.",
+"buscar"
+],
+[
+"der Handschuh",
+"n.",
+"guante",
+"pl. die Handschuhe"
+],
+[
+"holen",
+"v.",
+"ir a buscar, traer",
+"",
+"hol"
+],
+[
+"das Haus",
+"n.",
+"casa",
+"pl. die Häuser"
+],
+[
+"die Treppe",
+"n.",
+"escalera",
+"pl. die Treppen"
+],
+[
+"hinauf",
+"adv.",
+"hacia arriba"
+],
+[
+"stehen",
+"v.",
+"estar (de pie, colocado)",
+"stand – hat gestanden"
+],
+[
+"die Flasche",
+"n.",
+"botella",
+"pl. die Flaschen"
+],
+[
+"der Spiegel",
+"n.",
+"espejo",
+"pl. die Spiegel"
+],
+[
+"der Kopf",
+"n.",
+"cabeza",
+"pl. die Köpfe"
+],
+[
+"stoßen an",
+"v.",
+"chocar contra",
+"stieß – hat gestoßen",
+"stößt"
+],
+[
+"die Decke",
+"n.",
+"techo (interior); manta",
+"pl. die Decken"
+],
+[
+"der Arm",
+"n.",
+"brazo",
+"pl. die Arme"
+],
+[
+"das Fenster",
+"n.",
+"ventana",
+"pl. die Fenster"
+],
+[
+"der Fuß",
+"n.",
+"pie",
+"pl. die Füße"
+],
+[
+"der Kamin",
+"n.",
+"chimenea (hogar)",
+"pl. die Kamine"
+],
+[
+"draußen",
+"adv.",
+"afuera"
+],
+[
+"der Schornstein",
+"n.",
+"chimenea (conducto)",
+"pl. die Schornsteine"
+],
+[
+"zutreten",
+"v.",
+"dar una patada",
+"trat zu – hat zugetreten",
+"tritt zu"
+],
+[
+"fliegen",
+"v.",
+"volar",
+"flog – ist geflogen"
+],
+[
+"die Luft",
+"n.",
+"aire"
+],
+[
+"werfen",
+"v.",
+"lanzar, tirar",
+"warf – hat geworfen"
+],
+[
+"das Steinchen",
+"n.",
+"piedrita",
+"pl. die Steinchen"
+],
+[
+"der Wald",
+"n.",
+"bosque",
+"pl. die Wälder"
+],
+[
+"treffen",
+"v.",
+"encontrarse con",
+"traf – hat getroffen",
+"trifft"
+],
+[
+"der Hund",
+"n.",
+"perro",
+"pl. die Hunde"
+],
+[
+"riesig",
+"adj.",
+"gigante, enorme"
+]
+],
+"ex": [
+{
+"h": "Textverständnis · R oder F?",
+"q": [
+[
+"Das Kaninchen hält Alice für Mary Ann.",
+"R",
+[
+"R",
+"F"
+]
+],
+[
+"Alice bleibt im Haus klein.",
+"F",
+[
+"R",
+"F"
+]
+],
+[
+"Aus den Steinchen werden Kuchen.",
+"R",
+[
+"R",
+"F"
+]
+]
+]
+},
+{
+"h": "Grammatik · Wechselpräpositionen",
+"tip": "Wo? → Dativ · Wohin? → Akkusativ",
+"q": [
+[
+"Die Flasche steht ___ Spiegel.",
+"neben dem",
+[
+"neben dem",
+"neben den"
+]
+],
+[
+"Alice stößt mit dem Kopf ___ Decke.",
+"an die",
+[
+"an der",
+"an die"
+]
+],
+[
+"Ein Arm ist ___ Fenster.",
+"im",
+[
+"im",
+"ins"
+]
+],
+[
+"Alice läuft ___ Wald.",
+"in den",
+[
+"in dem",
+"in den"
+]
+]
+]
+},
+{
+"h": "Grammatik · Adjektivdeklination",
+"q": [
+[
+"Das Kaninchen sucht seine ___ Handschuhe.",
+"weißen",
+[
+"weiße",
+"weißen",
+"weißer",
+"weißes"
+]
+],
+[
+"Alice findet ein ___ Zimmer.",
+"kleines",
+[
+"kleine",
+"kleinen",
+"kleiner",
+"kleines"
+]
+],
+[
+"Sie isst einen ___ Kuchen.",
+"kleinen",
+[
+"kleine",
+"kleinen",
+"kleiner",
+"kleines"
+]
+]
+]
+},
+{
+"h": "Grammatik · Imperativ",
+"tip": "du: Komm! Nimm! Sei! · ihr: Kommt! Seid! · Sie: Kommen Sie!",
+"q": [
+[
+"(laufen, du) ___ nach Hause!",
+"Lauf"
+],
+[
+"(holen, du) ___ meine Handschuhe!",
+"Hol"
+],
+[
+"(gehen, du) ___ durch den Schornstein!",
+"Geh"
+],
+[
+"(kommen, Sie) ___ schnell!",
+"Kommen Sie"
+]
+]
+},
+{
+"type": "sort",
+"h": "Höflich oder direkt? · Konjunktiv II oder Imperativ",
+"tip": "Konjunktiv II für Wünsche, Höflichkeit und Irreales: <b>würde</b> + Infinitiv · <b>wäre</b> (sein) · <b>hätte</b> (haben) · <b>könnte</b> (können) · <b>möchte</b> (mögen). Ich wäre gern … / Ich hätte gern … / Könnten Sie …?<br>Ordne jeden Satz zu.",
+"s3": 1,
+"cats": [
+"höflich (Konjunktiv II)",
+"direkt (Imperativ)"
+],
+"items": [
+[
+"Könnten Sie mir bitte die Handschuhe bringen?",
+0
+],
+[
+"Hol meine Handschuhe!",
+1
+],
+[
+"Würdest du bitte in den Schornstein klettern?",
+0
+],
+[
+"Bill, geh durch den Schornstein!",
+1
+],
+[
+"Ich hätte gern meinen Fächer zurück.",
+0
+],
+[
+"Werft die Steinchen ins Fenster!",
+1
+],
+[
+"Wären Sie so nett und öffnen die Tür?",
+0
+]
+]
+}
+]
+},
+{
+"title": "Ratschläge einer Raupe",
+"body": [
+"Alice trifft eine blaue Raupe. Sie sitzt auf einem großen Pilz und raucht eine lange Pfeife. „Wer bist du?“, fragt die Raupe. „Ich weiß es nicht“, sagt Alice, „heute Morgen war ich Alice, aber jetzt ändere ich mich so oft!“ „Erkläre dich!“, sagt die Raupe unfreundlich. Dann sagt sie: „Iss vom Pilz! Eine Seite macht dich groß, die andere macht dich klein.“",
+{
+"img": 15,
+"cap": "„Wer bist du?“"
+},
+"Dann soll Alice ein Gedicht aufsagen: „Ihr seid alt, Vater William“. Im Gedicht steht ein alter Mann auf dem Kopf, macht einen Purzelbaum und balanciert einen Aal auf der Nase. Aber Alice sagt alle Wörter falsch!",
+{
+"imgs": [
+16,
+17,
+18,
+19
+],
+"cap": "„Ihr seid alt, Vater William …“ – vier Bilder aus dem Gedicht."
+},
+"Alice bricht zwei Stücke ab und isst. Auf einmal wird ihr Hals sehr lang, und eine Taube ruft: „Schlange!“ Mit den beiden Stücken wird Alice wieder normal. Vor ihr steht ein kleines Haus."
+],
+"gl": [
+[
+"der Ratschlag",
+"n.",
+"consejo",
+"pl. die Ratschläge",
+"Ratschläge"
+],
+[
+"blau",
+"adj.",
+"azul"
+],
+[
+"die Raupe",
+"n.",
+"oruga",
+"pl. die Raupen"
+],
+[
+"der Pilz",
+"n.",
+"hongo, seta",
+"pl. die Pilze"
+],
+[
+"rauchen",
+"v.",
+"fumar"
+],
+[
+"die Pfeife",
+"n.",
+"pipa",
+"pl. die Pfeifen"
+],
+[
+"wissen",
+"v.",
+"saber",
+"wusste – hat gewusst",
+"weiß"
+],
+[
+"heute Morgen",
+"phr.",
+"esta mañana"
+],
+[
+"sich ändern",
+"v.",
+"cambiar",
+"",
+"ändere"
+],
+[
+"oft",
+"adv.",
+"a menudo"
+],
+[
+"erklären",
+"v.",
+"explicar",
+"",
+"Erkläre"
+],
+[
+"unfreundlich",
+"adj.",
+"antipático/a, poco amable"
+],
+[
+"die Seite",
+"n.",
+"lado",
+"pl. die Seiten"
+],
+[
+"das Gedicht",
+"n.",
+"poema",
+"pl. die Gedichte"
+],
+[
+"aufsagen",
+"v.",
+"recitar"
+],
+[
+"alt",
+"adj.",
+"viejo/a"
+],
+[
+"der Purzelbaum",
+"n.",
+"voltereta",
+"pl. die Purzelbäume"
+],
+[
+"balancieren",
+"v.",
+"mantener en equilibrio"
+],
+[
+"der Aal",
+"n.",
+"anguila",
+"pl. die Aale"
+],
+[
+"die Nase",
+"n.",
+"nariz",
+"pl. die Nasen"
+],
+[
+"das Wort",
+"n.",
+"palabra",
+"pl. die Wörter"
+],
+[
+"falsch",
+"adj.",
+"equivocado/a, incorrecto/a"
+],
+[
+"abbrechen",
+"v.",
+"partir, romper (un pedazo)",
+"brach ab – hat abgebrochen",
+"bricht"
+],
+[
+"das Stück",
+"n.",
+"pedazo, trozo",
+"pl. die Stücke"
+],
+[
+"auf einmal",
+"phr.",
+"de repente"
+],
+[
+"der Hals",
+"n.",
+"cuello",
+"pl. die Hälse"
+],
+[
+"die Taube",
+"n.",
+"paloma",
+"pl. die Tauben"
+],
+[
+"die Schlange",
+"n.",
+"serpiente",
+"pl. die Schlangen"
+],
+[
+"beide",
+"pron.",
+"ambos/as",
+"",
+"beiden"
+],
+[
+"normal",
+"adj.",
+"normal"
+],
+[
+"der Beruf",
+"n.",
+"profesión",
+"pl. die Berufe"
+],
+[
+"der Schmetterling",
+"n.",
+"mariposa",
+"pl. die Schmetterlinge"
+],
+[
+"der Wunsch",
+"n.",
+"deseo",
+"pl. die Wünsche"
+],
+[
+"gefährlich",
+"adj.",
+"peligroso/a"
+]
+],
+"ex": [
+{
+"h": "Textverständnis · R oder F?",
+"q": [
+[
+"Die Raupe sitzt auf einem Pilz.",
+"R",
+[
+"R",
+"F"
+]
+],
+[
+"Die Raupe ist sehr freundlich.",
+"F",
+[
+"R",
+"F"
+]
+],
+[
+"Alices Hals wird kurz.",
+"F",
+[
+"R",
+"F"
+]
+]
+]
+},
+{
+"h": "Grammatik · Wechselpräpositionen",
+"tip": "Wo? → Dativ · Wohin? → Akkusativ",
+"q": [
+[
+"Die Raupe sitzt ___ Pilz.",
+"auf dem",
+[
+"auf dem",
+"auf den"
+]
+],
+[
+"Die Taube fliegt Alice ___ Gesicht.",
+"ins",
+[
+"im",
+"ins"
+]
+],
+[
+"Alices Kopf ist ___ den Bäumen.",
+"über",
+[
+"über",
+"nach"
+]
+]
+]
+},
+{
+"h": "Grammatik · Adjektivdeklination",
+"q": [
+[
+"Die ___ Raupe raucht eine Pfeife.",
+"blaue",
+[
+"blaue",
+"blauen",
+"blauer",
+"blaues"
+]
+],
+[
+"Sie raucht eine ___ Pfeife.",
+"lange",
+[
+"lange",
+"langen",
+"langer",
+"langes"
+]
+],
+[
+"Alice hat einen ___ Hals.",
+"langen",
+[
+"lange",
+"langen",
+"langer",
+"langes"
+]
+]
+]
+},
+{
+"h": "Grammatik · Imperativ",
+"tip": "du: Komm! Nimm! Sei! · ihr: Kommt! Seid! · Sie: Kommen Sie!",
+"q": [
+[
+"(erklären, du) ___ dich!",
+"Erkläre"
+],
+[
+"(essen, du) ___ vom Pilz!",
+"Iss"
+],
+[
+"(sprechen, du) ___ lauter!",
+"Sprich"
+],
+[
+"(sein, du) ___ nicht so grob!",
+"Sei"
+]
+]
+},
+{
+"type": "pair",
+"h": "Wunsch-Paare · Wenn ich … wäre, würde ich …",
+"tip": "Klicke links einen Satzanfang und dann rechts das passende Ende.<br>Konjunktiv II für Wünsche, Höflichkeit und Irreales: <b>würde</b> + Infinitiv · <b>wäre</b> (sein) · <b>hätte</b> (haben) · <b>könnte</b> (können) · <b>möchte</b> (mögen). Ich wäre gern … / Ich hätte gern … / Könnten Sie …?",
+"s3": 1,
+"pairs": [
+[
+"Wenn ich größer wäre,",
+"könnte ich durch die kleine Tür gehen."
+],
+[
+"Wenn die Raupe ein Schmetterling wäre,",
+"würde sie über den Wald fliegen."
+],
+[
+"Wenn ich mehr Geld hätte,",
+"würde ich ein Haus am Meer kaufen."
+],
+[
+"Ich wäre gern Lehrerin,",
+"weil ich gern mit Kindern arbeite."
+],
+[
+"Alice hätte gern einen normalen Hals,",
+"weil ihr Hals jetzt zu lang ist."
+]
+]
+}
+]
+},
+{
+"title": "Schwein und Pfeffer",
+"body": [
+"Alice kommt zum Haus der Herzogin. Vor der Tür stehen zwei Diener, einer wie ein Fisch, einer wie ein Frosch. Alice geht hinein. In der Küche ist alles voller Rauch. Die Köchin macht Suppe mit viel Pfeffer, und alle niesen, nur die Köchin und eine Katze nicht. Die Katze grinst.",
+{
+"img": 20,
+"cap": "Der Fisch-Diener und der Frosch-Diener."
+},
+{
+"img": 21,
+"cap": "Die Küche der Herzogin."
+},
+"Die Herzogin wirft Alice das Baby zu und geht Krocket spielen. Plötzlich wird das Baby ein Schwein! Alice lässt es im Wald laufen. Auf einem Ast sitzt die Cheshire-Katze. „Dort links wohnt der Hutmacher, dort rechts der Märzhase“, sagt sie. „Beide sind verrückt. Wir sind alle verrückt hier!“ Dann verschwindet die Katze langsam, und nur ihr Grinsen bleibt in der Luft.",
+{
+"img": 22,
+"cap": "Das Baby wird ein Schwein."
+},
+{
+"img": 23,
+"cap": "„Wir sind alle verrückt hier!“"
+},
+{
+"img": 24,
+"cap": "Nur das Grinsen bleibt in der Luft."
+}
+],
+"gl": [
+[
+"die Herzogin",
+"n.",
+"duquesa",
+"pl. die Herzoginnen"
+],
+[
+"der Diener",
+"n.",
+"criado, lacayo",
+"pl. die Diener"
+],
+[
+"der Fisch",
+"n.",
+"pez; pescado",
+"pl. die Fische"
+],
+[
+"der Frosch",
+"n.",
+"rana",
+"pl. die Frösche"
+],
+[
+"hineingehen",
+"v.",
+"entrar",
+"ging hinein – ist hineingegangen",
+"geht hinein"
+],
+[
+"voller",
+"adj.",
+"lleno/a de"
+],
+[
+"der Rauch",
+"n.",
+"humo"
+],
+[
+"die Köchin",
+"n.",
+"cocinera",
+"pl. die Köchinnen"
+],
+[
+"die Suppe",
+"n.",
+"sopa",
+"pl. die Suppen"
+],
+[
+"der Pfeffer",
+"n.",
+"pimienta"
+],
+[
+"niesen",
+"v.",
+"estornudar"
+],
+[
+"grinsen",
+"v.",
+"sonreír de oreja a oreja"
+],
+[
+"zuwerfen",
+"v.",
+"lanzar (a alguien)",
+"warf zu – hat zugeworfen",
+"wirft"
+],
+[
+"das Baby",
+"n.",
+"bebé",
+"pl. die Babys"
+],
+[
+"das Krocket",
+"n.",
+"cróquet (juego)"
+],
+[
+"das Schwein",
+"n.",
+"cerdo",
+"pl. die Schweine"
+],
+[
+"lassen",
+"v.",
+"dejar",
+"ließ – hat gelassen",
+"lässt"
+],
+[
+"der Ast",
+"n.",
+"rama",
+"pl. die Äste"
+],
+[
+"links",
+"adv.",
+"a la izquierda"
+],
+[
+"wohnen",
+"v.",
+"vivir, residir"
+],
+[
+"der Hutmacher",
+"n.",
+"sombrerero",
+"pl. die Hutmacher"
+],
+[
+"rechts",
+"adv.",
+"a la derecha"
+],
+[
+"der Märzhase",
+"n.",
+"Liebre de Marzo"
+],
+[
+"verrückt",
+"adj.",
+"loco/a"
+],
+[
+"verschwinden",
+"v.",
+"desaparecer",
+"verschwand – ist verschwunden"
+],
+[
+"langsam",
+"adv.",
+"despacio, lentamente"
+],
+[
+"das Grinsen",
+"n.",
+"sonrisa de oreja a oreja"
+],
+[
+"bleiben",
+"v.",
+"quedarse, permanecer",
+"blieb – ist geblieben"
+],
+[
+"vergleichen",
+"v.",
+"comparar",
+"verglich – hat verglichen"
+],
+[
+"scharf",
+"adj.",
+"picante; afilado/a"
+],
+[
+"mild",
+"adj.",
+"suave"
+],
+[
+"der Laden",
+"n.",
+"tienda",
+"pl. die Läden"
+]
+],
+"ex": [
+{
+"h": "Textverständnis · R oder F?",
+"q": [
+[
+"Die Küche ist voller Rauch.",
+"R",
+[
+"R",
+"F"
+]
+],
+[
+"Das Baby wird zu einem Hund.",
+"F",
+[
+"R",
+"F"
+]
+],
+[
+"Die Katze sagt: „Wir sind alle verrückt hier.“",
+"R",
+[
+"R",
+"F"
+]
+]
+]
+},
+{
+"h": "Wegbeschreibung",
+"tip": "links · rechts · geradeaus · nach links / nach rechts",
+"q": [
+[
+"Wo wohnt der Hutmacher?",
+"links",
+[
+"links",
+"rechts",
+"geradeaus"
+]
+],
+[
+"Wo wohnt der Märzhase?",
+"rechts",
+[
+"links",
+"rechts",
+"geradeaus"
+]
+],
+[
+"Alice will zum Märzhasen. Wohin geht sie?",
+"nach rechts",
+[
+"nach links",
+"nach rechts",
+"zurück"
+]
+]
+]
+},
+{
+"h": "Grammatik · Wechselpräpositionen",
+"tip": "Wo? → Dativ · Wohin? → Akkusativ",
+"q": [
+[
+"Die Katze sitzt ___ Ast.",
+"auf einem",
+[
+"auf einem",
+"auf einen"
+]
+],
+[
+"Alice lässt das Schwein ___ Wald laufen.",
+"in den",
+[
+"im",
+"in den"
+]
+],
+[
+"Der Frosch sitzt ___ Tür.",
+"vor der",
+[
+"vor der",
+"vor die"
+]
+]
+]
+},
+{
+"h": "Grammatik · Imperativ",
+"tip": "du: Komm! Nimm! Sei! · ihr: Kommt! Seid! · Sie: Kommen Sie!",
+"q": [
+[
+"(sprechen, du) ___ nicht so laut!",
+"Sprich"
+],
+[
+"(nehmen, du) ___ das Baby!",
+"Nimm"
+],
+[
+"(gehen, Sie) ___ nach links!",
+"Gehen Sie"
+],
+[
+"(niesen, ihr) ___ nicht so viel!",
+"Niest"
+]
+]
+},
+{
+"h": "Wortschatz · Kreuzworträtsel (Lösungswort)",
+"cross": [
+[
+"Darin kocht man Suppe.",
+"TOPF",
+0
+],
+[
+"Hier kocht die Köchin.",
+"KÜCHE",
+1
+],
+[
+"Sie hält ein Baby und wirft Töpfe.",
+"HERZOGIN",
+2
+]
+],
+"sol": "TÜR"
+},
+{
+"type": "pick",
+"h": "Produkte vergleichen · Im Gewürzladen",
+"tip": "Komparativ: Adjektiv + <b>-er</b> (oft mit Umlaut: groß → größer, lang → länger) · Superlativ: <b>am -sten</b> / der, die, das <b>-ste</b> · unregelmäßig: gut → besser → am besten, viel → mehr → am meisten, gern → lieber → am liebsten · Vergleich: <b>als</b> (größer als) / <b>so … wie</b><br>Lies die Produkte und klicke für jede Frage auf A, B oder C.",
+"s3": 1,
+"cards": [
+{
+"id": "A",
+"name": "Mildes Märchen",
+"price": "2 € / 100 g",
+"info": "mild"
+},
+{
+"id": "B",
+"name": "Herzogin-Mix",
+"price": "3 € / 100 g",
+"info": "scharf"
+},
+{
+"id": "C",
+"name": "Feuerdrache",
+"price": "5 € / 100 g",
+"info": "sehr scharf"
+}
+],
+"qs": [
+[
+"Welcher Pfeffer ist am billigsten?",
+"A"
+],
+[
+"Welcher Pfeffer ist am schärfsten?",
+"C"
+],
+[
+"Welcher Pfeffer ist teurer als A, aber billiger als C?",
+"B"
+],
+[
+"Die Köchin will den schärfsten Pfeffer. Welchen kauft sie?",
+"C"
+],
+[
+"„Ich hätte gern einen milden Pfeffer.“ Welchen würden Sie empfehlen?",
+"A"
+]
+]
+}
+]
+},
+{
+"title": "Die verrückte Teeparty",
+"body": [
+"Im Garten steht ein langer Tisch unter einem Baum. Am Tisch sitzen der Hutmacher, der Märzhase und der Siebenschläfer. Der Siebenschläfer schläft tief. „Kein Platz!“, rufen alle drei. Alice setzt sich trotzdem auf einen großen Stuhl.",
+{
+"img": 25,
+"cap": "„Kein Platz! Kein Platz!“"
+},
+"„Nimm Tee!“, sagt der Hase. „Ich habe noch nichts“, antwortet Alice. Der Hutmacher zeigt ihr seine kaputte Uhr. Es ist immer sechs Uhr, immer Teezeit! Darum rücken alle einen Platz weiter. „Rück weiter!“, ruft der Hutmacher. Die Teekanne steht auf dem Tisch, die Tassen stehen neben der Kanne.",
+{
+"img": 26,
+"cap": "Der Hutmacher singt für die Königin."
+},
+"Dann stecken sie den Siebenschläfer in die Teekanne. Alice findet die Party dumm und geht weg. Im Wald sieht sie einen Baum mit einer Tür. Sie geht hinein.",
+{
+"img": 27,
+"cap": "Der Siebenschläfer kommt in die Teekanne."
+}
+],
+"gl": [
+[
+"die Teeparty",
+"n.",
+"merienda, fiesta de té",
+"pl. die Teepartys"
+],
+[
+"der Tisch",
+"n.",
+"mesa",
+"pl. die Tische"
+],
+[
+"der Siebenschläfer",
+"n.",
+"lirón",
+"pl. die Siebenschläfer"
+],
+[
+"schlafen",
+"v.",
+"dormir",
+"schlief – hat geschlafen",
+"schläft"
+],
+[
+"tief",
+"adv.",
+"profundamente"
+],
+[
+"der Platz",
+"n.",
+"sitio, lugar",
+"pl. die Plätze"
+],
+[
+"sich setzen",
+"v.",
+"sentarse",
+"",
+"setzt"
+],
+[
+"trotzdem",
+"adv.",
+"aun así, sin embargo"
+],
+[
+"der Stuhl",
+"n.",
+"silla",
+"pl. die Stühle"
+],
+[
+"der Tee",
+"n.",
+"té"
+],
+[
+"der Hase",
+"n.",
+"liebre",
+"pl. die Hasen"
+],
+[
+"nichts",
+"pron.",
+"nada"
+],
+[
+"zeigen",
+"v.",
+"mostrar, enseñar"
+],
+[
+"kaputt",
+"adj.",
+"roto/a, dañado/a"
+],
+[
+"immer",
+"adv.",
+"siempre"
+],
+[
+"die Teezeit",
+"n.",
+"hora del té"
+],
+[
+"darum",
+"adv.",
+"por eso"
+],
+[
+"rücken",
+"v.",
+"correrse, moverse un poco",
+"",
+"Rück"
+],
+[
+"weiter",
+"adv.",
+"más allá, adelante"
+],
+[
+"die Teekanne",
+"n.",
+"tetera",
+"pl. die Teekannen"
+],
+[
+"die Tasse",
+"n.",
+"taza",
+"pl. die Tassen"
+],
+[
+"die Kanne",
+"n.",
+"jarra",
+"pl. die Kannen"
+],
+[
+"stecken",
+"v.",
+"meter"
+],
+[
+"dumm",
+"adj.",
+"tonto/a"
+],
+[
+"weggehen",
+"v.",
+"irse, marcharse",
+"ging weg – ist weggegangen",
+"geht weg"
+],
+[
+"sehen",
+"v.",
+"ver",
+"sah – hat gesehen",
+"sieht"
+]
+],
+"ex": [
+{
+"h": "Textverständnis · R oder F?",
+"q": [
+[
+"Der Tisch steht unter einem Baum.",
+"R",
+[
+"R",
+"F"
+]
+],
+[
+"Der Siebenschläfer ist wach.",
+"F",
+[
+"R",
+"F"
+]
+],
+[
+"Es ist immer sechs Uhr.",
+"R",
+[
+"R",
+"F"
+]
+],
+[
+"Alice bleibt bis zum Ende der Party.",
+"F",
+[
+"R",
+"F"
+]
+]
+]
+},
+{
+"h": "Grammatik · Wechselpräpositionen",
+"q": [
+[
+"Der Tisch steht ___ Baum.",
+"unter dem",
+[
+"unter dem",
+"unter den"
+]
+],
+[
+"Alice setzt sich ___ Stuhl.",
+"auf den",
+[
+"auf dem",
+"auf den"
+]
+],
+[
+"Der Siebenschläfer sitzt ___ dem Hutmacher und dem Hasen.",
+"zwischen",
+[
+"zwischen",
+"nach"
+]
+],
+[
+"Sie stecken ihn ___ Teekanne.",
+"in die",
+[
+"in der",
+"in die"
+]
+],
+[
+"Die Tassen stehen ___ Tisch.",
+"auf dem",
+[
+"auf dem",
+"auf den"
+]
+]
+]
+},
+{
+"h": "Grammatik · Adjektivdeklination",
+"q": [
+[
+"Sie sieht einen ___ Tisch. (lang)",
+"langen",
+[
+"lange",
+"langen",
+"langer"
+]
+],
+[
+"Der ___ Hutmacher lacht. (verrückt)",
+"verrückte",
+[
+"verrückte",
+"verrückten",
+"verrückter"
+]
+],
+[
+"Das ist eine ___ Party. (dumm)",
+"dumme",
+[
+"dumme",
+"dummen",
+"dummes"
+]
+],
+[
+"Sie trinkt ___ Tee. (heiß)",
+"heißen",
+[
+"heiße",
+"heißen",
+"heißer"
+]
+]
+]
+},
+{
+"h": "Grammatik · Imperativ",
+"q": [
+[
+"(nehmen, du) ___ Tee!",
+"Nimm"
+],
+[
+"(rücken, du) ___ weiter!",
+"Rück"
+],
+[
+"(geben, du) ___ mir eine Tasse!",
+"Gib"
+],
+[
+"(trinken, ihr) ___ den Tee!",
+"Trinkt"
+],
+[
+"(sein, Sie) ___ bitte still!",
+"Seien Sie"
+]
+]
+},
+{
+"h": "Wortschatz · Kreuzworträtsel (Lösungswort)",
+"cross": [
+[
+"Man trinkt Tee aus einer ...",
+"TASSE",
+0
+],
+[
+"Er schläft in der Teekanne.",
+"SIEBENSCHLÄFER",
+2
+],
+[
+"Alice setzt sich auf einen von ihnen (Plural).",
+"STÜHLE",
+5
+]
+],
+"sol": "TEE"
+},
+{
+"type": "bank",
+"h": "Einladung zur Teeparty · Wortkasten",
+"tip": "Klicke ein Wort im Kasten und dann eine Lücke (oder umgekehrt). Klicke auf eine volle Lücke, um sie zu leeren.",
+"s3": 1,
+"text": "Liebe Alice, wir laden dich zu unserer Teeparty ein, [weil] es bei uns immer sechs Uhr ist. Wir hoffen, [dass] du kommst. [Wenn] du kommst, bekommst du Tee und Butterbrot. Letztes Mal, [als] du hier warst, war es sehr lustig! Unser Tisch ist [länger] als dein Tisch, und unser Tee ist der [beste] der Welt. Wir [würden] uns sehr freuen! Dein Hutmacher",
+"bank": [
+"wäre",
+"besser",
+"am längsten"
+]
+}
+]
+},
+{
+"title": "Der Krocketplatz der Königin",
+"body": [
+"Im Garten steht ein Rosenbaum mit weißen Rosen. Drei Gärtner streichen sie rot an, denn die Königin will nur rote Rosen. Da kommt die Königin mit dem König und den Karten. „Wer bist du?“, fragt sie. „Ich heiße Alice“, antwortet Alice. „Kopf ab!“, ruft die Königin oft. Alice versteckt die Gärtner in einem Blumentopf.",
+{
+"img": 28,
+"cap": "Die Gärtner streichen die weißen Rosen rot an."
+},
+{
+"img": 29,
+"cap": "„Kopf ab!“"
+},
+"Dann spielen alle Krocket: Die Bälle sind Igel, die Schläger sind Flamingos, und die Soldaten sind die Tore. Plötzlich erscheint der Kopf der Cheshire-Katze in der Luft! Der Henker sagt: „Ohne Körper kann ich keinen Kopf abschneiden.“",
+{
+"img": 30,
+"cap": "Alice spielt Krocket mit einem Flamingo."
+},
+{
+"img": 31,
+"cap": "Der Kopf der Katze erscheint in der Luft."
+}
+],
+"gl": [
+[
+"der Krocketplatz",
+"n.",
+"campo de cróquet",
+"pl. die Krocketplätze"
+],
+[
+"der Rosenbaum",
+"n.",
+"rosal",
+"pl. die Rosenbäume"
+],
+[
+"die Rose",
+"n.",
+"rosa",
+"pl. die Rosen"
+],
+[
+"der Gärtner",
+"n.",
+"jardinero",
+"pl. die Gärtner"
+],
+[
+"anstreichen",
+"v.",
+"pintar",
+"strich an – hat angestrichen",
+"streichen"
+],
+[
+"rot",
+"adj.",
+"rojo/a"
+],
+[
+"denn",
+"konj.",
+"porque, pues"
+],
+[
+"die Königin",
+"n.",
+"reina",
+"pl. die Königinnen"
+],
+[
+"der König",
+"n.",
+"rey",
+"pl. die Könige"
+],
+[
+"die Karte",
+"n.",
+"carta (de la baraja)",
+"pl. die Karten"
+],
+[
+"heißen",
+"v.",
+"llamarse",
+"hieß – hat geheißen",
+"heiße"
+],
+[
+"der Kopf",
+"n.",
+"cabeza",
+"pl. die Köpfe"
+],
+[
+"ab",
+"adv.",
+"fuera (Kopf ab!: ¡que le corten la cabeza!)"
+],
+[
+"verstecken",
+"v.",
+"esconder"
+],
+[
+"der Blumentopf",
+"n.",
+"maceta",
+"pl. die Blumentöpfe"
+],
+[
+"der Ball",
+"n.",
+"bola, pelota",
+"pl. die Bälle",
+"Bälle"
+],
+[
+"der Igel",
+"n.",
+"erizo",
+"pl. die Igel"
+],
+[
+"der Schläger",
+"n.",
+"mazo, palo",
+"pl. die Schläger"
+],
+[
+"der Flamingo",
+"n.",
+"flamenco",
+"pl. die Flamingos"
+],
+[
+"der Soldat",
+"n.",
+"soldado",
+"pl. die Soldaten"
+],
+[
+"das Tor",
+"n.",
+"arco (portería)",
+"pl. die Tore"
+],
+[
+"erscheinen",
+"v.",
+"aparecer",
+"erschien – ist erschienen",
+"erscheint"
+],
+[
+"der Henker",
+"n.",
+"verdugo",
+"pl. die Henker"
+],
+[
+"der Körper",
+"n.",
+"cuerpo",
+"pl. die Körper"
+],
+[
+"abschneiden",
+"v.",
+"cortar",
+"schnitt ab – hat abgeschnitten"
+],
+[
+"verhandeln",
+"v.",
+"negociar"
+],
+[
+"der Blumenhändler",
+"n.",
+"florista, vendedor de flores",
+"pl. die Blumenhändler"
+],
+[
+"einverstanden",
+"adj.",
+"de acuerdo"
+],
+[
+"anbieten",
+"v.",
+"ofrecer",
+"bot an – hat angeboten"
+]
+],
+"ex": [
+{
+"h": "Textverständnis · R oder F?",
+"q": [
+[
+"Die Gärtner streichen rote Rosen weiß.",
+"F",
+[
+"R",
+"F"
+]
+],
+[
+"Alice versteckt die Gärtner in einem Blumentopf.",
+"R",
+[
+"R",
+"F"
+]
+],
+[
+"Die Bälle sind Igel.",
+"R",
+[
+"R",
+"F"
+]
+]
+]
+},
+{
+"h": "Grammatik · Wechselpräpositionen",
+"tip": "Wo? → Dativ · Wohin? → Akkusativ",
+"q": [
+[
+"Der Rosenbaum steht ___ Eingang.",
+"am",
+[
+"am",
+"ans"
+]
+],
+[
+"Alice legt die Gärtner ___ Blumentopf.",
+"in den",
+[
+"in dem",
+"in den"
+]
+],
+[
+"Die Igel laufen ___ Rasen.",
+"über den",
+[
+"über den",
+"über dem"
+]
+],
+[
+"Der Kopf der Katze ist ___ Luft.",
+"in der",
+[
+"in die",
+"in der"
+]
+]
+]
+},
+{
+"h": "Grammatik · Adjektivdeklination",
+"q": [
+[
+"Die ___ Rosen werden rot.",
+"weißen",
+[
+"weiße",
+"weißen",
+"weißer",
+"weißes"
+]
+],
+[
+"Die ___ Königin ist sehr böse.",
+"wütende",
+[
+"wütende",
+"wütenden",
+"wütender",
+"wütendes"
+]
+],
+[
+"Alice sieht einen ___ Igel.",
+"kleinen",
+[
+"kleine",
+"kleinen",
+"kleiner",
+"kleines"
+]
+]
+]
+},
+{
+"h": "Grammatik · Imperativ",
+"tip": "du: Komm! Nimm! Sei! · ihr: Kommt! Seid! · Sie: Kommen Sie!",
+"q": [
+[
+"(stehen, ihr) ___ auf!",
+"Steht"
+],
+[
+"(legen, ihr) ___ euch auf den Bauch!",
+"Legt"
+],
+[
+"(kommen, ihr) ___ mit!",
+"Kommt"
+],
+[
+"(machen, du) ___ schnell!",
+"Mach"
+]
+]
+},
+{
+"type": "quiz",
+"h": "Blitz-Quiz · Handel und Verhandlungen am Krocketplatz",
+"tip": "Handel und Verhandlungen: <i>Was kostet …? · Das ist zu teuer! · Geht es billiger? (feilschen) · Ich mache Ihnen ein Angebot. · Bekomme ich einen Rabatt? · Ich nehme es, weil …</i><br>Eine Frage nach der anderen – wie lang wird deine Serie?",
+"s3": 1,
+"qs": [
+[
+"Die Rosen kosten 1 € pro Stück. Für die Gärtner ist das zu …",
+[
+"teuer",
+"billig",
+"alt"
+],
+0
+],
+[
+"„Können Sie uns einen … geben?“ (ein kleinerer Preis)",
+[
+"Rabatt",
+"Kopf",
+"Igel"
+],
+0
+],
+[
+"Feilschen bedeutet …",
+[
+"über den Preis verhandeln",
+"Rosen rot anstreichen",
+"Krocket spielen"
+],
+0
+],
+[
+"Die Königin ist … als der König.",
+[
+"lauter",
+"lauterer",
+"am lautesten"
+],
+0
+],
+[
+"Krocket mit Flamingos ist das … Spiel der Welt.",
+[
+"schwerste",
+"schwerer",
+"schwer"
+],
+0
+],
+[
+"„Wir … gern 100 rote Rosen kaufen.“",
+[
+"würden",
+"wären",
+"hätten"
+],
+0
+],
+[
+"Die Gärtner streichen die Rosen an, … die Königin rote Rosen will.",
+[
+"weil",
+"dass",
+"als"
+],
+0
+],
+[
+"„Ich … Ihnen ein Angebot: 100 Rosen für 80 Euro.“",
+[
+"mache",
+"habe",
+"bin"
+],
+0
+]
+]
+}
+]
+},
+{
+"title": "Die Geschichte der Falschen Schildkröte",
+"body": [
+"Die Herzogin ist jetzt nett und findet in allem eine Moral. Da kommt die Königin, und die Herzogin verschwindet. Die Königin schickt Alice zu einem Greif. Er bringt sie zur Falschen Schildkröte. Sie sitzt traurig auf einem Felsen.",
+{
+"img": 32,
+"cap": "Alice und die Herzogin."
+},
+{
+"img": 33,
+"cap": "Der Greif schläft in der Sonne."
+},
+"„Früher war ich eine echte Schildkröte“, erzählt sie. „Wir gingen in der See zur Schule. Wir hatten viele Fächer. Am ersten Tag hatten wir zehn Stunden Unterricht, am zweiten Tag neun, und so weiter.“ „Dann war der elfte Tag frei!“, sagt Alice. Beide Tiere nicken.",
+{
+"img": 34,
+"cap": "Der Greif, Alice und die Falsche Schildkröte."
+}
+],
+"gl": [
+[
+"nett",
+"adj.",
+"amable, simpático/a"
+],
+[
+"die Moral",
+"n.",
+"moraleja"
+],
+[
+"verschwinden",
+"v.",
+"desaparecer",
+"verschwand – ist verschwunden",
+"verschwindet"
+],
+[
+"schicken",
+"v.",
+"enviar, mandar"
+],
+[
+"der Greif",
+"n.",
+"grifo (animal fabuloso)",
+"pl. die Greife"
+],
+[
+"bringen",
+"v.",
+"llevar, traer",
+"brachte – hat gebracht",
+"bringt"
+],
+[
+"falsch",
+"adj.",
+"falso/a, de imitación"
+],
+[
+"die Schildkröte",
+"n.",
+"tortuga",
+"pl. die Schildkröten"
+],
+[
+"traurig",
+"adj.",
+"triste"
+],
+[
+"der Felsen",
+"n.",
+"roca",
+"pl. die Felsen"
+],
+[
+"früher",
+"adv.",
+"antes, en otro tiempo"
+],
+[
+"echt",
+"adj.",
+"verdadero/a"
+],
+[
+"gehen",
+"v.",
+"ir",
+"ging – ist gegangen",
+"gingen"
+],
+[
+"die See",
+"n.",
+"el mar"
+],
+[
+"die Schule",
+"n.",
+"escuela, colegio",
+"pl. die Schulen"
+],
+[
+"das Fach",
+"n.",
+"asignatura (¡ojo!: der Fächer = abanico)",
+"pl. die Fächer",
+"Fächer"
+],
+[
+"erste",
+"adj.",
+"primero/a",
+"",
+"ersten"
+],
+[
+"der Tag",
+"n.",
+"día",
+"pl. die Tage"
+],
+[
+"der Unterricht",
+"n.",
+"clase(s), enseñanza"
+],
+[
+"zweite",
+"adj.",
+"segundo/a",
+"",
+"zweiten"
+],
+[
+"und so weiter",
+"phr.",
+"y así sucesivamente"
+],
+[
+"elfte",
+"adj.",
+"undécimo/a"
+],
+[
+"frei",
+"adj.",
+"libre"
+],
+[
+"nicken",
+"v.",
+"asentir con la cabeza"
+],
+[
+"der Traumberuf",
+"n.",
+"profesión soñada",
+"pl. die Traumberufe"
+],
+[
+"das Gehalt",
+"n.",
+"salario",
+"pl. die Gehälter"
+],
+[
+"die Arbeitszeit",
+"n.",
+"horario de trabajo",
+"pl. die Arbeitszeiten"
+],
+[
+"die Ausbildung",
+"n.",
+"formación",
+"pl. die Ausbildungen"
+],
+[
+"das Ziel",
+"n.",
+"meta, objetivo",
+"pl. die Ziele"
+]
+],
+"ex": [
+{
+"h": "Textverständnis · R oder F?",
+"q": [
+[
+"Die Schildkröte sitzt traurig auf einem Felsen.",
+"R",
+[
+"R",
+"F"
+]
+],
+[
+"Die Schildkröte ging nie zur Schule.",
+"F",
+[
+"R",
+"F"
+]
+],
+[
+"Am ersten Tag hatten sie zehn Stunden Unterricht.",
+"R",
+[
+"R",
+"F"
+]
+]
+]
+},
+{
+"h": "Grammatik · Präteritum",
+"tip": "sein: war · haben: hatte · gehen: ging (wir gingen)",
+"q": [
+[
+"Früher ___ ich eine echte Schildkröte. (sein)",
+"war"
+],
+[
+"Wir ___ in der See zur Schule. (gehen)",
+"gingen"
+],
+[
+"Wir ___ viele Fächer. (haben)",
+"hatten"
+]
+]
+},
+{
+"h": "Grammatik · Wechselpräpositionen",
+"tip": "Wo? → Dativ · Wohin? → Akkusativ",
+"q": [
+[
+"Die Schildkröte sitzt ___ Felsen.",
+"auf einem",
+[
+"auf einem",
+"auf einen"
+]
+],
+[
+"Die Schule war ___ See.",
+"in der",
+[
+"in die",
+"in der"
+]
+]
+]
+},
+{
+"h": "Grammatik · Adjektivdeklination",
+"q": [
+[
+"Die ___ Schildkröte weint.",
+"traurige",
+[
+"traurige",
+"traurigen",
+"trauriger",
+"trauriges"
+]
+],
+[
+"Der Greif hat einen ___ Kopf.",
+"großen",
+[
+"große",
+"großen",
+"großer",
+"großes"
+]
+]
+]
+},
+{
+"h": "Grammatik · Imperativ",
+"tip": "du: Komm! Nimm! Sei! · ihr: Kommt! Seid! · Sie: Kommen Sie!",
+"q": [
+[
+"(erzählen, du) ___ deine Geschichte!",
+"Erzähl"
+],
+[
+"(sitzen, ihr) ___ still!",
+"Sitzt"
+]
+]
+},
+{
+"h": "Wortschatz · Kreuzworträtsel (Lösungswort)",
+"cross": [
+[
+"Dort lernen Kinder.",
+"SCHULE",
+0
+],
+[
+"Er begleitet Alice zur Schildkröte.",
+"GREIF",
+2
+],
+[
+"Die Schildkröte sitzt auf einem ...",
+"FELSEN",
+1
+]
+],
+"sol": "SEE"
+},
+{
+"type": "anagram",
+"h": "Buchstabensalat · Berufe und Karriereziele",
+"tip": "Ordne die Buchstaben und schreib das Wort.",
+"s3": 1,
+"words": [
+[
+"BERUF",
+"Deine Arbeit: Lehrer, Ärztin, Koch …"
+],
+[
+"GEHALT",
+"Das Geld, das man jeden Monat für die Arbeit bekommt."
+],
+[
+"SCHULE",
+"Hier lernt die Schildkröte im Meer."
+],
+[
+"LEHRERIN",
+"Eine Frau, die in der Schule unterrichtet."
+],
+[
+"ZIEL",
+"Was man in der Zukunft erreichen will."
+],
+[
+"AUSBILDUNG",
+"Man lernt drei Jahre für einen Beruf."
+]
+]
+}
+]
+},
+{
+"title": "Die Hummer-Quadrille",
+"body": [
+"Der Greif und die Schildkröte zeigen Alice einen Tanz: die Hummer-Quadrille. „Stellt euch in zwei Reihen am Strand auf!“, ruft der Greif. „Geht zwei Schritte vor! Tanzt mit einem Hummer! Wechselt die Hummer und geht zurück! Dann werft die Hummer ins Meer und schwimmt hinterher!“ Beide tanzen um Alice herum.",
+{
+"img": 35,
+"cap": "Der Greif und die Schildkröte tanzen um Alice herum."
+},
+"Die Schildkröte singt traurig das Lied von der Schnecke und dem Fisch: „Kommst du tanzen?“ Alice erzählt danach von ihren Abenteuern, aber ihre Verse klingen ganz falsch. Zum Schluss singt die Schildkröte das Lied von der Suppe. Da ruft jemand: „Der Prozess beginnt!“",
+{
+"img": 36,
+"cap": "„Das ist die Stimme des Hummers …“"
+}
+],
+"gl": [
+[
+"der Hummer",
+"n.",
+"langosta, bogavante",
+"pl. die Hummer"
+],
+[
+"die Quadrille",
+"n.",
+"cuadrilla (baile antiguo en grupo)"
+],
+[
+"zeigen",
+"v.",
+"mostrar, enseñar"
+],
+[
+"der Tanz",
+"n.",
+"baile",
+"pl. die Tänze"
+],
+[
+"sich aufstellen",
+"v.",
+"colocarse, ponerse en fila",
+"",
+"Stellt"
+],
+[
+"die Reihe",
+"n.",
+"fila",
+"pl. die Reihen"
+],
+[
+"der Strand",
+"n.",
+"playa",
+"pl. die Strände"
+],
+[
+"der Schritt",
+"n.",
+"paso",
+"pl. die Schritte"
+],
+[
+"vor",
+"adv.",
+"adelante (vorgehen: avanzar)"
+],
+[
+"tanzen",
+"v.",
+"bailar"
+],
+[
+"wechseln",
+"v.",
+"cambiar"
+],
+[
+"zurück",
+"adv.",
+"atrás, de vuelta"
+],
+[
+"das Meer",
+"n.",
+"mar",
+"pl. die Meere"
+],
+[
+"hinterher",
+"adv.",
+"detrás, tras ellos"
+],
+[
+"um … herum",
+"präp.",
+"alrededor de",
+"",
+"herum"
+],
+[
+"singen",
+"v.",
+"cantar",
+"sang – hat gesungen",
+"singt"
+],
+[
+"das Lied",
+"n.",
+"canción",
+"pl. die Lieder"
+],
+[
+"die Schnecke",
+"n.",
+"caracol",
+"pl. die Schnecken"
+],
+[
+"danach",
+"adv.",
+"después"
+],
+[
+"das Abenteuer",
+"n.",
+"aventura",
+"pl. die Abenteuer",
+"Abenteuern"
+],
+[
+"der Vers",
+"n.",
+"verso",
+"pl. die Verse"
+],
+[
+"klingen",
+"v.",
+"sonar",
+"klang – hat geklungen"
+],
+[
+"zum Schluss",
+"phr.",
+"al final"
+],
+[
+"die Suppe",
+"n.",
+"sopa",
+"pl. die Suppen"
+],
+[
+"jemand",
+"pron.",
+"alguien"
+],
+[
+"der Prozess",
+"n.",
+"juicio, proceso",
+"pl. die Prozesse"
+],
+[
+"beginnen",
+"v.",
+"empezar",
+"begann – hat begonnen",
+"beginnt"
+]
+],
+"ex": [
+{
+"h": "Textverständnis · R oder F?",
+"q": [
+[
+"Der Tanz heißt Hummer-Quadrille.",
+"R",
+[
+"R",
+"F"
+]
+],
+[
+"Alle tanzen im Wald.",
+"F",
+[
+"R",
+"F"
+]
+],
+[
+"Alice erzählt von ihren Abenteuern.",
+"R",
+[
+"R",
+"F"
+]
+]
+]
+},
+{
+"h": "Grammatik · Imperativ",
+"tip": "du: Komm! Nimm! Sei! · ihr: Kommt! Seid! · Sie: Kommen Sie!",
+"q": [
+[
+"(stellen, ihr) ___ euch in zwei Reihen auf!",
+"Stellt"
+],
+[
+"(gehen, ihr) ___ zwei Schritte vor!",
+"Geht"
+],
+[
+"(werfen, ihr) ___ die Hummer ins Meer!",
+"Werft"
+],
+[
+"(kommen, du) ___ und tanz mit uns!",
+"Komm"
+]
+]
+},
+{
+"h": "Grammatik · Wechselpräpositionen",
+"tip": "Wo? → Dativ · Wohin? → Akkusativ",
+"q": [
+[
+"Alle stehen ___ Strand.",
+"am",
+[
+"am",
+"an den"
+]
+],
+[
+"Sie werfen die Hummer ___ Meer.",
+"ins",
+[
+"im",
+"ins"
+]
+],
+[
+"Die Tiere schwimmen ___ Meer.",
+"im",
+[
+"im",
+"ins"
+]
+]
+]
+},
+{
+"h": "Grammatik · Adjektivdeklination",
+"q": [
+[
+"Das ist ein ___ Tanz.",
+"schöner",
+[
+"schöne",
+"schönen",
+"schöner",
+"schönes"
+]
+],
+[
+"Die ___ Hummer tanzen mit.",
+"roten",
+[
+"rote",
+"roten",
+"roter",
+"rotes"
+]
+],
+[
+"Die Schildkröte singt ein ___ Lied.",
+"trauriges",
+[
+"traurige",
+"traurigen",
+"trauriger",
+"trauriges"
+]
+]
+]
+},
+{
+"type": "seq",
+"h": "Was passierte zuerst? · Nebensätze mit als",
+"tip": "Bringe die Sätze mit ▲ ▼ in die Reihenfolge der Geschichte.<br><b>als</b> = ein Mal in der Vergangenheit · Nach dem Nebensatz kommt zuerst das Verb: <i>Als sie tanzten, <b>sang</b> die Schildkröte.</i>",
+"s3": 1,
+"items": [
+"Als die Schildkröte seufzte, erklärte der Greif den Tanz.",
+"Als sie zwei Reihen am Strand machten, nahm jeder einen Hummer.",
+"Als sie die Hummer ins Meer warfen, schwammen sie hinterher.",
+"Als Alice von ihren Abenteuern erzählte, klangen ihre Verse ganz falsch.",
+"Als die Schildkröte das Lied von der Suppe sang, rief jemand: „Der Prozess beginnt!“"
+]
+}
+]
+},
+{
+"title": "Wer hat die Törtchen gestohlen?",
+"body": [
+"Im Gericht sitzen der König und die Königin auf dem Thron. Der Herz-Bube steht in Ketten davor. Zwölf Tiere sind die Geschworenen und schreiben auf Tafeln. Das Weiße Kaninchen liest die Anklage: „Die Königin hat Törtchen gemacht. Der Bube hat sie gestohlen und weggetragen!“",
+{
+"img": 37,
+"cap": "Das Weiße Kaninchen liest die Anklage."
+},
+"Erster Zeuge ist der Hutmacher, mit Teetasse und Butterbrot. Er zittert vor Angst und beißt ein Stück aus der Tasse. Dann läuft er schnell aus dem Gericht. Die zweite Zeugin ist die Köchin: „Törtchen bestehen aus Pfeffer!“ Alice merkt: Sie wird wieder groß.",
+{
+"img": 38,
+"cap": "Der Hutmacher als Zeuge."
+},
+{
+"img": 39,
+"cap": "Der Hutmacher läuft weg."
+}
+],
+"gl": [
+[
+"das Törtchen",
+"n.",
+"pastelito, tartaleta",
+"pl. die Törtchen"
+],
+[
+"stehlen",
+"v.",
+"robar",
+"stahl – hat gestohlen",
+"gestohlen"
+],
+[
+"das Gericht",
+"n.",
+"tribunal",
+"pl. die Gerichte"
+],
+[
+"der Thron",
+"n.",
+"trono",
+"pl. die Throne"
+],
+[
+"der Herz-Bube",
+"n.",
+"sota de corazones",
+"pl. die Herz-Buben"
+],
+[
+"die Kette",
+"n.",
+"cadena",
+"pl. die Ketten"
+],
+[
+"davor",
+"adv.",
+"delante (de eso)"
+],
+[
+"die Geschworenen",
+"n.",
+"el jurado (los miembros)",
+"nur Plural"
+],
+[
+"die Tafel",
+"n.",
+"pizarra",
+"pl. die Tafeln"
+],
+[
+"lesen",
+"v.",
+"leer",
+"las – hat gelesen",
+"liest"
+],
+[
+"die Anklage",
+"n.",
+"acusación",
+"pl. die Anklagen"
+],
+[
+"wegtragen",
+"v.",
+"llevarse",
+"trug weg – hat weggetragen",
+"weggetragen"
+],
+[
+"der Zeuge",
+"n.",
+"testigo (hombre)",
+"pl. die Zeugen"
+],
+[
+"die Zeugin",
+"n.",
+"testigo (mujer)",
+"pl. die Zeuginnen"
+],
+[
+"die Teetasse",
+"n.",
+"taza de té",
+"pl. die Teetassen"
+],
+[
+"das Butterbrot",
+"n.",
+"pan con mantequilla",
+"pl. die Butterbrote"
+],
+[
+"zittern",
+"v.",
+"temblar"
+],
+[
+"die Angst",
+"n.",
+"miedo",
+"pl. die Ängste"
+],
+[
+"beißen",
+"v.",
+"morder",
+"biss – hat gebissen",
+"beißt"
+],
+[
+"das Stück",
+"n.",
+"pedazo, trozo",
+"pl. die Stücke"
+],
+[
+"bestehen aus",
+"v.",
+"estar hecho/a de, consistir en",
+"bestand – hat bestanden",
+"bestehen"
+],
+[
+"merken",
+"v.",
+"darse cuenta"
+],
+[
+"die Bäckerei",
+"n.",
+"panadería",
+"pl. die Bäckereien"
+],
+[
+"der Anwalt",
+"n.",
+"abogado",
+"pl. die Anwälte"
+],
+[
+"schuldig",
+"adj.",
+"culpable"
+],
+[
+"begründen",
+"v.",
+"justificar, argumentar"
+]
+],
+"ex": [
+{
+"h": "Textverständnis · R oder F?",
+"q": [
+[
+"Der Bube steht vor dem Thron.",
+"R",
+[
+"R",
+"F"
+]
+],
+[
+"Die Königin hat die Törtchen gestohlen.",
+"F",
+[
+"R",
+"F"
+]
+],
+[
+"Die Köchin sagt: „Törtchen bestehen aus Pfeffer.“",
+"R",
+[
+"R",
+"F"
+]
+]
+]
+},
+{
+"h": "Grammatik · Perfekt",
+"tip": "haben/sein + Partizip II: Er hat gestohlen. · Er ist gekommen.",
+"q": [
+[
+"Die Königin hat Törtchen ___. (machen)",
+"gemacht",
+[
+"gemacht",
+"gemachen",
+"machte"
+]
+],
+[
+"Der Bube hat sie ___. (stehlen)",
+"gestohlen",
+[
+"gestohlen",
+"gestehlt",
+"stiehlt"
+]
+],
+[
+"Der Hutmacher ist ins Gericht ___. (kommen)",
+"gekommen",
+[
+"gekommen",
+"gekommt",
+"kam"
+]
+]
+]
+},
+{
+"h": "Grammatik · Wechselpräpositionen",
+"tip": "Wo? → Dativ · Wohin? → Akkusativ",
+"q": [
+[
+"Der König sitzt ___ Thron.",
+"auf dem",
+[
+"auf dem",
+"auf den"
+]
+],
+[
+"Die Törtchen liegen ___ Tisch.",
+"auf dem",
+[
+"auf den",
+"auf dem"
+]
+],
+[
+"Der Hutmacher geht ___ Gericht.",
+"ins",
+[
+"ins",
+"im"
+]
+]
+]
+},
+{
+"h": "Grammatik · Adjektivdeklination",
+"q": [
+[
+"Der ___ Hutmacher zittert.",
+"nervöse",
+[
+"nervöse",
+"nervösen",
+"nervöser",
+"nervöses"
+]
+],
+[
+"Der ___ Zeuge ist der Hutmacher.",
+"erste",
+[
+"erste",
+"ersten",
+"erster",
+"erstes"
+]
+],
+[
+"Die ___ Törtchen sind weg.",
+"leckeren",
+[
+"leckere",
+"leckeren",
+"leckerer",
+"leckeres"
+]
+]
+]
+},
+{
+"h": "Grammatik · Imperativ",
+"tip": "du: Komm! Nimm! Sei! · ihr: Kommt! Seid! · Sie: Kommen Sie!",
+"q": [
+[
+"(lesen, du) ___ die Anklage!",
+"Lies"
+],
+[
+"(rufen, du) ___ den ersten Zeugen!",
+"Ruf"
+],
+[
+"(sein, du) ___ nicht nervös!",
+"Sei"
+]
+]
+},
+{
+"type": "spot",
+"h": "Fehlerjagd vor Gericht · Wortstellung und Vergleich",
+"tip": "In jedem Satz ist ein Wort falsch oder steht an der falschen Stelle. Klicke es an!<br><b>weil</b> = Grund (Warum?) · <b>dass</b> = Inhalt (sagen, denken, glauben, dass …) · <b>wenn</b> = Bedingung oder „immer wenn“ · <b>als</b> = ein Mal in der Vergangenheit · Im Nebensatz steht das Verb <b>am Ende</b>!",
+"s3": 1,
+"items": [
+"Der Bube ist unschuldig, weil er *hat* die Törtchen nicht gestohlen.",
+"Die Köchin sagt, dass Törtchen *bestehen* aus Pfeffer.",
+"Als der Hutmacher kam, *er* *hatte* eine Teetasse in der Hand.",
+"Wenn man nervös ist, *man* *macht* Fehler.",
+"Die Törtchen der Königin sind leckerer *wie* die Törtchen der Bäckerei."
+]
+}
+]
+},
+{
+"title": "Alices Aussage",
+"body": [
+"„Alice!“, ruft das Kaninchen. Alice springt auf und wirft die Geschworenen um. Der König fragt: „Was weißt du?“ – „Nichts“, sagt Alice. Dann liest das Kaninchen einen Brief mit Versen vor, aber niemand versteht ihn. „Erst das Urteil, dann der Prozess!“, ruft die Königin. „Ihr seid nur Spielkarten!“, sagt Alice, und alle Karten fliegen auf sie zu.",
+{
+"img": 40,
+"cap": "Alice wirft die Geschworenen um."
+},
+{
+"img": 41,
+"cap": "Der König, der Bube und die Törtchen."
+},
+"Alice schreit und wacht auf: Sie liegt am Ufer, ihr Kopf im Schoß ihrer Schwester. „Ich hatte einen seltsamen Traum!“ Sie erzählt alles und läuft zum Tee. Die Schwester träumt weiter. Sie denkt: Später wird Alice ihren Kindern das Wunderland erzählen.",
+{
+"img": 42,
+"cap": "„Ihr seid nur Spielkarten!“"
+}
+],
+"gl": [
+[
+"die Aussage",
+"n.",
+"declaración, testimonio",
+"pl. die Aussagen"
+],
+[
+"aufspringen",
+"v.",
+"levantarse de un salto",
+"sprang auf – ist aufgesprungen",
+"springt auf"
+],
+[
+"umwerfen",
+"v.",
+"derribar, tumbar",
+"warf um – hat umgeworfen",
+"wirft"
+],
+[
+"vorlesen",
+"v.",
+"leer en voz alta",
+"las vor – hat vorgelesen",
+"liest"
+],
+[
+"der Brief",
+"n.",
+"carta",
+"pl. die Briefe"
+],
+[
+"niemand",
+"pron.",
+"nadie"
+],
+[
+"verstehen",
+"v.",
+"entender",
+"verstand – hat verstanden",
+"versteht"
+],
+[
+"das Urteil",
+"n.",
+"veredicto, sentencia",
+"pl. die Urteile"
+],
+[
+"die Spielkarte",
+"n.",
+"naipe, carta de juego",
+"pl. die Spielkarten"
+],
+[
+"schreien",
+"v.",
+"gritar",
+"schrie – hat geschrien",
+"schreit"
+],
+[
+"aufwachen",
+"v.",
+"despertarse",
+"",
+"wacht auf"
+],
+[
+"der Schoß",
+"n.",
+"regazo"
+],
+[
+"seltsam",
+"adj.",
+"extraño/a, raro/a"
+],
+[
+"der Traum",
+"n.",
+"sueño",
+"pl. die Träume"
+],
+[
+"träumen",
+"v.",
+"soñar"
+],
+[
+"denken",
+"v.",
+"pensar",
+"dachte – hat gedacht",
+"denkt"
+],
+[
+"später",
+"adv.",
+"más tarde"
+],
+[
+"das Kind",
+"n.",
+"niño/a",
+"pl. die Kinder",
+"Kindern"
+],
+[
+"das Wunderland",
+"n.",
+"país de las maravillas"
+],
+[
+"fliegen",
+"v.",
+"volar",
+"flog – ist geflogen"
+],
+[
+"das Produkt",
+"n.",
+"producto",
+"pl. die Produkte"
+],
+[
+"die Firma",
+"n.",
+"empresa",
+"pl. die Firmen"
+],
+[
+"präsentieren",
+"v.",
+"presentar"
+],
+[
+"die Entscheidung",
+"n.",
+"decisión",
+"pl. die Entscheidungen"
+]
+],
+"ex": [
+{
+"h": "Textverständnis · R oder F?",
+"q": [
+[
+"Alice sagt dem König: „Ich weiß nichts.“",
+"R",
+[
+"R",
+"F"
+]
+],
+[
+"Alice wacht im Gerichtssaal auf.",
+"F",
+[
+"R",
+"F"
+]
+],
+[
+"Am Ende erzählt Alice ihrer Schwester alles.",
+"R",
+[
+"R",
+"F"
+]
+]
+]
+},
+{
+"h": "Grammatik · Futur",
+"tip": "werden + Infinitiv: ich werde · du wirst · er wird · wir werden",
+"q": [
+[
+"Alice ___ später Geschichten erzählen.",
+"wird"
+],
+[
+"Die Kinder ___ gut zuhören.",
+"werden"
+],
+[
+"Ich ___ das Buch morgen lesen.",
+"werde"
+],
+[
+"Du ___ auch von Alice träumen.",
+"wirst"
+]
+]
+},
+{
+"h": "Grammatik · Wechselpräpositionen",
+"tip": "Wo? → Dativ · Wohin? → Akkusativ",
+"q": [
+[
+"Alice liegt ___ Ufer.",
+"am",
+[
+"am",
+"ans"
+]
+],
+[
+"Ihr Kopf liegt ___ Schoß der Schwester.",
+"im",
+[
+"in den",
+"im"
+]
+],
+[
+"Alice läuft ___ Tee.",
+"zum",
+[
+"zum",
+"im"
+]
+]
+]
+},
+{
+"h": "Grammatik · Adjektivdeklination",
+"q": [
+[
+"Alice hatte einen ___ Traum.",
+"seltsamen",
+[
+"seltsame",
+"seltsamen",
+"seltsamer",
+"seltsames"
+]
+],
+[
+"Die ___ Schwester träumt weiter.",
+"liebe",
+[
+"liebe",
+"lieben",
+"lieber",
+"liebes"
+]
+],
+[
+"Die ___ Karten fliegen auf Alice zu.",
+"roten",
+[
+"rote",
+"roten",
+"roter",
+"rotes"
+]
+]
+]
+},
+{
+"h": "Grammatik · Imperativ",
+"tip": "du: Komm! Nimm! Sei! · ihr: Kommt! Seid! · Sie: Kommen Sie!",
+"q": [
+[
+"(aufwachen, du) ___ auf, Alice!",
+"Wach"
+],
+[
+"(laufen, du) ___ zum Tee!",
+"Lauf"
+],
+[
+"(erzählen, du) ___ mir alles!",
+"Erzähl"
+]
+]
+},
+{
+"h": "Wortschatz · Kreuzworträtsel (Lösungswort)",
+"cross": [
+[
+"Alice will der Schwester alles ...",
+"ERZÄHLEN",
+0
+],
+[
+"Er ist der Mann der Königin.",
+"KÖNIG",
+2
+],
+[
+"Der Brief war ein ... mit Versen.",
+"GEDICHT",
+2
+],
+[
+"Alices Kopf liegt im Schoß ihrer ...",
+"SCHWESTER",
+4
+]
+],
+"sol": "ENDE"
+},
+{
+"type": "write",
+"h": "Abschluss (Evidenz 3) · Produktpräsentation mit Checkliste",
+"s3": 1,
+"task": "Präsentiere ein Produkt aus dem Wunderland (z. B. „Trink mich!“-Flaschen, Hüte vom Hutmacher, Pilz-Stücke). Vergleiche es mit anderen Produkten, nenne den Preis, begründe den Kauf und sag, was du dir für deine Firma wünschen würdest. Die Checkliste hakt sich beim Schreiben von selbst ab.",
+"checks": [
+[
+"Komparativ (… -er als …)",
+"\\p{L}+er als\\b"
+],
+[
+"Superlativ (am …sten / der, die, das …ste)",
+"\\bam \\p{L}+st(en)?\\b|\\b(der|die|das|den|dem)\\s+\\p{L}+(st|t)e[nrs]?\\b"
+],
+[
+"Konjunktiv II (würde, wäre, hätte, könnte, möchte)",
+"\\b(würde|wäre|hätte|könnte|möchte)\\p{L}*"
+],
+[
+"Nebensatz mit weil, dass, wenn oder als",
+"\\b(weil|dass|wenn)\\b|(^|[.,!?]\\s*)als\\b"
+],
+[
+"Preis (z. B. 5 €)",
+"\\d+([,.]\\d+)?\\s*(€|euro)"
+],
+[
+"mindestens 60 Wörter",
+"__W60"
+]
+]
+}
+]
+}
+];
+</script>
+<script>
+const RM=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"],PG=[1,15,29,41,59,67,95,112,130,147,162,176];
+const GLI=CH.length; // index of glossary page
+let cur=-1;const $=s=>document.querySelector(s);
+const OR='<svg class="orn" viewBox="0 0 240 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 12H92M148 12H232"/><path d="M120 3l8 9-8 9-8-9z" fill="currentColor"/><circle cx="103" cy="12" r="2.5" fill="currentColor"/><circle cx="137" cy="12" r="2.5" fill="currentColor"/><path d="M92 12c-5-8-12-8-14 0M148 12c5-8 12-8 14 0"/></svg>';
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const label=i=>CH[i].pre?"Über den Autor":"Kapitel "+RM[i-1];
+
+const IMG=n=>"img/"+n+".webp";
+const CREDIT='<small>Illustration von John Tenniel · 1865</small>';
+function hsh(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+/* ---- glossary word forms for in-text highlighting ---- */
+const base=w=>w.replace(/^(der|die|das|sich) /,"").replace(/!$/,"");
+function forms(e){const w=base(e[0]),lw=w.toLowerCase(),f=new Set([lw]);
+ if(!w.includes(" ")){
+  if(e[1]=="n.")["n","en","e","s","es","er","ern"].forEach(x=>f.add(lw+x));
+  if(e[1]=="adj.")["e","en","er","es","em"].forEach(x=>f.add(lw+x));
+  if(e[1]=="v."){const st=lw.replace(/e?n$/,"");["t","e","st","et","en","te","ten"].forEach(x=>f.add(st+x))}}
+ if(e[1]=="n."&&e[3]&&/^pl\. /.test(e[3]))f.add(base(e[3].replace(/^pl\. /,"")).toLowerCase());
+ if(e[4])e[4].split("|").forEach(x=>f.add(x.toLowerCase()));
+ return [...f]}
+function mark(html,gl,used){
+ const map=new Map();gl.forEach(e=>forms(e).forEach(f=>{if(!map.has(f))map.set(f,e)}));
+ const keys=[...map.keys()].sort((a,b)=>b.length-a.length);if(!keys.length)return html;
+ const re=new RegExp("(^|[^\\p{L}'’-])("+keys.map(esc).join("|")+")(?![\\p{L}-])","giu");
+ return html.split(/(<[^>]+>)/).map((seg,i)=>i%2?seg:seg.replace(re,(m,pre,word)=>{const e=map.get(word.toLowerCase());if(!e||used.has(e[0]))return m;used.add(e[0]);
+   return `${pre}<span class="w" tabindex="0" data-es="${e[2].replace(/"/g,"&quot;")}">${word}</span>`})).join("")}
+/* ---- exercises ---- */
+function ctrl(o,a,keep){if(!o)return `<input data-a="${a}" size="12" autocapitalize="off" autocomplete="off" spellcheck="false">`;
+ const opts=(keep||o.length<3)?o:o.slice().sort((x,y)=>hsh(x)-hsh(y));
+ return `<select data-a="${a}"><option value="">–</option>${opts.map(x=>`<option>${x}</option>`).join("")}</select>`}
+function cross(x){const mk=Math.max(...x.map(r=>r[2]));let s="",sol="";
+ x.forEach((r,i)=>{s+=`<div class="clue">${i+1}. ${r[0]}</div><div class="row"><span class="n">${i+1}</span><span style="width:${(mk-r[2])*2.1}em;flex:none"></span>`;
+ [...r[1]].forEach((c,j)=>{s+=`<input maxlength="1" data-a="${c}" class="${j==r[2]?"k":""}" aria-label="clue ${i+1}, letter ${j+1}">`;if(j==r[2])sol+=c});s+="</div>"});
+ return `<div class="cr">${s}</div><div class="tip" data-sol="${sol}">Lösungswort: ${"_ ".repeat(sol.length)}</div>`}
+function exHTML(e,i){if(e.type)return X3(e,i);if(e.task)return `<div class="ex task"><h3>${i+1} · ${e.h}</h3><div class="before">${e.task}</div><textarea class="free" rows="6" aria-label="${e.h.replace(/<[^>]+>/g,"")}" placeholder="Schreib hier …"></textarea></div>`;let h=`<div class="ex${e.wide?" wide":""}"><h3>${i+1} · ${e.h}</h3>${e.tip?`<div class="tip">${e.tip}</div>`:""}`;
+ h+=e.cross?cross(e.cross):"<ol>"+e.q.map(([t,a,o])=>`<li>${t.includes("___")?t.replace("___",ctrl(o,a,e.keep)):t+" "+ctrl(o,a,e.keep)}</li>`).join("")+"</ol>";
+ return h+`<button onclick="chk(this)">Prüfen</button><span class="res"></span></div>`}
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g," ").replace(/[.!?]+$/,"").trim();
+function chk(b){const box=b.parentElement;let ok=0,n=0;
+ box.querySelectorAll("[data-a]").forEach(el=>{if(el.classList.contains("tip"))return;n++;
+  const g=el.dataset.a.split("|").some(a=>norm(a)===norm(el.value)&&el.value!=="");if(g)ok++;el.classList.toggle("ok",g);el.classList.toggle("bad",!g&&el.value!=="")});
+ const sol=box.querySelector("[data-sol]");if(sol&&ok==n)sol.textContent="Lösungswort: "+sol.dataset.sol;
+ box.querySelector(".res").textContent=`${ok} / ${n} richtig`+(ok==n?" ✓ Sehr gut!":"");rep(box,ok,n)}
+/* ---- 3. Schnitt: one interactive activity per chapter, each of a different type ---- */
+function shuf(a,seed){let r=a.map((x,i)=>[x,hsh(seed+"|"+x+"|"+i)]).sort((p,q)=>p[1]-q[1]).map(p=>p[0]);
+ if(a.length>1&&r.every((x,i)=>x===a[i]))r=r.slice(1).concat(r[0]);return r}
+const T3={
+ order:{n:e=>e.items.length,key:e=>e.items.map(it=>(it.pre?it.pre+" ":"")+it.t.join(" ")+(it.post||"")).join(" · "),
+  html:e=>e.items.map((it,k)=>`<div class="ord" data-k="${k}"><div class="ordline">${k+1}. ${it.pre?it.pre+" ":""}<span class="ans"></span>${it.post||""}</div><div class="pool">${shuf(it.t,"o"+k).map(t=>`<span class="tok" tabindex="0">${t}</span>`).join("")}</div></div>`).join(""),
+  check:(box,e)=>{let ok=0;box.querySelectorAll(".ord").forEach(d=>{const it=e.items[+d.dataset.k],got=[...d.querySelectorAll(".ans .tok")].map(x=>x.textContent);
+   const g=got.join("|")===it.t.join("|");if(g)ok++;d.classList.toggle("ok",g);d.classList.toggle("bad",!g&&got.length>0)});return ok}},
+ grid:{n:e=>e.rows.length*(e.head.length-1),key:e=>e.rows.map(r=>r.map(x=>x.split("|")[0]).join(" – ")).join("; "),std:1,
+  html:e=>`<table class="gl g3"><tr>${e.head.map(h=>`<td class="sc">${h}</td>`).join("")}</tr>${e.rows.map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1).map(a=>`<td><input data-a="${a}" size="11" autocapitalize="off" autocomplete="off" spellcheck="false"></td>`).join("")}</tr>`).join("")}</table>`},
+ dialog:{n:e=>e.steps.filter(s=>s.opts).length,key:e=>e.steps.filter(s=>s.opts).map(s=>s.opts[s.a]).join(" / "),auto:1,
+  html:e=>`<div class="dlg qlive">${e.steps.map((s,k)=>s.opts?`<div class="st choice hid" data-k="${k}">${shuf(s.opts.map((o,j)=>j+"§"+o),"d"+k).map(x=>{const[j,o]=x.split("§");return `<span class="opt" data-c="${j}" tabindex="0">${o}</span>`}).join("")}</div>`:`<div class="st them hid" data-k="${k}"><b>${s.who}:</b> ${s.say}</div>`).join("")}<div class="dres"></div></div>
+   <ol class="qprint">${e.steps.map((s,k)=>s.opts?`<li>Alice: ${shuf(s.opts,"d"+k).map((o,j)=>"abc"[j]+") "+o).join(" &nbsp; ")}</li>`:`<li><b>${s.who}:</b> ${s.say}</li>`).join("")}</ol>`,
+  init:(box,e)=>dlgNext(box,e)},
+ sort:{n:e=>e.items.length,key:e=>e.items.map((it,k)=>(k+1)+" "+e.cats[it[1]].split(" ")[0]).join(", "),
+  html:e=>e.items.map((it,k)=>`<div class="row3" data-k="${k}"><span>${k+1}. ${it[0]}</span><span>${e.cats.map((c,j)=>`<span class="cat" data-c="${j}" tabindex="0">${c}</span>`).join("")}</span></div>`).join(""),
+  check:(box,e)=>{let ok=0;box.querySelectorAll(".row3").forEach(r=>{const s=r.querySelector(".cat.sel"),g=!!s&&+s.dataset.c===e.items[+r.dataset.k][1];if(g)ok++;r.classList.toggle("ok",g);r.classList.toggle("bad",!g&&!!s)});return ok}},
+ pair:{n:e=>e.pairs.length,key:e=>e.pairs.map(p=>p[0]+" "+p[1]).join(" · "),
+  html:e=>`<div class="pairs"><div>${e.pairs.map((p,k)=>`<span class="pl" data-k="${k}" tabindex="0">${p[0]}</span>`).join("")}</div><div>${shuf(e.pairs.map((p,k)=>k),"p").map(k=>`<span class="pr" data-k="${k}" tabindex="0">${e.pairs[k][1]}</span>`).join("")}</div></div>`,
+  check:(box,e)=>{let ok=0;box.querySelectorAll(".pl").forEach(l=>{const g=l.dataset.to===l.dataset.k;if(g)ok++;l.classList.toggle("ok",g);l.classList.toggle("bad",!g&&l.dataset.to!=null)});return ok}},
+ pick:{n:e=>e.qs.length,key:e=>e.qs.map((q,k)=>(k+1)+" "+q[1]).join(", "),
+  html:e=>`<div class="cards">${e.cards.map(c=>`<div class="card"><b>${c.id}</b><div><i>${c.name}</i></div><div>${c.price}</div><div class="k">${c.info}</div></div>`).join("")}</div>`+e.qs.map((q,k)=>`<div class="row3" data-k="${k}"><span>${k+1}. ${q[0]}</span><span>${e.cards.map(c=>`<span class="cat" data-c="${c.id}" tabindex="0">${c.id}</span>`).join("")}</span></div>`).join(""),
+  check:(box,e)=>{let ok=0;box.querySelectorAll(".row3").forEach(r=>{const s=r.querySelector(".cat.sel"),g=!!s&&s.dataset.c===e.qs[+r.dataset.k][1];if(g)ok++;r.classList.toggle("ok",g);r.classList.toggle("bad",!g&&!!s)});return ok}},
+ bank:{n:e=>(e.text.match(/\[[^\]]+\]/g)||[]).length,key:e=>(e.text.match(/\[[^\]]+\]/g)||[]).map(x=>x.slice(1,-1)).join(" · "),
+  html:e=>{const ans=(e.text.match(/\[[^\]]+\]/g)||[]).map(x=>x.slice(1,-1));
+   return `<div class="bank">${shuf(ans.concat(e.bank||[]),"b").map(w=>`<span class="chip" tabindex="0">${w}</span>`).join("")}</div><p class="btext">${e.text.replace(/\[([^\]]+)\]/g,(m,a)=>`<span class="gap" data-g="${a}" tabindex="0"></span>`)}</p>`},
+  check:(box,e)=>{let ok=0;box.querySelectorAll(".gap").forEach(g=>{const v=norm(g.textContent),r=v===norm(g.dataset.g);if(r)ok++;g.classList.toggle("ok",r);g.classList.toggle("bad",!r&&v!=="")});return ok}},
+ quiz:{n:e=>e.qs.length,key:e=>e.qs.map((q,k)=>(k+1)+" "+q[1][q[2]]).join(" · "),auto:1,
+  html:e=>`<div class="qlive"><div class="qbar"><i></i></div><div class="qinfo"></div><div class="qq"></div><div class="qopts"></div><div class="dres"></div></div>
+   <ol class="qprint">${e.qs.map((q,k)=>`<li>${q[0]}<br>${shuf(q[1],"q"+k).map((o,j)=>"abc"[j]+") "+o).join(" &nbsp; ")}</li>`).join("")}</ol>`,
+  init:(box,e)=>{box._q={k:0,ok:0,streak:0,best:0};quizShow(box,e)}},
+ anagram:{n:e=>e.words.length,key:e=>e.words.map(w=>w[0]).join(", "),std:1,
+  html:e=>"<ol>"+e.words.map((w,k)=>`<li><span class="tiles">${shuf([...w[0]],"a"+k).map(c=>`<span>${c}</span>`).join("")}</span><div class="clue2"><i>${w[1]}</i></div><input data-a="${w[0]}" size="14" autocapitalize="off" autocomplete="off" spellcheck="false"></li>`).join("")+"</ol>"},
+ seq:{n:e=>e.items.length,key:e=>e.items.map((s,k)=>(k+1)+". "+s).join(" "),
+  html:e=>`<ol class="seq">${shuf(e.items.map((s,k)=>k),"s").map(k=>`<li data-k="${k}"><span class="mv" data-d="-1" tabindex="0" aria-label="nach oben">▲</span><span class="mv" data-d="1" tabindex="0" aria-label="nach unten">▼</span><span>${e.items[k]}</span></li>`).join("")}</ol>`,
+  check:(box,e)=>{let ok=0;[...box.querySelectorAll(".seq li")].forEach((li,p)=>{const g=+li.dataset.k===p;if(g)ok++;li.classList.toggle("ok",g);li.classList.toggle("bad",!g)});return ok}},
+ spot:{n:e=>e.items.length,key:e=>e.items.map((s,k)=>(k+1)+" "+(s.match(/\*([^*]+)\*/g)||[]).map(x=>x.replace(/\*/g,"")).join("/")).join(" · "),
+  html:e=>e.items.map((s,k)=>`<p class="spotp" data-k="${k}">${k+1}. ${s.split(" ").map(w=>{const bad=/^\*.*\*[.,!?]?$/.test(w);return `<span class="sp" data-b="${bad?1:0}" tabindex="0">${w.replace(/\*/g,"")}</span>`}).join(" ")}</p>`).join(""),
+  check:(box,e)=>{let ok=0;box.querySelectorAll(".spotp").forEach(p=>{const s=p.querySelector(".sp.sel"),g=!!s&&s.dataset.b==="1";if(g)ok++;p.classList.toggle("ok",g);p.classList.toggle("bad",!g&&!!s);
+   p.querySelectorAll(".sp").forEach(x=>x.classList.toggle("hit",x.dataset.b==="1"&&!!s))});return ok}},
+ write:{n:()=>0,key:()=>"<i>freie Aufgabe</i>",auto:1,
+  html:e=>`<div class="before">${e.task}</div><textarea class="free" rows="8" aria-label="Produktpräsentation" placeholder="Schreib hier …"></textarea><div class="wc"></div><ul class="chk3">${e.checks.map(c=>`<li data-re="${c[1].replace(/"/g,"&quot;")}">${c[0]}</li>`).join("")}</ul>`,
+  init:(box)=>writeCheck(box)},
+};
+function X3(e,i){const t=T3[e.type];
+ return `<div class="ex x3 t-${e.type}" data-i="${i}"><h3>${i+1} · ${e.h}</h3>${e.tip?`<div class="tip">${e.tip}</div>`:""}${t.html(e)}${t.auto?"":`<button onclick="${t.std?"chk(this)":"chk3(this)"}">Prüfen</button>`}<span class="res"></span></div>`}
+function N3(e){return T3[e.type].n(e)}
+function K3(e){return T3[e.type].key(e)}
+function ex3(box){return CH[cur].ex[+box.dataset.i]}
+function done3(box,ok,n){box.querySelector(".res").textContent=`${ok} / ${n} richtig`+(ok==n?" ✓ Sehr gut!":"");rep(box,ok,n)}
+function chk3(b){const box=b.closest(".ex"),e=ex3(box);done3(box,T3[e.type].check(box,e),N3(e))}
+function init3(){document.querySelectorAll("#book .x3").forEach(box=>{const e=ex3(box),t=T3[e.type];if(t.init)t.init(box,e)})}
+/* dialog */
+function dlgNext(box,e){const sts=[...box.querySelectorAll(".dlg .st")];
+ for(const s of sts){s.classList.remove("hid");if(s.classList.contains("choice")&&!s.classList.contains("solved"))return}
+ const n=N3(e),ok=box.querySelectorAll(".choice.solved:not(.miss)").length;box.querySelector(".dlg .dres").textContent="Ende des Dialogs.";done3(box,ok,n)}
+/* quiz */
+function quizShow(box,e){const s=box._q,q=e.qs[s.k],n=e.qs.length;
+ box.querySelector(".qbar i").style.width=(100*s.k/n)+"%";
+ if(!q){box.querySelector(".qq").textContent="";box.querySelector(".qopts").innerHTML=`<span class="qo again" tabindex="0">↺ Noch einmal spielen</span>`;
+  box.querySelector(".qinfo").textContent=`Längste Serie: ${s.best}`;done3(box,s.ok,n);return}
+ box.querySelector(".qinfo").textContent=`Frage ${s.k+1} von ${n} · Serie: ${s.streak}`;box.querySelector(".qq").textContent=q[0];
+ box.querySelector(".qopts").innerHTML=shuf(q[1].map((o,j)=>j+"§"+o),"q"+s.k).map(x=>{const[j,o]=x.split("§");return `<span class="qo" data-c="${j}" tabindex="0">${o}</span>`}).join("")}
+/* writing checklist */
+function writeCheck(box){const ta=box.querySelector("textarea.free");if(!ta)return;const v=ta.value,w=(v.match(/\p{L}+/gu)||[]).length;
+ box.querySelector(".wc").textContent=`${w} Wörter`;
+ box.querySelectorAll(".chk3 li").forEach(li=>{const r=li.dataset.re;li.classList.toggle("on",r==="__W60"?w>=60:new RegExp(r,"iu").test(v))})}
+document.addEventListener("input",ev=>{const box=ev.target.closest&&ev.target.closest(".t-write");if(box)writeCheck(box)});
+document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".tok,.opt,.cat,.pl,.pr,.chip,.gap,.qo,.mv,.sp")){ev.preventDefault();ev.target.click()}});
+document.addEventListener("click",ev=>{const el=ev.target.closest&&ev.target.closest(".tok,.opt,.cat,.pl,.pr,.chip,.gap,.qo,.mv,.sp");if(!el)return;
+ const box=el.closest(".x3");if(!box)return;const e=ex3(box);
+ if(el.matches(".tok")){const d=el.closest(".ord");(el.parentElement.classList.contains("pool")?d.querySelector(".ans"):d.querySelector(".pool")).appendChild(el);d.classList.remove("ok","bad")}
+ else if(el.matches(".cat")){el.parentElement.querySelectorAll(".cat").forEach(x=>x.classList.toggle("sel",x===el));el.closest(".row3").classList.remove("ok","bad")}
+ else if(el.matches(".sp")){const p=el.closest(".spotp");p.querySelectorAll(".sp").forEach(x=>{x.classList.toggle("sel",x===el);x.classList.remove("hit")});p.classList.remove("ok","bad")}
+ else if(el.matches(".pl")){box.querySelectorAll(".pl").forEach(x=>x.classList.toggle("sel",x===el))}
+ else if(el.matches(".pr")){const l=box.querySelector(".pl.sel");if(!l)return;
+  box.querySelectorAll(".pl").forEach(x=>{if(x.dataset.to===el.dataset.k){delete x.dataset.to;delete x.dataset.n;x.classList.remove("ok","bad")}});
+  box.querySelectorAll(".pr").forEach(x=>{if(x.dataset.n===String(+l.dataset.k+1))delete x.dataset.n});
+  l.dataset.to=el.dataset.k;l.dataset.n=+l.dataset.k+1;el.dataset.n=+l.dataset.k+1;l.classList.remove("sel","ok","bad")}
+ else if(el.matches(".chip")){const g=box.querySelector(".gap.sel");if(g){g.textContent=el.textContent;g.classList.remove("sel","ok","bad")}else box.querySelectorAll(".chip").forEach(x=>x.classList.toggle("sel",x===el))}
+ else if(el.matches(".gap")){const c=box.querySelector(".chip.sel");if(c){el.textContent=c.textContent;c.classList.remove("sel");el.classList.remove("ok","bad")}
+  else if(el.textContent){el.textContent="";el.classList.remove("ok","bad")}else box.querySelectorAll(".gap").forEach(x=>x.classList.toggle("sel",x===el))}
+ else if(el.matches(".mv")){const li=el.closest("li"),d=+el.dataset.d;if(d<0&&li.previousElementSibling)li.parentElement.insertBefore(li,li.previousElementSibling);
+  else if(d>0&&li.nextElementSibling)li.parentElement.insertBefore(li.nextElementSibling,li);box.querySelectorAll(".seq li").forEach(x=>x.classList.remove("ok","bad"));el.focus()}
+ else if(el.matches(".opt")){const st=el.closest(".st"),k=+st.dataset.k;if(st.classList.contains("solved"))return;
+  if(+el.dataset.c===e.steps[k].a){st.classList.add("solved");st.classList.add("me");st.innerHTML=`<b>Alice:</b> ${el.textContent}`;dlgNext(box,e)}
+  else{el.classList.add("bad");st.classList.add("miss")}}
+ else if(el.matches(".qo")){const s=box._q;if(el.classList.contains("again")){box._q={k:0,ok:0,streak:0,best:0};quizShow(box,e);return}
+  if(s.lock)return;s.lock=1;const q=e.qs[s.k],g=+el.dataset.c===q[2];
+  el.classList.add(g?"ok":"bad");if(!g)box.querySelectorAll(".qo").forEach(x=>{if(+x.dataset.c===q[2])x.classList.add("ok")});
+  if(g){s.ok++;s.streak++;s.best=Math.max(s.best,s.streak)}else s.streak=0;
+  setTimeout(()=>{s.lock=0;s.k++;quizShow(box,e)},g?650:1300)}
+});
+
+/* ---- pages ---- */
+function fig(b){if(b.imgs)return `<figure><div class="gal">${b.imgs.map(n=>`<img src="${IMG(n)}" alt="${b.cap.replace(/<[^>]+>/g,"").replace(/"/g,"&quot;")}" loading="lazy">`).join("")}</div><figcaption>${b.cap}${CREDIT}</figcaption></figure>`;
+ return `<figure><img loading="lazy" src="${IMG(b.img)}" alt="${b.cap.replace(/<[^>]+>/g,"").replace(/"/g,"&quot;")}"><figcaption>${b.cap}${CREDIT}</figcaption></figure>`}
+function glTable(gl){return `<table class="gl">${gl.map(e=>`<tr><td>${e[0]}${e[3]?` <span style="font-weight:400;font-style:italic">(${e[3]})</span>`:""}</td><td class="t">${e[1]}</td><td>${e[2]}</td></tr>`).join("")}</table>`}
+function cover(){return `<div class="c sc">Lesen und Üben · Niveau A2</div>${OR}<h1>Alice im<br>Wunderland</h1>
+<p class="k"><i>nach Lewis Carroll<br>für Deutschlernende adaptiert, mit den Original-Illustrationen von John Tenniel</i></p>
+<figure class="front"><img src="${IMG(1)}" alt="Der Herzkönig und die Herzkönigin auf dem Thron, mit dem Weißen Kaninchen"><figcaption>Frontispiz der Erstausgabe, 1865${CREDIT}</figcaption></figure>
+${OR}<h2 class="sc" style="letter-spacing:.2em;font-style:normal">INHALT.</h2>
+<div class="toc"><div class="sc" style="display:flex;justify-content:space-between;font-size:.7rem"><span>Kapitel</span><span>Seite</span></div>
+${CH.map((c,i)=>`<a onclick="go(${i})"><span class="rn sc">${c.pre?"Vorwort":"Kapitel "+RM[i-1]+"."}</span><span class="sc tt">${c.pre?"Über den Autor":c.title}</span><i></i><span>${c.pre?"v":PG[i-1]}</span></a>`).join("")}
+<a onclick="go(${GLI})"><span class="rn sc">Anhang</span><span class="sc tt">Glossar A–Z · Unregelmäßige Verben</span><i></i><span>191</span></a></div>
+<p class="hint">Seitenzahlen der Originalausgabe von 1865.</p>
+<p class="k" style="margin-top:20px"><i>Tipp: Wörter mit gepunkteter Linie stehen im Glossar. Tippe oder zeige darauf, um die Bedeutung auf Spanisch zu sehen.</i></p><p class="k"><i>Nach jedem Kapitel: Übungen zum 1. und 2. Schnitt und ein Block <b>3. Schnitt</b> (Komparativ und Superlativ, Konjunktiv II, Nebensätze mit weil, dass, wenn, als, Handel und Berufswünsche).</i></p>`}
+function chapter(i){const c=CH[i],used=new Set();let first=true;
+ let h=`<div class="c sc">${c.pre?"Vorwort · Über den Autor":"Kapitel "+RM[i-1]}</div><h2>${c.title}</h2>${OR}`;
+ if(c.before)h+=`<div class="before"><b>Vor dem Lesen</b> · ${c.before}</div>`;
+ h+=`<div class="text">${c.body.map(b=>typeof b=="string"?`<p${first?(first=false,' class="first"'):""}>${mark(b,c.gl,used)}</p>`:fig(b)).join("")}</div>`;
+ if(c.bib)h+=`${OR}<h2 class="sec">Bibliographie</h2><ul class="bib">${c.bib.map(b=>`<li>${b}</li>`).join("")}</ul>`;
+ h+=`${OR}<details class="fold glx"><summary><h2 class="sec">Glossar <span style="font-size:.8em;opacity:.7">· Glosario</span></h2><span class="cnt">(${c.gl.length} Wörter · öffnen / schließen)</span></summary>${glTable(c.gl)}</details>`;
+ h+=`${OR}<h2 class="sec">Übungen</h2>`+c.ex.map((e,i)=>(e.s3&&!(c.ex[i-1]||{}).s3?S3H:"")+exHTML(e,i)).join("");return h}
+const S3H=`${OR}<h2 class="sec">Übungen · 3. Schnitt</h2><p class="s3note"><b>Eine Aktivität pro Kapitel – jedes Mal ein anderes Format!</b><br>Woche 11–14: Handel und Verhandlungen · Komparativ und Superlativ · Berufswünsche und Konjunktiv II · Nebensätze mit <i>weil, dass, wenn, als</i></p>`;
+function allWords(){const m=new Map();CH.forEach((c,i)=>c.gl.forEach(e=>{const k=e[0].toLowerCase();
+ if(!m.has(k))m.set(k,{e,es:new Set([e[2]]),ch:new Set()});const o=m.get(k);o.es.add(e[2]);o.ch.add(c.pre?"Vorw.":RM[i-1]);if(e[3]&&!o.e[3])o.e=e}));
+ return [...m.values()].sort((a,b)=>base(a.e[0]).localeCompare(base(b.e[0]),"de",{sensitivity:"base"}))}
+function irregular(){const m=new Map();CH.forEach(c=>c.gl.forEach(e=>{if(e[1]=="v."&&e[3]&&e[3].includes("–")&&!m.has(e[0]))m.set(e[0],e)}));
+ return [...m.values()].sort((a,b)=>base(a[0]).localeCompare(base(b[0]),"de"))}
+const LET=w=>base(w)[0].toUpperCase().replace("Ä","A").replace("Ö","O").replace("Ü","U");
+function glossary(){const W=allWords(),L=[...new Set(W.map(o=>LET(o.e[0])))];let cur0="";
+ let h=`<div class="c sc">Anhang</div><h2>Glossar A–Z</h2>${OR}<p class="k"><i>Alle Wörter aus den Kapiteln (${W.length} Wörter), mit der Bedeutung auf Spanisch und dem Kapitel, in dem sie vorkommen.</i></p>
+ <div class="az"><input id="q" placeholder="Ein Wort auf Deutsch oder Spanisch suchen…" oninput="filt(this.value)" aria-label="Im Glossar suchen"></div>
+ <div class="letters">${L.map(l=>`<a onclick="openL('${l}')">${l}</a>`).join("")}</div><div class="foldbar"><button onclick="foldAll(true)">Alle öffnen</button><button onclick="foldAll(false)">Alle schließen</button></div><div id="azl" class="az">`;
+ W.forEach(o=>{const l=LET(o.e[0]);if(l!==cur0){if(cur0)h+="</table></details>";h+=`<details class="fold lt" id="L-${l}"><summary><h4>${l}</h4><span class="cnt">${W.filter(o=>LET(o.e[0])===l).length} Wörter</span></summary><table class="gl">`;cur0=l}
+  h+=`<tr data-s="${(o.e[0]+" "+[...o.es].join(" ")).toLowerCase().replace(/"/g,"")}"><td>${o.e[0]}${o.e[3]?` <span style="font-weight:400;font-style:italic">(${o.e[3]})</span>`:""}</td><td class="t">${o.e[1]}</td><td>${[...o.es].join("; ")}</td><td class="ch">${[...o.ch].join(", ")}</td></tr>`});
+ h+=`</table></details></div>${OR}<details class="fold irr" open><summary><h2 class="sec">Starke und unregelmäßige Verben</h2><span class="cnt">(${irregular().length} Verben)</span></summary><p class="k"><i>Infinitiv → Präteritum – Perfekt. Auswendig lernen!</i></p><table class="gl"><tr><td class="sc" style="font-weight:400">Infinitiv</td><td class="sc">Präteritum – Perfekt</td><td class="sc">Español</td></tr>${irregular().map(e=>`<tr><td>${e[0]}</td><td><i>${e[3]}</i></td><td>${e[2]}</td></tr>`).join("")}</table></details>`;
+ return h}
+function filt(v){v=v.toLowerCase().trim();document.querySelectorAll("#azl tr").forEach(r=>r.style.display=!v||r.dataset.s.includes(v)?"":"none");
+ document.querySelectorAll("#azl details").forEach(d=>{const any=[...d.querySelectorAll("tr")].some(r=>r.style.display!=="none");d.style.display=any?"":"none";d.open=!!v&&any})}
+function foldAll(o){document.querySelectorAll("#azl details").forEach(d=>d.open=o)}
+function openL(l){const d=document.getElementById("L-"+l);d.open=true;d.scrollIntoView()}
+function go(n){collect();cur=n;show()}
+function show(){let h=cur<0?cover():cur===GLI?glossary():chapter(cur);
+ if(cur>=0)h+=`<div class="pg"><button onclick="go(${cur-1})">← ${cur?"Zurück":"Titel"}</button><button onclick="go(-1)">Inhalt</button><button ${cur>=GLI?"disabled":""} onclick="go(${cur+1})">${cur==GLI-1?"Glossar":"Weiter"} →</button></div>`;
+ $("#book").innerHTML=h;VIS.add(cur);restore();init3();scrollTo(0,0);save()}
+/* ---- progress (SCORM 1.2, only when inside an LMS such as Moodle) ---- */
+const SC={},VIS=new Set(),ANS={};let api=null,done=false;
+(function(){let w=window,t=0;try{while(w&&!w.API&&w.parent&&w.parent!==w&&t<20){w=w.parent;t++}api=(w&&w.API)||(window.opener&&window.opener.API)||null}catch(e){api=null}
+ if(api){api.LMSInitialize("");const st=api.LMSGetValue("cmi.core.lesson_status");if(st==="not attempted"||!st)api.LMSSetValue("cmi.core.lesson_status","incomplete");if(st==="completed"||st==="passed")done=true;
+  try{const d=JSON.parse(api.LMSGetValue("cmi.suspend_data")||"{}");if(d.s)Object.assign(SC,d.s);if(d.v)d.v.forEach(x=>VIS.add(x));if(d.a)Object.assign(ANS,d.a);if(d.d)done=true;if(typeof d.c==="number"&&d.c<=GLI)cur=d.c}catch(e){}
+  addEventListener("beforeunload",()=>{save();api.LMSFinish("")})}})();
+const TOT=CH.reduce((a,c)=>a+c.ex.reduce((b,e)=>b+(e.type?N3(e):e.cross?e.cross.reduce((x,r)=>x+r[1].length,0):(e.q||[]).length),0),0);
+const fields=()=>[...document.querySelectorAll("#book [data-a], #book textarea.free")].filter(e=>!e.classList.contains("tip"));
+function collect(){if(cur>=0&&cur<GLI)ANS[cur]=fields().map(e=>e.value)}
+function restore(){const a=ANS[cur];if(!a)return;fields().forEach((e,k)=>{if(a[k]!=null)e.value=a[k]})}
+function save(){if(!api)return;collect();const sum=Object.values(SC).reduce((a,b)=>a+b,0);
+ if([...VIS].filter(x=>x>=0&&x<GLI).length>=CH.length)done=true;
+ let d=JSON.stringify({c:cur,s:SC,v:[...VIS],a:ANS,d:done});if(d.length>3900)d=JSON.stringify({c:cur,s:SC,v:[...VIS],d:done});
+ api.LMSSetValue("cmi.suspend_data",d);api.LMSSetValue("cmi.core.lesson_location",String(cur));
+ api.LMSSetValue("cmi.core.score.min","0");api.LMSSetValue("cmi.core.score.max","100");api.LMSSetValue("cmi.core.score.raw",String(Math.round(100*sum/TOT)));
+ api.LMSSetValue("cmi.core.lesson_status",done?"completed":"incomplete");api.LMSCommit("")}
+function rep(box,ok,n){const idx=[...document.querySelectorAll(".ex")].indexOf(box);SC[cur+"-"+idx]=ok;save()}
+document.addEventListener("change",()=>save());
+show();
+</script></body></html>
