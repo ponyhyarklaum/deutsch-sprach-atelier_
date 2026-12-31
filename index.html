@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deutsch · Atelier</title>
-<meta name="description" content="Aula gratuita de alemán, inglés, francés y español de A1 a C2: gramática con cuestionarios, conjugador, gramática contrastiva y recursos oficiales.">
+<title>Atelier · alemán, inglés, francés y español de A1 a C2</title>
+<meta name="description" content="Aprenda alemán, inglés, francés y español gratis: 50 clásicos adaptados por nivel con narración, actividades interactivas, gramática con cuestionarios y conjugador.">
+<meta name="theme-color" content="#fbf8f2">
+<meta property="og:title" content="Atelier · lenguas y lecturas, de A1 a C2">
+<meta property="og:description" content="50 clásicos adaptados con narración, actividades y gramática en cuatro lenguas. Gratis y sin registro.">
+<meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="media/images/favicon-32.png">
 <link rel="apple-touch-icon" href="media/images/apple-touch-icon.png">
 <link rel="stylesheet" href="css/fonts.css">
@@ -13,6 +17,7 @@
 <link rel="stylesheet" href="css/lectura.css">
 <link rel="stylesheet" href="css/idiomas.css">
 <link rel="stylesheet" href="css/curso.css">
+<link rel="stylesheet" href="css/foco.css">
 </head>
 <body>
 <div class="app">
@@ -41,7 +46,7 @@
   </header>
   <div class="content">
 
-<section id="m-home">
+<section id="m-home" class="hide">
   <h1 class="greet"><span class="de" id="greetDe">Willkommen</span><span id="greetEs">Bienvenido</span></h1>
   <p class="greetsub">Un solo espacio para el alemán, de A1 a C2: itinerario lineal por niveles, léxico clasificado, morfología verbal descompuesta, teoría con evaluación inmediata, relatos con audio, inmersión audiovisual y simulacro de examen oficial.</p>
   <div id="cont"></div>
@@ -260,7 +265,7 @@
 
 
 <!-- ============ LISTA ============ -->
-<section id="m-lista">
+<section id="m-lista" class="hide">
   <div class="stats" id="stats"></div>
   <div class="toolbar">
     <div class="search">
@@ -479,42 +484,58 @@
   </div>
   <div class="db" id="dBody"></div>
 </dialog>
-<script src="data/verbos.js"></script>
-<script src="data/irregulares.js"></script>
-<script src="data/lexico.js"></script>
-<script src="data/gramatica.js"></script>
-<script src="data/relatos.js"></script>
-<script src="data/sintaxis.js"></script>
-<script src="data/examenes.js"></script>
-<script src="data/curriculo.js"></script>
-<script src="data/en.js"></script>
-<script src="data/fr.js"></script>
-<script src="data/es.js"></script>
-<script src="data/tiempos.js"></script>
-<script src="data/contraste.js"></script>
-<script src="data/lecturas.js"></script>
-<script src="data/linguistica.js"></script>
-<script src="data/cultura.js"></script>
-<script src="data/paises.js"></script>
-<script src="data/lingcurso.js"></script>
-<script src="js/app.js"></script>
-<script src="js/performance.js"></script>
-<script src="modules/oesterreich.js"></script>
-<script src="modules/schweiz.js"></script>
-<script src="modules/bibliografia.js"></script>
-<script src="modules/stammformen.js"></script>
-<script src="modules/legal.js"></script>
-<script src="modules/cuenta.js"></script>
-<script src="modules/conjugador.js"></script>
-<script src="modules/practica.js"></script>
-<script src="modules/curso.js"></script>
-<script src="modules/linguistica.js"></script>
-<script src="modules/idiomas.js"></script>
-<script src="modules/anuncios.js" data-web></script>
-<script src="modules/lectura.js"></script>
-<script src="modules/interfaz.js"></script>
-<script src="modules/bombillo.js"></script>
-<script src="modules/azar.js"></script>
-<script src="js/scorm.js"></script>
+<script src="js/texto.js" defer></script>
+<script src="js/ui.js" defer></script>
+<script src="js/voz.js" defer></script>
+<script src="data/verbos.js" defer></script>
+<script src="data/irregulares.js" defer></script>
+<script src="data/lexico.js" defer></script>
+<script src="data/gramatica.js" defer></script>
+<script src="data/relatos.js" defer></script>
+<script src="data/sintaxis.js" defer></script>
+<script src="data/examenes.js" defer></script>
+<script src="data/curriculo.js" defer></script>
+<script src="data/en.js" defer></script>
+<script src="data/fr.js" defer></script>
+<script src="data/es.js" defer></script>
+<script src="data/tiempos.js" defer></script>
+<script src="data/contraste.js" defer></script>
+<script src="data/lecturas.js" defer></script>
+<script src="data/linguistica.js" defer></script>
+<script src="data/cultura.js" defer></script>
+<script src="data/paises.js" defer></script>
+<script src="data/lingcurso.js" defer></script>
+<script src="data/banco.js" defer></script>
+<script src="data/cuentos/de.js" defer></script>
+<script src="data/cuentos/en.js" defer></script>
+<script src="data/cuentos/fr.js" defer></script>
+<script src="data/cuentos/es.js" defer></script>
+<script src="data/cuentos/tiempos.js" defer></script>
+<script src="data/cuentos/sonidos.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/performance.js" defer></script>
+<script src="modules/oesterreich.js" defer></script>
+<script src="modules/schweiz.js" defer></script>
+<script src="modules/bibliografia.js" defer></script>
+<script src="modules/stammformen.js" defer></script>
+<script src="modules/legal.js" defer></script>
+<script src="modules/cuenta.js" defer></script>
+<script src="modules/conjugador.js" defer></script>
+<script src="modules/practica.js" defer></script>
+<script src="modules/curso.js" defer></script>
+<script src="modules/linguistica.js" defer></script>
+<script src="modules/idiomas.js" defer></script>
+<script src="modules/anuncios.js" data-web defer></script>
+<script src="modules/lectura.js" defer></script>
+<script src="modules/interfaz.js" defer></script>
+<script src="modules/bombillo.js" defer></script>
+<script src="modules/azar.js" defer></script>
+<script src="modules/escenas.js" defer></script>
+<script src="modules/corrector.js" defer></script>
+<script src="modules/juegos.js" defer></script>
+<script src="modules/biblioteca.js" defer></script>
+<script src="modules/portada.js" defer></script>
+<script src="modules/rutas.js" defer></script>
+<script src="js/scorm.js" defer></script>
 </body>
 </html>
