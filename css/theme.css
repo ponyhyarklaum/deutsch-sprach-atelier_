@@ -10,7 +10,7 @@
   --mono:var(--ui); --code:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
   /* blanco puro acrílico */
   --bg:#ffffff; --bg2:#f5f5f7; --card:#ffffff; --card-solid:#ffffff;
-  --ink:#0b0b0d; --ink2:#3a3a40; --ink3:#7c7c84;
+  --ink:#0b0b0d; --ink2:#3a3a40; --ink3:#66666e;
   --line:rgba(0,0,0,.09); --line2:rgba(0,0,0,.045);
   --hl:inset 0 1px 0 rgba(255,255,255,.9);
   --shadow:0 2px 10px -4px rgba(0,0,0,.10);

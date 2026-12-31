@@ -151,6 +151,8 @@ gramTheory=function(i){
   sq.insertAdjacentHTML('beforebegin',profundizar(GRAM[i]));
   const b=document.querySelector('#gramOut .bk-all'); if(b) b.onclick=()=>{navSel='biblio';goDestino('biblio');sideNav();};
 };
+/* capítulos equivalentes de una unidad: Grammatik aktiv primero; si no la cubre, la siguiente gramática del contraste */
+window.CAPITULOS={de(id){ const c=CAP[id]||{}, k=['GA','GB'].filter(x=>c[x]); return (k.length?k:['MS','OS','ÜG','RU'].filter(x=>c[x]).slice(0,2)).map(x=>[CAPN[x][0],(CAPN[x][1]?CAPN[x][1]+' ':'')+c[x]]); }};
 /* --- registro en la navegación --- */
 PAGES.biblio=['Grammatikbücher','allgemein','bib']; MINI.biblio='shelf'; COLOR.biblio='#8a6fd0';
 RECT.biblio=['Grammatikbücher','Gramáticas recomendadas'];

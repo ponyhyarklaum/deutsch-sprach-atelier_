@@ -8,7 +8,6 @@ const KINDL = {reg:'Regulares',str:'Irregulares',mix:'Mixtos',mod:'Modales',aux:
 const TN = ['Präsens','Präteritum','Perfekt','Plusquamperfekt','Futur I','Konjunktiv II','Imperativ'];
 const TES = ['Presente','Pretérito','Pretérito perfecto','Pluscuamperfecto','Futuro simple','Condicional · Subjuntivo II','Imperativo'];
 
-const perf=(v,i)=>(v.a==='h'?HAB[i]:SEI[i])+' … '+v.pp;
 const HATTE=['hatte','hattest','hatte','hatten','hattet','hatten'];
 const WAREN=['war','warst','war','waren','wart','waren'];
 const WERD=['werde','wirst','wird','werden','werdet','werden'];
@@ -464,7 +463,6 @@ const ejEs=w=>EJ[w.de]?EJ[w.de][1]:'';
 
 /* ===================== VOCABULARIO ===================== */
 const ART={m:'der',f:'die',n:'das',p:'die'};
-const ARTI={m:'ein',f:'eine',n:'ein',p:''};
 
 /* ---------- léxico ampliado por niveles ---------- */
 /* Vocabulario A1 */
@@ -1235,19 +1233,6 @@ const SUB={
  allgemein:[['wortschatz','Wortschatz'],['refer','Theorie'],['satzbau','Satzbau'],['kern','Vocabulario interno']],
   practica:[['hub','Todos los modos'],['conjugar','Conjugar'],['escribir','Escribir'],['tarjetas','Tarjetas'],['genero','Género'],['puzzle','Rompecabezas']]};
 const SECS=['home','nivel','immers','examen','vocab','lista','dic','gram','refer','stories','hub','practica','puzzle','wort','satz','kern'];
-/* Árbol de la barra lateral: grupo → destinos. Un grupo con un solo destino
-   se dibuja como una fila única, sin rótulo redundante.                     */
-const NAVTREE=[
- [null,[['home','Inicio']]],
- ['Niveles',[['nivel','Itinerario'],['immers','Inmersión'],['examen','Prueba de nivel']]],
- ['Léxico',[['palabras','Palabras'],['verbos','Verbos'],['buscar','Buscar']]],
- ['Gramática',[['temas','Temas'],['refer','Referencia']]],
- [null,[['lectura','Lectura']]],
- ['Práctica',[['hub','Todos los modos'],['conjugar','Conjugación'],['escribir','Vocabulario activo'],
-   ['tarjetas','Tarjetas'],['genero','Género'],['puzzle','Rompecabezas']]]
-];
-const NAVDEST=[['nivel','Recorrido'],['palabras','Léxico'],['temas','Gramática'],
- ['lectura','Lectura'],['hub','Práctica'],['immers','Inmersión'],['examen','Prueba de nivel']];
 const NAV=[
  {t:'Inicio', go:'home', ic:'home'},
  {t:'Itinerario', ic:'steps', hijos: [{t:'Todos los cursos', go:'cursos'}].concat(NIV.map(n=>({t:n.k+' · '+n.n, go:'curso', sub:'c:'+n.k})))},
@@ -1447,13 +1432,6 @@ const svg=k=>'<svg viewBox="0 0 24 24">'+IC[k]+'</svg>';
 /* icono de una hoja de la barra lateral: se deduce del destino */
 const nvi=(go,ic)=>'<svg class="li" viewBox="0 0 24 24">'+(IC[MINI[go]||ic||'grid']||IC.grid)+'</svg>';
 function saludo(){ return ['Willkommen','Bienvenido']; }
-const SECIDX=[
- ['Niveles',[['nivel','Itinerario','Secuencia lineal de A1 a C2'],['immers','Inmersión','Nicos Weg, DW y Nachrichtenleicht'],['examen','Prueba de nivel','Simulacro Goethe y TestDaF']]],
- ['Léxico',[['palabras','Palabras',W.length+' entradas por campo y nivel'],['verbos','Verbos','184 verbos con morfología segmentada'],['buscar','Buscar','Búsqueda interna y salida a DWDS']]],
- ['Gramática',[['temas','Temas','59 unidades con teoría y cuestionario'],['refer','Referencia','Sustantivo, verbo, prefijos y TEKAMOLO']]],
- ['Lectura',[['lectura','Geschichten','14 relatos con audio y ejercicios']]],
- ['Práctica',[['hub','Todos los modos','Índice de los seis entrenamientos'],['conjugar','Conjugación','Siete tiempos y modos'],['escribir','Vocabulario activo','Escritura letra a letra'],['tarjetas','Tarjetas','Repetición espaciada'],['genero','Género','der, die, das con la regla'],['puzzle','Rompecabezas','Orden y función sintáctica']]]
-];
 function homeNiv(){
   const bt=k=>{const n=NIV[NIVI[k]], p=nvProgreso(k);
     return '<button class="hnv" data-hn="'+k+'" style="--sc:'+n.c+'">'
@@ -2146,9 +2124,7 @@ $('#dicOut').addEventListener('click',e=>{
 const SPK={v:null,rate:.95,vol:1,volPrev:.85,pausa:false,ready:('speechSynthesis' in window)};
 function pickVoice(){
   if(!SPK.ready) return;
-  const vs=speechSynthesis.getVoices()||[];
-  SPK.v=vs.find(v=>/^de[-_]/i.test(v.lang)&&/google|natural|premium/i.test(v.name))
-      ||vs.find(v=>/^de[-_]/i.test(v.lang))||null;
+  SPK.v=VOZ.mejor('de');   /* la más natural disponible (js/voz.js) */
 }
 if(SPK.ready){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
 /* Chrome interrumpe cualquier enunciado que pase de unos quince segundos y
@@ -2206,7 +2182,7 @@ function say(t,rate,cb,onWord){
   };
   est.next=siguiente;
   /* algunos navegadores tardan en poblar las voces: se reintenta una vez */
-  if(!SPK.v){ pickVoice(); }
+  pickVoice();
   siguiente();
   return est;
 }
@@ -2727,9 +2703,14 @@ function stPruebaFin(){
 }
 /* --- PDF --- */
 function imprimir(html){
-  $('#printArea').innerHTML=html;
+  let pa=$('#printArea');
+  if(!pa){ pa=document.createElement('div'); pa.id='printArea'; document.body.appendChild(pa); }
+  pa.innerHTML=html;
   document.body.classList.add('printing');
-  setTimeout(()=>{ window.print(); setTimeout(()=>document.body.classList.remove('printing'),300); },60);
+  const fin=()=>{ document.body.classList.remove('printing'); window.removeEventListener('afterprint',fin); };
+  window.addEventListener('afterprint',fin);
+  /* se espera a las tipografías: si no, la primera impresión sale con la de reserva */
+  (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>setTimeout(()=>window.print(),60));
 }
 const pHead=(t,st2)=>'<div class="phead"><div class="pbrand">Deutsch im Allgemeinen Atelier</div><h1>'+t+'</h1><p>'+st2+'</p></div>';
 function stPDF(s){
@@ -3420,15 +3401,6 @@ function ambAplica(l){
   if(AMB.niv) l=l.filter(w=>w.lvl===AMB.niv);
   return l;
 }
-function ambBanner(volver){
-  if(ambVacio()) return '';
-  const cl=AMB.cls?(CLS[AMB.cls]||AMB.cls):'todo el léxico';
-  return '<div class="ambbar"><span>Ámbito restringido a <b>'+cl+'</b>'+(AMB.niv?' de nivel <b>'+AMB.niv+'</b>':'')+
-    ' · '+ambAplica(W).length+' entradas</span><button class="btn" id="ambOff">Quitar el filtro</button></div>';
-}
-function ambWire(recarga){
-  const b=$('#ambOff'); if(b) b.onclick=()=>{AMB.cls='';AMB.niv='';sfx.tap();recarga();};
-}
 
 /* ---------- 1 · Allgemeiner Wortschatz: por categoría gramatical ---------- */
 const CLASES=[['s','Sustantivos','Nomen'],['v','Verbos','Verben'],['a','Adjetivos','Adjektive'],
@@ -3713,7 +3685,7 @@ const RECT={home:['Inicio','Portada'],nivel:['Itinerario','Recorrido del nivel']
  conjugar:['Conjugación','Siete tiempos'],escribir:['Vocabulario activo','Escritura'],
  tarjetas:['Tarjetas','Repetición espaciada'],genero:['Género','der, die, das'],
  puzzle:['Rompecabezas','Función sintáctica']};
-function recPush(est){
+function recPush(est){ if(est.go==='portada'||(('cuentos'===est.go||'juegos'===est.go)&&!est.sub)) return;
   if(est.go==='home'||(est.lang&&est.lang!=='de')) return;
   const meta=RECT[est.go]||[est.go,''];
   const id=(est.niv||'')+':'+est.go;
@@ -3745,17 +3717,11 @@ function fila(t,d,go,niv,col){
    +'<span class="rtxt"><b>'+t+'</b><span>'+d+'</span></span></button>';
 }
 function homeFilas(){
-  const k=nvCur||'A1', n=NIV[NIVI[k]], p=nvProgreso(k);
-  const sig=(CURR[k].gram.find(id=>!nvHecho('gram',id))||'');
-  const sigT=sig?(GRAM.find(t=>t.id===sig)||{}).t:'';
   let h='';
   if(REC.length){
     h+='<div class="rowttl"><h3>Recientes</h3><span>'+REC.length+'</span></div>'
      +'<div class="rowgrid">'+REC.map(r=>fila(r.t+(r.niv?' · '+r.niv:''),r.d,r.go,r.niv)).join('')+'</div>';
   }
-  h+='<div class="rowttl"><h3>Continuar</h3></div>'
-   +'<div class="rowgrid">'+fila('Itinerario '+k+' · '+n.n,
-      p.hechos+' de '+p.total+' unidades'+(sigT?' · siguiente: '+sigT:''),'nivel',k,n.c)+'</div>';
   h+='<div class="rowttl"><h3>Niveles</h3></div>'
    +'<div class="rowgrid">'+NIVBASE.map(x=>{const nn=NIV[NIVI[x]],pp=nvProgreso(x);
       return fila(x+' · '+nn.n,pp.pct+' % · '+CURR[x].gram.length+' unidades','curso',x,nn.c);}).join('')

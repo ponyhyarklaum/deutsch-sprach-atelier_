@@ -35,7 +35,7 @@ const PROG=window.PROG={
   entra:()=>entra(), sale:()=>sale()
 };
 function mezcla(o){
-  ['quiz','lect','trad'].forEach(c=>{ Object.entries(o[c]||{}).forEach(([k,v])=>{ if(D[c][k]==null||v>D[c][k]) D[c][k]=v; }); });
+  ['quiz','lect','trad','cuento','juego'].forEach(c=>{ if(!D[c]) D[c]={}; Object.entries(o[c]||{}).forEach(([k,v])=>{ if(D[c][k]==null||v>D[c][k]) D[c][k]=v; }); });
   if(o.conj&&o.conj.tot>D.conj.tot) D.conj=o.conj;
 }
 /* alemán: los cuestionarios de la app (GSTAT) se reflejan en PROG.quiz */
