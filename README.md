@@ -7,8 +7,18 @@
 > [Releases](https://github.com/ponyhyarklaum/deutsch-sprach-atelier_/releases) o, tras cada cambio, en
 > [Actions](https://github.com/ponyhyarklaum/deutsch-sprach-atelier_/actions) → última ejecución → *Artifacts*.
 
-Aula interactiva y gratuita de **alemán, inglés, francés y español** (A1 – C2). Tres botones flotantes en la esquina:
-el **gorro** cambia de enfoque, el **cerebro** cambia la lengua de estudio y el **bombillo** ofrece ayuda:
+Aula interactiva y gratuita de **alemán, inglés, francés y español** (A1 – C2).
+
+- **Portada** — se elige lengua, nivel y una de cuatro puertas: *Leer*, *Practicar*, *Gramática* o *Escribir*. En las
+  esquinas están la **Biblioteca**, la **Cultura**, la **Lingüística** y los **Ajustes**.
+- **Biblioteca** — 50 clásicos de dominio público adaptados por nivel (14 en alemán y 12 en cada una de las otras
+  lenguas), con ilustración propia, narración sincronizada, glosario, actividades y cuadernillo PDF. Incluye la edición
+  larga de *Alice im Wunderland* (12 capítulos, grabados de Tenniel) y una **matriz** que cruza cada obra con su unidad
+  de gramática y con los capítulos equivalentes de *Grammatik aktiv* u otra obra de consulta.
+- **Actividades** — doce dinámicas en las cuatro lenguas y los seis niveles: concurso contrarreloj (solo o por equipos),
+  parejas, memoria, sinónimos y antónimos, completar textos, cazapalabras, ordenar frases, ordenar sucesos, cazar el
+  error, dictado, letras sueltas y clasificar; más escritura libre con corrector.
+- **Todo el contenido** — el aula completa, con barra lateral:
 
 - **Práctica** — para comunicarse, leer, escribir y entender: itinerario por niveles con horas y requisitos,
   unidades de gramática con cuestionario (59 de alemán, 36 por cada una de las otras lenguas), conjugador,
@@ -27,14 +37,16 @@ Comunes: gramática contrastiva ES·DE·EN·FR, botón **«El Bombillo»** con e
 cognitiva, idioma de la interfaz (español, Deutsch, English, Français) en el panel «Aa», tipografía de rótulo
 propia de cada lengua (Fraktur, IM Fell English, Garamond, Ibarra Real Nova) y cuenta de Google opcional.
 
-Se distribuye de dos formas, ambas generadas desde este repositorio:
+Se distribuye de tres formas, todas generadas desde este repositorio:
 
 | Salida | Archivo | Uso |
 |---|---|---|
-| Página autónoma | `dist/deutsch-atelier.html` | Abrir en cualquier navegador o alojar en una web |
+| **Sitio web** | `dist/web/` · `dist/deutsch-atelier-web.zip` | Subir a un alojamiento: incluye narración, PDF y *Alicia* |
+| Página autónoma | `dist/deutsch-atelier.html` | Un solo archivo; lee con la voz del dispositivo e imprime los PDF |
 | Paquete SCORM 1.2 | `dist/deutsch-atelier-scorm12.zip` | Subir a Moodle como actividad «Paquete SCORM» |
 
-![Inicio](docs/img/inicio-claro.png)
+![Portada](docs/img/portada.png)
+![Biblioteca](docs/img/biblioteca.png)
 
 ## Estructura
 
@@ -47,6 +59,7 @@ deutsch-atelier/
 │   ├── theme.css           Capa visual: acrílico, Liquid Glass, tipografía de periódico, Österreich
 │   ├── lectura.css         Modo lectura (fondos de papel, letra, interlineado, márgenes)
 │   ├── curso.css           Páginas de curso, acabado acrílico con bisel
+│   ├── foco.css            Portada, biblioteca, actividades y cuadernillo impreso
 │   └── idiomas.css         Interruptor de lengua, conjugador, contrastiva, pie de recursos, aviso de cookies
 ├── data/                   Contenido puro, sin lógica (se carga antes que js/app.js)
 │   ├── verbos.js           Repertorio verbal
@@ -65,13 +78,24 @@ deutsch-atelier/
 │   ├── lecturas.js         Lectura crítica (24 textos de dominio público) y traducción sistemática
 │   ├── linguistica.js      Sección lingüística: 8 ámbitos × 4 lenguas, biblioteca abierta, léxico comparado
 │   ├── paises.js           Vocabulario y rasgos de cada país («¿Sabías que…?»)
+│   ├── banco.js            Banco léxico alineado ES·DE·EN·FR, sinónimos y antónimos por nivel
+│   ├── cuentos/            de.js · en.js · fr.js · es.js (49 cuentos), tiempos.js y sonidos.js (índices de audio)
 │   ├── lingcurso.js        Plan de estudios lingüístico: 8 cursos × 3 módulos
 │   └── cultura.js          «¿Sabías que…?», países, variedades, noticieros; libros y consejos
 ├── js/
+│   ├── texto.js            División en frases, glosas y utilidades (también las usa tools/narrar.py)
+│   ├── ui.js               Textos de las páginas nuevas en cuatro lenguas
+│   ├── voz.js              Audio: grabaciones primero; si no, la mejor voz del dispositivo
 │   ├── app.js              Núcleo: navegación, vistas y prácticas
 │   ├── performance.js      Optimizaciones (cálculo de palabras parecidas, desplazamiento)
 │   └── scorm.js            Puente SCORM 1.2 con el LMS
 ├── modules/
+│   ├── portada.js          Portada, esquinas y página de actividades
+│   ├── biblioteca.js       Niveles, estante, matriz, lector y cuadernillo PDF
+│   ├── juegos.js           Motor de las doce actividades
+│   ├── escenas.js          Ilustraciones SVG propias (motivos, fondos y marcos)
+│   ├── corrector.js        Corrección con LanguageTool, solo a petición
+│   ├── rutas.js            Direcciones propias y botones Atrás / Adelante del navegador
 │   ├── oesterreich.js      Sección Österreich (datos + vista)
 │   ├── schweiz.js          Sección Schweiz (datos + vista)
 │   ├── bibliografia.js     Grammatikbücher: bibliografía, capítulos equivalentes y «Para profundizar»
@@ -90,10 +114,19 @@ deutsch-atelier/
 ├── media/
 │   ├── fonts/              Inter, Tinos, UnifrakturMaguntia, IM Fell, Cormorant, Ibarra (OFL)
 │   └── images/             Sello, favicon
+├── biblioteca/
+│   ├── alice/              Alice im Wunderland (A2), con imágenes en archivos aparte
+│   ├── audio/              Narración de los cuentos y banco de palabras (MP3)
+│   └── pdf/                Cuadernillos (texto, glosario, ejercicios y soluciones)
 ├── scorm/
 │   └── imsmanifest.xml     Manifiesto SCORM 1.2
 ├── tools/
-│   ├── build.py            Compila dist/ (HTML único + zip SCORM)
+│   ├── build.py            Compila dist/ (sitio web, HTML único y SCORM)
+│   ├── validar.js          Comprueba la coherencia de todos los contenidos
+│   ├── probar.js           Prueba de extremo a extremo (Playwright)
+│   ├── narrar.py           Graba los cuentos con voces neuronales libres
+│   ├── narrar_banco.py     Graba el banco de palabras
+│   ├── pdf.js              Genera los cuadernillos PDF
 │   └── check_links.py      Verifica los enlaces externos
 ├── ads.txt.example         Plantilla de ads.txt para AdSense
 ├── docs/                   Documentación técnica y capturas
@@ -112,15 +145,16 @@ python -m http.server 8000
 # compilar (minifica si encuentra terser: npm install --prefix tools)
 python tools/build.py --check
 
+# comprobar contenidos y probar la aplicación (la segunda requiere Playwright y el servidor en marcha)
+node tools/validar.js
+node tools/probar.js http://localhost:8000/index.html
+
 # comprobar enlaces externos
 python tools/check_links.py
 ```
 
-Orden de carga de los scripts (importa): `data/*.js` → `js/app.js` → `js/performance.js` →
-`modules/oesterreich.js` → `modules/schweiz.js` → `modules/bibliografia.js` → `modules/stammformen.js` → `modules/legal.js` →
-`modules/cuenta.js` → `modules/conjugador.js` → `modules/practica.js` → `modules/curso.js` → `modules/linguistica.js` → `modules/idiomas.js` →
-`modules/anuncios.js` → `modules/lectura.js` → `modules/interfaz.js` → `modules/bombillo.js` → `js/scorm.js`.
-Todos son scripts clásicos que comparten el ámbito global.
+El orden de carga de los scripts importa y es el de `index.html`: utilidades (`js/texto.js`, `ui.js`, `voz.js`) →
+`data/` → `js/app.js` → `modules/` → `modules/rutas.js` → `js/scorm.js`. Todos son scripts clásicos que comparten el ámbito global.
 
 ## Navegación
 Las flechas **‹ ›** de la barra superior son el único control de retroceso: recuerdan página, nivel, tema o
@@ -144,6 +178,7 @@ subir `deutsch-atelier-scorm12.zip`, mostrar en la página actual o en ventana n
 
 ## Documentación
 
+- [docs/biblioteca.md](docs/biblioteca.md) — añadir cuentos, voces, ilustraciones y actividades
 - [docs/arquitectura.md](docs/arquitectura.md) — cómo está organizado el código y cómo ampliarlo
 - [docs/enlaces.md](docs/enlaces.md) — enlaces externos verificados y su estado
 - [docs/contraste.md](docs/contraste.md) — contraste con gramáticas de referencia y cambios derivados

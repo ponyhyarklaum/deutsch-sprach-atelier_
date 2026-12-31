@@ -27,6 +27,11 @@
    `modules/bombillo.js`.
 11. `js/scorm.js` — puente con el LMS; si no encuentra la API, no hace nada. Guarda también lengua y subestado.
 
+## Páginas a pantalla completa
+`modules/portada.js` registra `portada`, `cuentos` y `juegos`. Al abrirlas, `<html>` recibe la clase `en-foco`, que oculta
+la barra lateral, la cabecera y los botones flotantes (`css/foco.css`). Su estado viaja en el subestado del historial
+(`n:A2`, `c:de-faust`, `j:quiz`…) y `modules/rutas.js` lo refleja en la dirección.
+
 ## Añadir una sección nueva
 Tomar `modules/oesterreich.js` como plantilla:
 1. Registrar las páginas en `PAGES[clave] = [título, grupo, idSección]` y añadir `idSección` a `SECS`.

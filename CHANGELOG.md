@@ -1,5 +1,28 @@
 # Changelog
 
+## [7.0.0] — 2026-12-31
+### Añadido
+- **Portada nueva**: lengua → nivel → cuatro puertas. Biblioteca, Cultura, Lingüística y Ajustes en las esquinas. El aula
+  anterior sigue íntegra en «Todo el contenido».
+- **Biblioteca** de 50 clásicos adaptados (A1–C2) en cuatro lenguas, con ilustraciones propias, narración sincronizada frase
+  a frase, glosario, actividades, matriz de contenidos y cuadernillos PDF.
+- **Doce actividades** para las cuatro lenguas y los seis niveles, y escritura libre con corrector (LanguageTool).
+- **Direcciones propias** (`#/es/cuentos/…`): se pueden compartir enlaces y funcionan Atrás y Adelante del navegador.
+- `tools/validar.js` y `tools/probar.js`; la integración continua valida ya los contenidos.
+### Corregido
+- **Ningún botón de PDF funcionaba**: el contenedor de impresión no existía y la función se interrumpía con un error.
+- Dos preguntas de español (participios de *escribir* y *abrir*) repetían una opción; en la primera, una de las dos
+  respuestas correctas se marcaba como error.
+- La voz elegía a menudo la opción más robótica del sistema. `js/voz.js` puntúa las voces y sustituye a seis
+  implementaciones distintas.
+- Páginas que desbordaban en el móvil: examen, relatos, Wortschatz, fichas de curso y ámbitos lingüísticos.
+- El progreso de SCORM podía cortarse a 4 000 caracteres y volverse ilegible al crecer el contenido. El formato nuevo es
+  compacto y lee los intentos anteriores.
+- La portada repetía la tarjeta «Continuar»; los colores de texto secundario no alcanzaban el contraste AA.
+### Optimizado
+- *Alice im Wunderland* pasa de un HTML de 5,4 MB a 0,1 MB más imágenes que se cargan al llegar a ellas.
+- Scripts con `defer`; se retira código sin uso de `js/app.js`.
+
 ## [6.4.2] — 2026-11-09
 ### Cambiado
 - Repositorio público enlazado en el aviso legal y en el README (insignias, descargas).
