@@ -121,6 +121,7 @@ document.addEventListener('scroll',quita,{passive:true});
 document.addEventListener('click',x=>{ if(pop&&!x.target.closest('.bbg,.gl-pop')) quita(); });
 document.addEventListener('keydown',x=>{ if(x.key==='Escape') quita(); });
 function alambraLectura(el,c){
+  (window.requestIdleCallback||setTimeout)(()=>VOZ.prepara(c.l));
   player=Lector(c,el); const gl=TEXTO.glosas(c.x);
   const tx=el.querySelector('.bb-hoja');
   tx.onclick=x=>{ const g=x.target.closest('.bbg'); if(g){ globo(g,c,gl[+g.dataset.g]); return; } const f=x.target.closest('.frs'); if(f&&player.sonando()) player.ve(+f.dataset.i); };

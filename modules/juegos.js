@@ -168,7 +168,7 @@ const toma=(a,n)=>mz(a).slice(0,n);
 function preguntas(l,n){
   const U=l==='de'?GRAM.filter(g=>g.lvl===n):(IDIOMAS.data(l).U.filter(u=>u.lvl===n)), P=[];
   U.forEach(u=>u.q.forEach(q=>{ const p=q.split('|'); if(p.length>=6&&new Set(p.slice(1,5)).size===4) P.push({p:p[0],o:p.slice(1,5),c:+p[5],x:p[6]}); }));
-  return P;
+  const v=new Set(); return mz(P).filter(q=>!v.has(q.p)&&v.add(q.p)); /* sin enunciados repetidos en la misma ronda */
 }
 const cq=q=>{ const p=q.split('|'); return {p:p[0],o:p.slice(1),c:0}; };
 const csa=s=>{ const m=s.match(/^(.*?)([=≠])(.*)$/); return {a:m[1],b:m[3],s:m[2]}; };
@@ -201,6 +201,7 @@ function datos(k,l,n){
 window.JUEGOS={LISTA,A,datos,cq,csa,dHuecos,dCaza,lex,igual,icono:k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icono[k]+'</svg>',
  /* actividad con cabecera de resultado */
  monta(k,el,D,o){
+  if(['pares','memo','orden','dictado','letras','clas'].includes(k)) VOZ.prepara(o.l);
   const caja=document.createElement('div'); caja.className='ac-caja t-'+k; el.innerHTML=''; el.appendChild(caja);
   const fin=(ok,n,extra)=>{ const pct=n?Math.round(ok/n*100):0; const r=document.createElement('div'); r.className='ac-fin'; r.setAttribute('role','status');
     r.innerHTML='<b>'+ok+' / '+n+'</b><span>'+t('aciertos')+(extra?' · '+extra:'')+'</span><div class="ac-est" aria-hidden="true">'+[40,70,95].map(x=>'<i'+(pct>=x?' class="on"':'')+'>★</i>').join('')+'</div>'+(o.otra?'<button class="ac-btn pri ac-otra">'+t('repetir')+'</button>':'');

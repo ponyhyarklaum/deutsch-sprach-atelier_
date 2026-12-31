@@ -134,7 +134,7 @@ p:['die Neugier≠die Gleichgültigkeit','reglos=unbewegt','der Wahnsinn≠die V
 f:['ein von allen Kindern ~hassender~ Mann|gehasster|Sentido pasivo: participio II en el atributo ampliado.','die am Fenster ~gesessene~ Olimpia|sitzende|Acción simultánea y activa: participio I.']},
 
 {id:'de-kaltes-herz',n:'B2',t:'Das kalte Herz',a:'Wilhelm Hauff',y:'1827',g:'konjunktiv2b',e:'noche|bosque|hombre:150,corazon:200,gigante:300,pino:50',
-c:'Hauff murió en 1827, pocos días antes de cumplir 25 años; el cuento apareció en su último almanaque para el Märchenjahr 1828.',
+c:'Hauff murió en 1827, pocos días antes de cumplir 25 años; el cuento apareció en su último almanaque de cuentos, el del año 1828.',
 x:`Im Schwarzwald lebte einst ein junger [Köhler|der Köhler|carbonero] namens Peter Munk. Den ganzen Tag saß er rußgeschwärzt am [Meiler|der Meiler|carbonera] und dachte über sein Leben nach. „Wäre ich doch als Glasmacher geboren worden!“, seufzte er. „Hätte ich nur so viel Geld wie der dicke Ezechiel, dann würde man mich achten.“
 
 Nun gab es im Wald zwei [Geister|der Geist|espíritu]. Der eine, das Glasmännlein, war gütig und half den Sonntagskindern; der andere, der Holländer-Michel, war ein Riese, mit dem man sich besser nicht einließ. Peter fand das Glasmännlein und hatte drei [Wünsche|der Wunsch|deseo] frei. Er wünschte sich, besser tanzen zu können als alle anderen und stets so viel Geld in der Tasche zu haben wie Ezechiel; außerdem eine Glashütte. „Dummkopf!“, rief das Männlein. „[Verstand|der Verstand|entendimiento, juicio] hättest du dir wünschen sollen!“ Es behielt recht. Peter vernachlässigte die Hütte, saß am Spieltisch, und als er Ezechiel eines Abends alles abgewonnen hatte, war mit dessen Taschen auch die seine leer.
