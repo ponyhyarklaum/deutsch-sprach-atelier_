@@ -30,7 +30,7 @@ function hero(kick,h1,date,p){
   return '<div class="oe-hero xl-hero ln-hero"><div class="oe-top"><span class="xl-badge">'+L().toUpperCase()+'</span><span class="oe-kick">'+kick+'</span></div><h1>'+h1+'</h1>'
    +(date?'<p class="oe-dateline">'+date+'</p>':'')+(p?'<p>'+p+'</p>':'')+'</div>';
 }
-function hablar(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang=VOZ[L()]; u.rate=.85; speechSynthesis.speak(u); }catch(e){} }
+function hablar(t){ VOZ.di(t,L(),{vel:.85}); }
 
 /* ---------------- portada ---------------- */
 const NOMES={de:'alemán',en:'inglés',fr:'francés',es:'español'};

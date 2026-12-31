@@ -115,9 +115,7 @@ if(!document.getElementById('m-schw')){ const sec=document.createElement('sectio
   const ref=document.getElementById('m-oest')||document.querySelector('.content>section:last-of-type'); ref.after(sec); }
 
 let Q=null, cat='Todas', fil='';
-const say=t=>{ try{ const u=new SpeechSynthesisUtterance(t.replace(/\(Pl\.\)/,'')); u.lang='de-CH'; u.rate=.92;
-  const vs=speechSynthesis.getVoices(); const v=vs.find(v=>/de-CH/i.test(v.lang))||vs.find(v=>/^de/i.test(v.lang)); if(v)u.voice=v;
-  speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} };
+const say=t=>VOZ.di(t.replace(/\(Pl\.\)/,''),'de',{reg:'de-CH',vel:.92});
 const sayBtn=t=>'<button class="oe-say" data-say="'+t.replace(/"/g,'&quot;')+'" title="Escuchar">'+ic('speak')+'</button>';
 const card=(i,t,p,ex)=>'<div class="oe-card"><div class="oe-ic">'+ic(i)+'</div><h3>'+t+'</h3><p>'+p+'</p>'+(ex?'<span class="oe-ex">'+ex+'</span>':'')+'</div>';
 const tbl=(head,rows)=>'<div class="oe-tw"><table class="oe-table"><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows+'</table></div>';

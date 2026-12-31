@@ -42,7 +42,7 @@ function hero(kick,h1,date,p){
   return '<div class="oe-hero xl-hero"><div class="oe-top"><span class="xl-badge">'+L().toUpperCase()+'</span><span class="oe-kick">'+kick+'</span></div><h1>'+h1+'</h1>'
    +(date?'<p class="oe-dateline">'+date+'</p>':'')+(p?'<p>'+p+'</p>':'')+'</div>';
 }
-function hablar(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,' ')); u.lang=VOZ[L()]; u.rate=.92; speechSynthesis.speak(u); }catch(e){} }
+function hablar(t){ VOZ.di(t.replace(/<[^>]+>/g,' '),L(),{vel:.92}); }
 
 /* ---------------- Lectura crítica ---------------- */
 function lista(){ return (LECT[L()]||[]); }
@@ -162,7 +162,7 @@ function render(p){
   el.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{ try{sfx.nav();}catch(e){} xGo('ptrad','t:'+b.dataset.tr); });
   el.querySelectorAll('[data-pgo]').forEach(b=>b.onclick=()=>{ goDestino(b.dataset.pgo); });
   if(p==='plect'){ const r=lista().find(x=>x.id===PS.lect); if(r){ lcQuiz(r);
-    el.querySelector('#lcOir').onclick=()=>hablar(r.txt.join(' ')); el.querySelector('#lcPara').onclick=()=>{ try{speechSynthesis.cancel();}catch(e){} };
+    el.querySelector('#lcOir').onclick=()=>hablar(r.txt.join(' ')); el.querySelector('#lcPara').onclick=()=>VOZ.para();
     el.querySelectorAll('[data-cr]').forEach(t=>t.oninput=()=>{ PS.ans[r.id+t.dataset.cr]=t.value; }); } }
   if(p==='ptrad'){ const t=(TRAD[L()]||[]).find(x=>x.id===PS.trad); if(t){ el.querySelector('#trOk').onclick=()=>trCheck(t); el.querySelector('#trOir').onclick=()=>hablar(t.src); } }
   if(p==='pcult'){ const C=CULT[L()];

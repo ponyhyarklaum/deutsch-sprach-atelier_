@@ -135,9 +135,7 @@ const pos=NAV.findIndex(n=>n.t==='Werkzeuge');
 NAV.splice(pos<0?NAV.length:pos,0,{t:'Österreich',ic:'mountain',hijos:OEP.map(([k,t])=>({t,go:k}))});
 
 let oeQ=null, oeCat='Todas', oeFil='';
-const say=t=>{ try{ const u=new SpeechSynthesisUtterance(t.replace(/\(Pl\.\)/,'')); u.lang='de-AT'; u.rate=.92;
-  const v=speechSynthesis.getVoices().find(v=>/de-AT/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang)); if(v)u.voice=v;
-  speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} };
+const say=t=>VOZ.di(t.replace(/\(Pl\.\)/,''),'de',{reg:'de-AT',vel:.92});
 const sayBtn=t=>'<button class="oe-say" data-say="'+t.replace(/"/g,'&quot;')+'" title="Escuchar">'+ic('speak')+'</button>';
 
 function hero(){
