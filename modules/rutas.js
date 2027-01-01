@@ -26,6 +26,7 @@ if(!api){
 /* arranque: dirección compartida o portada */
 HIST.pila=[]; HIST.i=-1; HIST.tick=false; const r=lee(location.hash);
 if(r) abre(r); else xGo('portada','');
+if(/^x?home$/.test(navSel)&&page!==navSel) navSel=page;
 sideNav();
 window.RUTAS={dir,lee};
 })();

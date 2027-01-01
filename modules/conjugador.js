@@ -546,7 +546,7 @@ function cabecera(l){
   return '<div class="oe-hero cj-hero"><div class="oe-top"><span class="oe-kick">Conjugador</span></div>'
    +'<h1>'+({de:'Konjugation',en:'Conjugation',fr:'Conjugaison',es:'Conjugación'})[l]+'</h1><p class="oe-dateline">Todas las formas · terminaciones resaltadas · irregularidades señaladas</p>'
    +'<p>Escriba un verbo en infinitivo. Las terminaciones regulares aparecen en <em class="cj-k">color</em>; las formas que se apartan del modelo, en <em class="cj-irr">otro color</em>. Debajo de la tabla hay un entrenamiento de formas al azar.</p></div>'
-   +'<div class="oe-seg cj-lang" role="tablist">'+['de','en','fr','es'].map(k=>'<button data-cjl="'+k+'"'+(k===l?' class="on"':'')+'>'+L[k]+'</button>').join('')+'</div>'
+   +'<div class="oe-seg cj-lang" role="group">'+['de','en','fr','es'].map(k=>'<button data-cjl="'+k+'"'+(k===l?' class="on"':'')+'>'+L[k]+'</button>').join('')+'</div>'
    +'<div class="oe-tools cj-tools"><input type="search" id="cjQ" list="cjList" autocomplete="off" spellcheck="false" placeholder="'+({de:'machen, fahren, aufstehen…',en:'work, go, travel…',fr:'parler, finir, se lever…',es:'hablar, pedir, levantarse…'})[l]+'" value="'+esc(CJ.v)+'">'
    +'<datalist id="cjList">'+[...new Set(SUG[l]())].sort().map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist>'
    +(l!=='de'?'<div class="oe-cat">'+[['af','Afirmativa'],['neg','Negativa']].concat(l==='en'?[['q','Interrogativa']]:[]).map(([k,t])=>'<button data-pol="'+k+'"'+(CJ.pol===k?' class="on"':'')+'>'+t+'</button>').join('')+'</div>':'')

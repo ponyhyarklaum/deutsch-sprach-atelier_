@@ -141,7 +141,7 @@ const sayBtn=t=>'<button class="oe-say" data-say="'+t.replace(/"/g,'&quot;')+'" 
 function hero(){
   return '<div class="oe-hero"><div class="oe-top"><span class="oe-flag"><i></i><i></i><i></i></span><span class="oe-kick">Österreichisches Deutsch</span></div>'
    +'<h1>Österreich</h1><p class="oe-dateline">Wien · Sprache und Alltag · Varietät des Deutschen</p><p>El alemán no tiene un único estándar: Alemania, Austria y Suiza tienen cada uno su norma culta. Aquí está la variedad austríaca: su léxico propio, sus saludos, el examen ÖSD y los portales oficiales para practicar.</p></div>'
-   +'<div class="oe-seg" role="tablist">'+OEP.map(([k,t])=>'<button data-oe="'+k+'"'+(page===k?' class="on"':'')+'>'+t+'</button>').join('')+'</div>';
+   +'<div class="oe-seg" role="group">'+OEP.map(([k,t])=>'<button data-oe="'+k+'"'+(page===k?' class="on"':'')+'>'+t+'</button>').join('')+'</div>';
 }
 function vUeberblick(){
   const card=(i,t,p,ex)=>'<div class="oe-card"><div class="oe-ic">'+ic(i)+'</div><h3>'+t+'</h3><p>'+p+'</p>'+(ex?'<span class="oe-ex">'+ex+'</span>':'')+'</div>';

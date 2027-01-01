@@ -124,7 +124,7 @@ function hero(){
   return '<div class="oe-hero"><div class="oe-top">'+FLAG+'<span class="oe-kick">Schweizer Hochdeutsch</span></div>'
    +'<h1>Schweiz</h1><p class="oe-dateline">Bern · Hochdeutsch und Mundart · Varietät des Deutschen</p>'
    +'<p>En la Suiza germanófona conviven dos formas de alemán: el <b>estándar suizo</b> (Schweizer Hochdeutsch), que se escribe y se usa en la escuela y las noticias, y la <b>Mundart</b> o suizoalemán, que se habla a diario. Aquí están sus palabras propias, sus saludos, el examen fide y los portales públicos para practicar.</p></div>'
-   +'<div class="oe-seg" role="tablist">'+P.map(([k,t])=>'<button data-ch="'+k+'"'+(page===k?' class="on"':'')+'>'+t+'</button>').join('')+'</div>';
+   +'<div class="oe-seg" role="group">'+P.map(([k,t])=>'<button data-ch="'+k+'"'+(page===k?' class="on"':'')+'>'+t+'</button>').join('')+'</div>';
 }
 function vUeberblick(){
   return '<div class="oe-grid">'

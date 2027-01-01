@@ -26,7 +26,7 @@ Object.assign(IC,{plect:'<path d="M3 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><pa
  pcura:'<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="m15.5 5 3.8-1 3 15.5-3.8 1z"/>',
  pprog:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'});
 Object.assign(MINI,{plect:'plect',ptrad:'ptrad',pcult:'pcult',pcura:'pcura',pprog:'pprog'});
-Object.assign(COLOR,{plect:'#f5a9a9',ptrad:'#8fc4ff',pcult:'#84dcc0',pcura:'#c9aefc',pprog:'#f2c777'});
+Object.assign(COLOR,{plect:'#d09a90',ptrad:'#8fb0c0',pcult:'#9db58a',pcura:'#a99bb8',pprog:'#d9b25a'});
 Object.assign(RECT,{plect:['Lectura crítica','Textos de dominio público'],ptrad:['Traducción','Noticias y novelas'],pcult:['¿Sabías que…?','Cultura e historia'],pcura:['Libros y consejos','Curaduría'],pprog:['Mi progreso','Avance guardado']});
 window.PRNAV=function(l){
   const H=[{t:'Lectura crítica',go:'plect'},{t:'Traducción sistemática',go:'ptrad'},{t:'¿Sabías que…?',go:'pcult'},{t:'Libros y consejos',go:'pcura'},{t:'Mi progreso',go:'pprog'}];
@@ -112,7 +112,7 @@ function vCult(){
   const S=C.sabias, i=PS.sab%S.length;
   return hero(NOMBRE[L()]+' · '+K('cult'),'¿Sabías que…?','Países, variedades, historia y noticieros','La lengua no es solo gramática: se habla en países distintos, con acentos, palabras y culturas propias. Escuche los noticieros de cada variedad y compare.')
    +'<div class="sb-box"><span class="xl-k">¿Sabías que…?</span><p id="sbTxt">'+esc(S[i])+'</p><div class="sb-nav"><button class="btn" id="sbPrev">‹</button><span>'+(i+1)+' / '+S.length+'</span><button class="btn" id="sbNext">›</button></div></div>'
-   +'<div class="oe-h">Dónde se habla <small>pulse un país para ver su vocabulario y sus rasgos</small></div><div class="oe-chips pa-chips" role="tablist">'+C.paises.map(([p,n])=>'<button role="tab" class="oe-chip pa-chip'+(PS.pais===p?' on':'')+'" data-pa="'+esc(p)+'" aria-selected="'+(PS.pais===p)+'"><b>'+esc(p)+'</b><span>'+esc(n)+'</span></button>').join('')+'</div>'
+   +'<div class="oe-h">Dónde se habla <small>pulse un país para ver su vocabulario y sus rasgos</small></div><div class="oe-chips pa-chips" role="group">'+C.paises.map(([p,n])=>'<button role="tab" class="oe-chip pa-chip'+(PS.pais===p?' on':'')+'" data-pa="'+esc(p)+'" aria-selected="'+(PS.pais===p)+'"><b>'+esc(p)+'</b><span>'+esc(n)+'</span></button>').join('')+'</div>'
    +'<div id="paBox">'+paisBox(C)+'</div>'
    +'<div class="oe-h">Una misma lengua, palabras distintas</div><div class="oe-tw"><table class="oe-table"><tr>'+C.voc.cab.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+C.voc.filas.map(f=>'<tr>'+f.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table></div>'
    +'<div class="oe-h">Noticieros por variedad <small>canales oficiales de servicio público o internacionales</small></div><div class="oe-grid">'+C.news.map(([n,v,u])=>'<a class="oe-card oe-link" href="'+u+'" target="_blank" rel="noopener"><div><h3>'+esc(n)+'</h3><p>'+esc(v)+'</p><small>'+u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]+'</small></div></a>').join('')+'</div>'

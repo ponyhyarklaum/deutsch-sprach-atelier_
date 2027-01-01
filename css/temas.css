@@ -1,0 +1,30 @@
+/* =====================================================================
+   TEMAS · una sola paleta para la portada, la biblioteca y el aula.
+   Cada tema define las variables cortas; los nombres antiguos (--bg,
+   --ink, --brand…) son alias, de modo que todo cambia a la vez.
+   ===================================================================== */
+:root{
+  --pa:#fbf8f2;--pa2:#f3eddf;--ho:#fffdf8;--fi:#e2d9c6;          /* papel, papel hundido, hoja, filete */
+  --ti:#23201c;--ti2:#5b544a;                                      /* tinta y tinta suave */
+  --az:#23395b;--te:#a8432a;--or:#7a5a12;--si:#2f6b45;--si2:#dcebdd;--ma:#a32f2f;--ma2:#f6dcd8;
+  --hj:#f8efd9;--ht:#33261a;--hf:#d8c397;                          /* hoja del lector */
+  --tit:'Ibarra Real Nova','Tinos',Georgia,serif;
+  --ui:'InterV',-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --news:'Tinos',"Times New Roman",Times,serif;
+  --marca:'UnifrakturMaguntia','Tinos',serif;
+  --code:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+html[data-tema=blanco]{--pa:#fff;--pa2:#f4f3ef;--ho:#fff;--fi:#dfdcd4;--ti:#1b1917;--ti2:#575450;--hj:#fffefa;--hf:#dcd3bf}
+html[data-tema=sepia]{--pa:#f1e6cd;--pa2:#e7d9ba;--ho:#f8f0dc;--fi:#d2bf98;--ti:#3b2c1e;--ti2:#624d37;--te:#96391f;--or:#6b4c0a;--si:#2a5c3b;--hj:#f8efd9;--hf:#cbb485}
+html[data-tema=verde]{--pa:#e4ecdd;--pa2:#d4e0cb;--ho:#eff4ea;--fi:#b9cab0;--ti:#1f2b1e;--ti2:#445542;--az:#23455a;--te:#96391f;--or:#64490b;--si:#235737;--hj:#f2f5e9;--ht:#26301f;--hf:#b4c4a5}
+html[data-theme=dark]{--pa:#14120f;--pa2:#201d18;--ho:#1b1814;--fi:#3a342a;--ti:#f1eadc;--ti2:#b9af9c;--az:#9db9e4;--te:#e58a6c;--or:#d9b45c;--si:#8fcfa4;--si2:#1f3827;--ma:#f0a097;--ma2:#4a2320;--hj:#251f17;--ht:#ecdfc6;--hf:#4b3f2c}
+/* alias de la hoja original */
+:root,html[data-theme]{
+  --bg:var(--pa);--bg2:var(--pa2);--card:var(--ho);--card-solid:var(--ho);--ink:var(--ti);--ink2:var(--ti2);--ink3:var(--ti2);
+  --line:var(--fi);--line2:color-mix(in srgb,var(--fi) 55%,transparent);--brand:var(--az);--brand-soft:color-mix(in srgb,var(--az) 10%,transparent);
+  --glass:var(--ho);--glass-strong:var(--ho);--glass-side:var(--pa);--blur:none;--noise:none;--hl:none;--bevel:none;--lift:none;
+  --shadow:none;--shadow-lg:0 14px 30px -20px rgba(60,40,10,.45);--r:16px;--ease:cubic-bezier(.22,1,.36,1);
+  --ok:var(--si);--okb:var(--si2);--no:var(--ma);--nob:var(--ma2);--at:var(--te);--at-soft:color-mix(in srgb,var(--te) 9%,transparent);
+  --serif:var(--tit);--display:var(--ui);--fraktur:var(--tit);--sans:var(--ui);--pix:var(--ui);--mono:var(--ui);
+}
+html{background:var(--pa);color-scheme:light}html[data-theme=dark]{color-scheme:dark}
