@@ -1,6 +1,6 @@
 /* BIBLIOTECA · English (variedad británica) — adaptaciones propias; formato en data/cuentos/de.js */
 CUENTOS.en.push(
-{id:'en-three-pigs',n:'A1',t:'The Three Little Pigs',a:'Joseph Jacobs, English Fairy Tales',y:'1890',g:'en-a1-2',e:'alba|campo|cerdo:90,cerdo:135,casa:240,lobo:335',
+{id:'en-three-pigs',n:'A1',t:'The Three Little Pigs',a:'Joseph Jacobs, English Fairy Tales',y:'1890',g:'en-a1-2',
 c:'La versión inglesa más difundida es la que Joseph Jacobs incluyó en «English Fairy Tales» (1890).',
 x:`Three little [pigs|pig|cerdo] live with their mother in a very small house. One day she says, “You are big now. You need your own [homes|home|hogar].”
 
@@ -18,7 +18,7 @@ s:['The pigs leave their mother’s house.','The first pig makes a house of stra
 p:['strong≠weak','quick=fast','easy≠difficult','happy≠sad','hot≠cold'],
 f:['The third pig ~work~ hard.|works|Tercera persona del singular: -s.','The brick house ~don’t~ move.|doesn’t|Negación en tercera persona: doesn’t + base.']},
 
-{id:'en-goldilocks',n:'A1',t:'Goldilocks and the Three Bears',a:'Robert Southey y tradición oral',y:'1837',g:'en-a1-6',e:'alba|bosque|oso:110,oso:165,nina:260,casa:340',
+{id:'en-goldilocks',n:'A1',t:'Goldilocks and the Three Bears',a:'Robert Southey y tradición oral',y:'1837',g:'en-a1-6',
 c:'En la versión de Southey (1837) quien entra en la casa es una anciana; la niña rubia apareció después.',
 x:`There is a little house in the wood. Three [bears|bear|oso] live there: a big Father Bear, a medium Mother Bear and a small Baby Bear.
 
@@ -36,7 +36,7 @@ s:['The bears go for a walk.','Goldilocks eats the porridge.','The small chair b
 p:['big≠small','hard≠soft','open≠closed','asleep≠awake','little=small'],
 f:['There ~is~ three beds in the bedroom.|are|There are + plural.','There isn’t ~some~ porridge in the bowl.|any|En negación: any.']},
 
-{id:'en-beanstalk',n:'A2',t:'Jack and the Beanstalk',a:'Joseph Jacobs, English Fairy Tales',y:'1890',g:'en-a2-2',e:'verde|campo|judia:200,hombre:110,gigante:310',
+{id:'en-beanstalk',n:'A2',t:'Jack and the Beanstalk',a:'Joseph Jacobs, English Fairy Tales',y:'1890',g:'en-a2-2',
 c:'El estribillo «Fee-fi-fo-fum» es antiguo: Shakespeare ya cita una variante en «King Lear».',
 x:`Jack lived with his mother in a small [cottage|casita de campo]. They were very poor, and one morning their old [cow|vaca] stopped giving milk. “Take her to the [market|mercado] and sell her,” said his mother.
 
@@ -54,7 +54,7 @@ s:['Jack sold the cow for five beans.','His mother threw the beans away.','Jack 
 p:['poor≠rich','huge=enormous','strange≠normal','wake up≠fall asleep','furious=very angry'],
 f:['Jack ~taked~ the beans.|took|take es irregular: took.','He ~didn’t saw~ the giant.|didn’t see|Tras didn’t, forma base.']},
 
-{id:'en-selfish-giant',n:'A2',t:'The Selfish Giant',a:'Oscar Wilde',y:'1888',g:'en-a2-3',e:'nieve|campo|gigante:120,arbol:250,nina:310',
+{id:'en-selfish-giant',n:'A2',t:'The Selfish Giant',a:'Oscar Wilde',y:'1888',g:'en-a2-3',
 c:'Wilde publicó el cuento en «The Happy Prince and Other Tales» (1888); según su hijo Vyvyan, se lo contaba a sus niños.',
 x:`Every afternoon, the children played in the Giant’s [garden|jardín]. It was a lovely place with soft green grass and twelve [peach trees|peach tree|melocotonero, duraznero]. Birds were singing in the trees, and everybody was happy.
 
@@ -72,7 +72,7 @@ s:['The Giant built a high wall.','Winter stayed in the garden.','The children c
 p:['selfish≠generous','lovely=beautiful','tiny≠huge','weak≠strong','shout≠whisper'],
 f:['The children ~was~ playing on the grass.|were|Past continuous en plural: were + -ing.','He was lying in bed when he ~was hearing~ music.|heard|Acción breve que interrumpe: past simple.']},
 
-{id:'en-christmas-carol',n:'B1',t:'A Christmas Carol',a:'Charles Dickens',y:'1843',g:'en-b1-2',e:'nieve|ciudad|fantasma:240,hombre:140,vela:300',
+{id:'en-christmas-carol',n:'B1',t:'A Christmas Carol',a:'Charles Dickens',y:'1843',g:'en-b1-2',
 c:'Dickens la escribió en unas seis semanas, en el otoño de 1843; «scrooge» figura hoy en los diccionarios como sinónimo de tacaño.',
 x:`Ebenezer Scrooge had worked in the same cold office in London for years. He was rich, but he was also the [meanest|mean|tacaño/a] man in the city. “Merry Christmas, Uncle!” said his nephew. “Humbug!” answered Scrooge. “What reason have you to be merry? You’re [poor|pobre] enough.” His clerk, Bob Cratchit, was so badly paid that he tried to warm himself at a [candle|vela].
 
@@ -90,7 +90,7 @@ s:['Scrooge refuses his nephew’s good wishes.','Marley’s ghost warns him.','
 p:['mean≠generous','merry=cheerful','lonely=alone','rest≠work','raise≠cut'],
 f:['I ~have seen~ your partner last night.|saw|Con un momento terminado (last night): past simple.','Marley has been dead ~since~ seven years.|for|for + duración; since + punto de inicio.']},
 
-{id:'en-robin-hood',n:'B1',t:'Robin Hood and Little John',a:'Baladas inglesas; Howard Pyle',y:'1883',g:'en-b1-4',e:'verde|bosque|arquero:130,puente:220,hombre:290',
+{id:'en-robin-hood',n:'B1',t:'Robin Hood and Little John',a:'Baladas inglesas; Howard Pyle',y:'1883',g:'en-b1-4',
 c:'Las baladas de Robin Hood se difundieron desde la Baja Edad Media; «Piers Plowman» (h. 1377) contiene una de las primeras menciones.',
 x:`If you walk through Sherwood [Forest|bosque] today, you can still see very old oak trees. In the time of King Henry, a hundred and forty men lived there as [outlaws|outlaw|proscrito]. They dressed in green, hunted the king’s [deer|ciervo(s)], and followed one man: Robin Hood. If a rich man crossed the forest, he paid for his journey. If a poor man needed help, he always found it.
 
@@ -108,7 +108,7 @@ s:['Robin goes to look for an adventure.','He meets a stranger on a bridge.','Ro
 p:['narrow≠wide','bored≠excited','fair≠unfair','coward≠hero','stream=small river'],
 f:['If you ~will hear~ my horn, come quickly.|hear|En la subordinada con if (tipo 1), presente.','If I ~have~ a hundred men like him, I wouldn’t be afraid.|had|Condicional 2: if + past, would + base.']},
 
-{id:'en-jekyll',n:'B2',t:'The Strange Case of Dr Jekyll and Mr Hyde',a:'Robert Louis Stevenson',y:'1886',g:'en-b2-5',e:'noche|ciudad|hombre:130,sombra:260,luna:330',
+{id:'en-jekyll',n:'B2',t:'The Strange Case of Dr Jekyll and Mr Hyde',a:'Robert Louis Stevenson',y:'1886',g:'en-b2-5',
 c:'«Jekyll and Hyde» se usa hoy en inglés para una persona de conducta alternante; Stevenson pronunciaba el apellido con /iː/, «Jee-kyll».',
 x:`Mr Utterson, the lawyer, was a man who never smiled and yet was somehow [lovable|entrañable]. One Sunday his cousin Enfield pointed at a neglected door in a busy London street. “I once saw a man [trample|pisotear] over a child there,” he said. “We made him pay. He went in through that door and came out with a cheque signed by one of the most [respectable|respetable] names in the city. It must have been blackmail.”
 
@@ -124,7 +124,7 @@ s:['Hyde tramples over a child.','An old gentleman is murdered.','Jekyll leads a
 p:['respectable≠disreputable','pale≠rosy','wicked=evil','aware≠unaware','neglected≠well-kept'],
 f:['He ~mustn’t~ have left: the door was locked.|can’t|Deducción negativa sobre el pasado: can’t have + participio.','It must ~be~ blackmail; he paid last year.|have been|Deducción sobre el pasado: must have + participio.']},
 
-{id:'en-frankenstein',n:'B2',t:'Frankenstein',a:'Mary Shelley',y:'1818',g:'en-b2-1',e:'noche|nieve|gigante:230,hombre:120,rayo:320',
+{id:'en-frankenstein',n:'B2',t:'Frankenstein',a:'Mary Shelley',y:'1818',g:'en-b2-1',
 c:'Shelley tenía 18 años cuando empezó la novela, en el lluvioso verano de 1816 a orillas del lago Lemán. La criatura no tiene nombre: Frankenstein es el científico.',
 x:`Captain Walton’s ship had been [trapped|trap|atrapar] in the Arctic ice for days when the crew saw a gigantic figure driving a sledge across the frozen sea. The next morning they rescued another traveller, half dead with cold. His name was Victor Frankenstein, and before he died he told the captain his story.
 
@@ -142,7 +142,7 @@ s:['Victor studies the origin of life.','The creature opens its eyes.','Justine 
 p:['vanish=disappear','cruel≠kind','ugly≠beautiful','reject≠accept','innocent≠guilty'],
 f:['When he ~has~ finished his tale, he closed his eyes.|had|Anterioridad en el pasado: past perfect.','He knew who ~did have done~ it.|had done|Past perfect: had + participio.']},
 
-{id:'en-sleepy-hollow',n:'C1',t:'The Legend of Sleepy Hollow',a:'Washington Irving',y:'1820',g:'en-c1-3',e:'noche|campo|jinete:240,calabaza:310,luna:80,arbol:60',
+{id:'en-sleepy-hollow',n:'C1',t:'The Legend of Sleepy Hollow',a:'Washington Irving',y:'1820',g:'en-c1-3',
 c:'Irving escribió el relato durante su estancia en Inglaterra; Sleepy Hollow está junto a Tarrytown (Nueva York), donde el autor quedó enterrado.',
 x:`In the bosom of one of those spacious [coves|cove|cala, ensenada] which indent the eastern shore of the Hudson lies a valley where a drowsy influence seems to hang over the land. Its inhabitants, descended from Dutch settlers, are given to visions; and the [apparition|aparición] they fear above all others is that of a horseman without a head, a Hessian trooper decapitated by a cannonball in some nameless battle, who rides nightly to the scene of it in search of what he lost.
 
@@ -162,7 +162,7 @@ s:['Ichabod boards with his pupils’ families.','He imagines the farm turned in
 p:['drowsy≠alert','idle≠active','prudent=cautious','crestfallen=dejected','boisterous≠subdued'],
 f:['~Invited~ the schoolmaster, Katrina smiled at him.|Having invited|Acción anterior y activa: having + participio.','~Standing by the bridge, a hat was found~.|Standing by the bridge, they found a hat|El sujeto implícito del participio debe coincidir con el de la principal (dangling participle).']},
 
-{id:'en-telltale',n:'C1',t:'The Tell-Tale Heart',a:'Edgar Allan Poe',y:'1843',g:'en-c1-1',e:'noche|interior|vela:110,corazon:230,ojo:310',
+{id:'en-telltale',n:'C1',t:'The Tell-Tale Heart',a:'Edgar Allan Poe',y:'1843',g:'en-c1-1',
 c:'Baudelaire tradujo a Poe al francés e hizo de él una figura central de la literatura europea; el relato apareció en «The Pioneer», en enero de 1843.',
 x:`True! Nervous, very, very dreadfully nervous I have been; but why will you say that I am [mad|loco/a]? The disease had sharpened my senses, not destroyed them. Never before had I heard so [keenly|con agudeza]. I heard all things in heaven and on earth. How, then, could I be mad? Observe how calmly I can tell you the whole story.
 
@@ -182,7 +182,7 @@ s:['He decides to rid himself of the eye.','He watches the old man for seven nig
 p:['mad≠sane','cautious=careful','cease=stop','muffled≠clear','calm≠agitated'],
 f:['Never before ~I had heard~ so keenly.|had I heard|Adverbio negativo inicial: inversión auxiliar–sujeto.','No sooner had I finished ~when~ they knocked.|than|Correlación: no sooner … than; hardly … when.']},
 
-{id:'en-hamlet',n:'C2',t:'Hamlet, Prince of Denmark',a:'William Shakespeare',y:'h. 1600',g:'en-c2-2',e:'noche|castillo|craneo:200,hombre:110,corona:300',
+{id:'en-hamlet',n:'C2',t:'Hamlet, Prince of Denmark',a:'William Shakespeare',y:'h. 1600',g:'en-c2-2',
 c:'El material procede de Saxo Grammaticus (Gesta Danorum, h. 1200). Kronborg, en Helsingør, es la «Elsinore» de la obra.',
 x:`It begins with a [password|contraseña, santo y seña] and ends with a salute of guns, and between the two almost nothing goes according to plan. On the battlements of Elsinore, sentries who ought to be looking out for Norwegians keep seeing the late King of Denmark. He is in full armour; he will not speak to them; he [stalks|stalk|andar con paso majestuoso] off at cockcrow. They do the sensible thing and hand the matter over to his son.
 
@@ -202,7 +202,7 @@ s:['The Ghost reveals the murder.','The players perform before the King.','Hamle
 p:['put off=postpone','own up=confess','unctuous≠sincere','sound≠unsound','bereft of=deprived of'],
 f:['Horatio offered to ~call off it~.|call it off|Con pronombre, el phrasal verb separable exige la partícula al final.','He had to put up ~the insults~.|with the insults|put up with = soportar; la preposición es obligatoria.']},
 
-{id:'en-moby-dick',n:'C2',t:'Moby-Dick',a:'Herman Melville',y:'1851',g:'en-c2-5',e:'mar|mar|ballena:250,barco:110,luna:50',
+{id:'en-moby-dick',n:'C2',t:'Moby-Dick',a:'Herman Melville',y:'1851',g:'en-c2-5',
 c:'En vida del autor la novela pasó casi inadvertida; su rehabilitación llegó hacia el centenario de su nacimiento (1919).',
 x:`Call me Ishmael is how he asks to be addressed, and it is worth noticing that he does not say it is his name. A schoolmaster out of pocket and out of [spirits|ánimo], he has a private remedy for the days when it is a damp, drizzly November in his soul: other men fall upon their swords; he, quietly, takes to the ship. This time it shall be a [whaler|ballenero], and Nantucket the port.
 

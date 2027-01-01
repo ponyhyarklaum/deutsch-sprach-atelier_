@@ -117,7 +117,7 @@ function vCursos(){
    +'<header class="cu-head"><h1 class="cu-h1">Cursos de '+NOM[l].toLowerCase()+'</h1>'
    +'<p class="cu-lead">Seis cursos en progresión lineal, del primer contacto con la lengua al dominio. Cada curso tiene su ficha técnica: requisitos y horas, temario, criterios del examen oficial y condiciones para darlo por aprobado.</p></header>'
    +'<div class="cu-cat">'+LV.map(k=>{ const a=avance(l,k), U=unidades(l,k), c=CERT[l][k];
-     return '<button class="cu-card" data-cn="'+k+'" style="--sc:'+col(k)+'"><div class="cu-band"><span class="cu-k">'+k+'</span>'+(a.todos?'<span class="cu-done">Completado</span>':'')+'</div>'
+     return '<button class="cu-card" data-cn="'+k+'" style="--sc:'+col(k)+'"><div class="cu-band" style="'+RECORTES.tapa(k)+'"><span class="cu-k">'+k+'</span>'+(a.todos?'<span class="cu-done">Completado</span>':'')+'</div>'
       +'<div class="cu-body"><b>'+NOM[l]+' '+k+' · '+nombreNivel(k)+'</b><p>'+esc(can(l,k))+'</p>'
       +'<ul class="cu-meta"><li>'+svg('reloj')+fh(horasNivel(l,k))+' acumuladas</li><li>'+svg('libro')+U.length+' unidades</li><li>'+svg('cert')+esc(c.n)+'</li></ul>'
       +'<div class="cu-prog"><i style="width:'+a.pct+'%"></i></div><span class="cu-pct">'+a.pct+' % completado</span></div></button>'; }).join('')+'</div>'
@@ -147,7 +147,7 @@ function vCurso(){
     prog+=mod('rec','Módulo '+(m++)+' · Recursos y evaluación','oficiales',it('data-cx="xnivel"','Itinerario detallado del nivel','destrezas, recursos y certificado',false)+it('data-cx="xexam"','Prueba de nivel orientativa','24 preguntas',false)+it('data-cx="xvid"','Vídeo y audio oficiales','por nivel',false));
   }
   const side='<aside class="cu-side"><div class="cu-sc">'
-   +'<div class="cu-badge" style="--sc:'+col(k)+'"><span>'+k+'</span><em>'+NAT[l]+'</em></div>'
+   +'<div class="cu-badge" style="--sc:'+col(k)+';'+RECORTES.tapa(k)+'"><span>'+k+'</span><em>'+NAT[l]+'</em></div>'
    +'<div class="cu-ring" style="--p:'+a.pct+'"><b>'+a.pct+' %</b><span>'+(a.todos?'nivel aprobado':'completado')+'</span></div>'
    +'<button class="btn pri cu-cta" id="cuGo">'+(a.pct?'Continuar':'Empezar el curso')+'</button>'
    +(sig?'<p class="cu-next">Siguiente: <b>'+esc(sig.t)+'</b></p>':'')

@@ -4,14 +4,14 @@
 const fs=require('fs'),vm=require('vm'),path=require('path'),R=path.join(__dirname,'..');
 const T=require(path.join(R,'js/texto.js')); const E=[],A=[]; const lee=f=>fs.readFileSync(path.join(R,f),'utf8');
 const ctx={window:{},TEXTO:T}; ctx.window.TEXTO=T; vm.createContext(ctx);
-const D=['data/gramatica.js','data/en.js','data/fr.js','data/es.js','data/relatos.js','data/sintaxis.js','data/examenes.js','data/banco.js','data/cuentos/de.js','data/cuentos/en.js','data/cuentos/fr.js','data/cuentos/es.js','data/cuentos/tiempos.js','modules/escenas.js'];
-vm.runInContext(D.filter(f=>fs.existsSync(path.join(R,f))).map(lee).join('\n;')+`;Object.assign(window,{CUENTOS,BANCO,EN,FR,ES,NARRA:typeof NARRA!=='undefined'?NARRA:{},G:[].concat(GRAM0,GRAM1,GRAM2,GRAM3,GRAM4,GRAM5,GRAM6,GRAM7),ST:[].concat(ST1,ST2,ST3,ST_X00,ST_X01,ST_X02,ST_X03,ST_X04,ST_X05,ST_X06,ST_X07,ST_X08,ST_X09,ST_X10,ST_X11,ST_X12)});`,ctx);
+const D=['data/gramatica.js','data/en.js','data/fr.js','data/es.js','data/relatos.js','data/sintaxis.js','data/examenes.js','data/banco.js','data/cuentos/de.js','data/cuentos/en.js','data/cuentos/fr.js','data/cuentos/es.js','data/cuentos/tiempos.js','data/ilustraciones.js'];
+vm.runInContext(D.filter(f=>fs.existsSync(path.join(R,f))).map(lee).join('\n;')+`;Object.assign(window,{RECORTES,CUENTOS,BANCO,EN,FR,ES,NARRA:typeof NARRA!=='undefined'?NARRA:{},G:[].concat(GRAM0,GRAM1,GRAM2,GRAM3,GRAM4,GRAM5,GRAM6,GRAM7),ST:[].concat(ST1,ST2,ST3,ST_X00,ST_X01,ST_X02,ST_X03,ST_X04,ST_X05,ST_X06,ST_X07,ST_X08,ST_X09,ST_X10,ST_X11,ST_X12)});`,ctx);
 const W=ctx.window, U={de:W.G,en:W.EN.U,fr:W.FR.U,es:W.ES.U}, NV=['A1','A2','B1','B2','C1','C2'];
 /* cuentos */
 const ids=new Set(); let nC=0;
 for(const l in W.CUENTOS) for(const c of W.CUENTOS[l]){ nC++; const f=m=>E.push(c.id+': '+m);
   if(ids.has(c.id)) f('id repetido'); ids.add(c.id); if(!NV.includes(c.n)) f('nivel '+c.n); if(!U[l].some(u=>u.id===c.g)) f('unidad de gramática inexistente: '+c.g);
-  const [pal,fo,mo]=c.e.split('|'); mo.split(',').forEach(m=>{ if(!W.ESCENA.motivos.includes(m.split(':')[0])) f('motivo '+m); });
+  const k=W.RECORTES.C[c.id]; if(!k) f('sin recorte en data/ilustraciones.js'); else { if(!k[2]) f('recorte sin texto alternativo'); k[1].forEach(b=>{ if(!W.RECORTES.L[b]) f('libro sin crédito: '+b); }); } if(!fs.existsSync(path.join(R,'biblioteca/recortes',c.id+'.webp'))) f('falta la imagen');
   c.q.forEach(q=>{ const o=q.split('|'); if(o.length!==4||new Set(o).size!==4) f('pregunta: '+q); }); if(c.s.length<5) f('menos de cinco sucesos');
   c.p.forEach(p=>{ if(!/^[^=≠]+[=≠][^=≠]+$/.test(p)) f('par: '+p); }); c.f.forEach(x=>{ const o=x.split('|'), m=o[0].match(/~([^~]+)~/); if(o.length!==3||!m) f('corrección: '+x); else if(m[1]===o[1]) f('el error coincide con la solución: '+x); });
   if(/\[[^\]|]*\]|\]\w*\[/.test(c.x)) f('marca de glosa mal cerrada'); const g=T.glosas(c.x); if(g.length<10) f('menos de diez glosas');

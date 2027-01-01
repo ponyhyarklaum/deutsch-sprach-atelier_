@@ -11,7 +11,7 @@
    ===================================================================== */
 const CUENTOS={de:[],en:[],fr:[],es:[]};
 CUENTOS.de.push(
-{id:'de-rotkaeppchen',n:'A1',t:'Rotkäppchen',a:'Brüder Grimm',y:'1812',g:'praesens',e:'alba|bosque|nina:120,lobo:250,casa:335',
+{id:'de-rotkaeppchen',n:'A1',t:'Rotkäppchen',a:'Brüder Grimm',y:'1812',g:'praesens',
 c:'Los hermanos Grimm publicaron el cuento en 1812; Charles Perrault ya lo había impreso en 1697, sin cazador y sin final feliz.',
 x:`Ein Mädchen wohnt mit seiner Mutter in einem kleinen [Dorf|das Dorf|pueblo]. Es trägt immer eine rote [Mütze|die Mütze|gorro, caperuza]. Alle nennen es Rotkäppchen.
 
@@ -27,7 +27,7 @@ s:['Die Mutter gibt Rotkäppchen Kuchen und Saft.','Rotkäppchen trifft den Wolf
 p:['krank≠gesund','groß≠klein','schnell≠langsam','schön=hübsch','schlau=klug'],
 f:['Rotkäppchen geht in ~der~ Wald.|den|Dirección (wohin?): in + acusativo; der Wald → den Wald.','Der Wolf ~lauft~ zum Haus.|läuft|laufen cambia a → ä en du y er.']},
 
-{id:'de-stadtmusikanten',n:'A1',t:'Die Bremer Stadtmusikanten',a:'Brüder Grimm',y:'1819',g:'trennbar',e:'noche|bosque|burro:130,perro:205,gato:265,gallo:315,luna:60',
+{id:'de-stadtmusikanten',n:'A1',t:'Die Bremer Stadtmusikanten',a:'Brüder Grimm',y:'1819',g:'trennbar',
 c:'Una escultura de Gerhard Marcks (1953) recuerda a los cuatro animales junto al ayuntamiento de Bremen, aunque en el cuento nunca llegan a la ciudad.',
 x:`Ein [Esel|der Esel|burro] arbeitet viele Jahre für einen Mann. Jetzt ist er alt und [müde|cansado/a]. Der Mann will ihm kein Essen mehr geben. Der Esel denkt: „Ich gehe weg. Ich gehe nach Bremen und mache dort [Musik|die Musik|música].“
 
@@ -43,7 +43,7 @@ s:['Der Esel geht weg.','Der Esel trifft den Hund.','Die Tiere sehen ein Haus mi
 p:['alt≠jung','laut≠leise','müde≠wach','traurig≠froh','oben≠unten'],
 f:['Der Hund ~mitkommt~.|kommt mit|El prefijo separable va al final de la oración enunciativa.','Der Esel ~seht~ einen Tisch.|sieht|sehen cambia e → ie: er sieht.']},
 
-{id:'de-dornroeschen',n:'A2',t:'Dornröschen',a:'Brüder Grimm',y:'1812',g:'praeteritum',e:'rosa|castillo|dama:190,rosa:70,rosa:320',
+{id:'de-dornroeschen',n:'A2',t:'Dornröschen',a:'Brüder Grimm',y:'1812',g:'praeteritum',
 c:'El motivo de la princesa dormida es anterior a los Grimm: aparece en Basile (1634) y en Perrault (1697).',
 x:`Vor langer Zeit lebten ein [König|der König|rey] und eine Königin. Sie wünschten sich ein Kind, und nach vielen Jahren bekamen sie eine [Tochter|die Tochter|hija]. Der König war so glücklich, dass er ein großes [Fest|das Fest|fiesta] machte. Er lud auch zwölf weise Frauen ein. Im Land gab es aber dreizehn. Der König hatte nur zwölf goldene [Teller|der Teller|plato], und so bekam eine Frau keine [Einladung|die Einladung|invitación].
 
@@ -57,7 +57,7 @@ s:['Der König machte ein großes Fest.','Die dreizehnte Frau kam wütend in den
 p:['aufwachen≠einschlafen','wütend=zornig','sterben≠leben','hoch≠niedrig','sofort=gleich'],
 f:['Der König ~ladete~ zwölf Frauen ein.|lud|einladen es fuerte: lud … ein.','Das Mädchen ~schlafte~ hundert Jahre.|schlief|schlafen – schlief – geschlafen.']},
 
-{id:'de-schneiderlein',n:'A2',t:'Das tapfere Schneiderlein',a:'Brüder Grimm',y:'1812',g:'perfekt',e:'ocre|campo|hombre:120,gigante:270,arbol:350',
+{id:'de-schneiderlein',n:'A2',t:'Das tapfere Schneiderlein',a:'Brüder Grimm',y:'1812',g:'perfekt',
 c:'«Sieben auf einen Streich» se usa todavía en alemán, en tono de broma, para presumir de haber resuelto muchas cosas a la vez.',
 x:`An einem Sommermorgen saß ein kleiner [Schneider|der Schneider|sastre] am Fenster und arbeitete. Er hatte ein Brot mit [Marmelade|die Marmelade|mermelada]. Da kamen viele [Fliegen|die Fliege|mosca]. Der Schneider wurde böse, nahm ein [Tuch|das Tuch|paño] und schlug zu. Sieben Fliegen waren tot!
 
@@ -73,7 +73,7 @@ s:['Der Schneider schlägt sieben Fliegen.','Er schreibt Worte auf seinen Gürte
 p:['leicht≠schwer','weich≠hart','böse≠lieb','stark≠schwach','tapfer=mutig'],
 f:['Der Stein ~hat~ zurückgekommen.|ist|zurückkommen expresa movimiento: Perfekt con sein.','Er hat gut ~nachgedenkt~.|nachgedacht|nachdenken es mixto: nachgedacht.']},
 
-{id:'de-rattenfaenger',n:'B1',t:'Der Rattenfänger von Hameln',a:'Brüder Grimm, Deutsche Sagen',y:'1816',g:'temporal',e:'ocre|ciudad|flautista:190,raton:80,raton:120,raton:290',
+{id:'de-rattenfaenger',n:'B1',t:'Der Rattenfänger von Hameln',a:'Brüder Grimm, Deutsche Sagen',y:'1816',g:'temporal',
 c:'La leyenda se vincula a una fecha concreta, el 26 de junio de 1284, y a la salida de 130 niños de Hamelín; su explicación histórica sigue abierta.',
 x:`Im Jahr 1284 litt die Stadt Hameln unter einer schrecklichen [Plage|die Plage|plaga]: Überall waren Ratten. Sie fraßen das Brot in den Küchen und das [Getreide|das Getreide|cereal] in den Speichern. Während die Bürger noch überlegten, was sie tun sollten, erschien ein fremder Mann in bunter [Kleidung|die Kleidung|ropa]. „Ich kann euch von den Ratten [befreien|liberar]“, sagte er, „wenn ihr mich dafür bezahlt.“ Der Bürgermeister [versprach|versprechen|prometer] ihm viel Geld.
 
@@ -89,7 +89,7 @@ s:['Die Ratten fressen das Getreide.','Der Bürgermeister verspricht viel Geld.'
 p:['schrecklich=furchtbar','fremd≠bekannt','sich öffnen≠sich schließen','erscheinen≠verschwinden','die Lüge≠die Wahrheit'],
 f:['~Wenn~ die Erwachsenen am 26. Juni in der Kirche waren, kehrte er zurück.|Als|Un hecho único en el pasado se introduce con als.','Nachdem die Stadt befreit worden war, ~die Bürger wollten~ nicht zahlen.|wollten die Bürger|Tras una subordinada inicial, el verbo principal va inmediatamente después.']},
 
-{id:'de-eulenspiegel',n:'B1',t:'Till Eulenspiegel und die Eulen',a:'Volksbuch, anonym',y:'um 1510',g:'nebensatz',e:'ocre|ciudad|bufon:180,buho:290,luna:60',
+{id:'de-eulenspiegel',n:'B1',t:'Till Eulenspiegel und die Eulen',a:'Volksbuch, anonym',y:'um 1510',g:'nebensatz',
 c:'El personaje dio origen en francés a «espiègle» (travieso), deformación de su nombre.',
 x:`Till Eulenspiegel zog durch das ganze Land und hielt den Menschen einen [Spiegel|der Spiegel|espejo] vor, denn er nahm jedes Wort genau so, wie man es sagte.
 
@@ -105,7 +105,7 @@ s:['Till sagt, dass er Bäckergeselle ist.','Der Meister geht früh ins Bett.','
 p:['allein≠zusammen','früh≠spät','dumm≠klug','sofort=gleich','fertig=bereit'],
 f:['Der Bäcker freut sich, weil ihm ~fehlt ein Geselle~.|ein Geselle fehlt|En la subordinada el verbo conjugado va al final.','Er fragt, ~wenn~ das Brot fertig ist.|ob|La interrogativa indirecta total se introduce con ob.']},
 
-{id:'de-muenchhausen',n:'B1',t:'Münchhausens Ritt auf der Kanonenkugel',a:'Gottfried August Bürger',y:'1786',g:'relativ',e:'noche|nieve|jinete:190,luna:330,torre:60',
+{id:'de-muenchhausen',n:'B1',t:'Münchhausens Ritt auf der Kanonenkugel',a:'Gottfried August Bürger',y:'1786',g:'relativ',
 c:'El barón existió: Hieronymus von Münchhausen (1720–1797) contaba sus campañas de sobremesa; en psicología, «síndrome de Münchhausen» toma de él el nombre.',
 x:`Meine Herren, Sie kennen mich als einen Mann, der immer die Wahrheit sagt. Hören Sie also, was ich in Russland [erlebt|erleben|vivir, experimentar] habe.
 
@@ -119,7 +119,7 @@ s:['Er bindet sein Pferd an eine Spitze im Schnee.','Er erwacht auf einem Friedh
 p:['erwachen=aufwachen','fest≠locker','der Feind≠der Freund','hinein≠heraus','sanft≠grob'],
 f:['Das ist der Strick, an ~den~ das Pferd hing.|dem|an + dativo (wo?): relativo dem.','Die Kugel, ~der~ der Feind geschossen hatte, flog vorbei.|die|Relativo femenino en acusativo: die.']},
 
-{id:'de-sandmann',n:'B2',t:'Der Sandmann',a:'E. T. A. Hoffmann',y:'1816',g:'partizip',e:'noche|interior|ventana:80,hombre:170,dama:290',
+{id:'de-sandmann',n:'B2',t:'Der Sandmann',a:'E. T. A. Hoffmann',y:'1816',g:'partizip',
 c:'Freud dedicó a este relato buena parte de su ensayo «Das Unheimliche» (1919), y Offenbach llevó a Olimpia a la ópera.',
 x:`Als Kind wurde Nathanael abends früh ins Bett geschickt. „Der Sandmann kommt“, sagte die Mutter, und tatsächlich hörte er jedes Mal schwere, die Treppe heraufkommende [Schritte|der Schritt|paso]. Von der Kinderfrau erfuhr er, der Sandmann werfe ungehorsamen Kindern Sand in die Augen, bis sie blutig aus dem Kopf sprängen. Von [Neugier|die Neugier|curiosidad] getrieben, versteckte sich der Junge eines Abends im Arbeitszimmer des Vaters. Der gefürchtete Gast war der alte [Advokat|der Advokat|abogado] Coppelius, ein von allen Kindern gehasster Mann. Vor einem glühenden Ofen arbeiteten die beiden an geheimnisvollen Versuchen. Ein Jahr später kam der Vater bei einer [Explosion|die Explosion|explosión] ums Leben, und Coppelius verschwand.
 
@@ -133,7 +133,7 @@ s:['Der Junge versteckt sich im Arbeitszimmer.','Der Vater stirbt bei einer Expl
 p:['die Neugier≠die Gleichgültigkeit','reglos=unbewegt','der Wahnsinn≠die Vernunft','nüchtern=sachlich','verschwinden≠auftauchen'],
 f:['ein von allen Kindern ~hassender~ Mann|gehasster|Sentido pasivo: participio II en el atributo ampliado.','die am Fenster ~gesessene~ Olimpia|sitzende|Acción simultánea y activa: participio I.']},
 
-{id:'de-kaltes-herz',n:'B2',t:'Das kalte Herz',a:'Wilhelm Hauff',y:'1827',g:'konjunktiv2b',e:'noche|bosque|hombre:150,corazon:200,gigante:300,pino:50',
+{id:'de-kaltes-herz',n:'B2',t:'Das kalte Herz',a:'Wilhelm Hauff',y:'1827',g:'konjunktiv2b',
 c:'Hauff murió en 1827, pocos días antes de cumplir 25 años; el cuento apareció en su último almanaque de cuentos, el del año 1828.',
 x:`Im Schwarzwald lebte einst ein junger [Köhler|der Köhler|carbonero] namens Peter Munk. Den ganzen Tag saß er rußgeschwärzt am [Meiler|der Meiler|carbonera] und dachte über sein Leben nach. „Wäre ich doch als Glasmacher geboren worden!“, seufzte er. „Hätte ich nur so viel Geld wie der dicke Ezechiel, dann würde man mich achten.“
 
@@ -149,7 +149,7 @@ s:['Peter wünscht sich dreierlei vom Glasmännlein.','Peter verliert alles am S
 p:['gütig≠grausam','der Verstand=die Vernunft','sich einlassen auf≠meiden','vergeuden=verschwenden','der Stolz≠die Demut'],
 f:['Wenn dein Herz gelebt ~hätte gehabt~, wäre das nie passiert.|hätte|Konjunktiv II del pasado: hätte / wäre + participio.','Du hättest dir Verstand wünschen ~gesollt~.|sollen|Con infinitivo, el modal en perfecto usa infinitivo sustitutivo: hättest … wünschen sollen.']},
 
-{id:'de-undine',n:'C1',t:'Undine',a:'Friedrich de la Motte Fouqué',y:'1811',g:'konjunktiv1',e:'mar|mar|dama:190,jinete:70,luna:330',
+{id:'de-undine',n:'C1',t:'Undine',a:'Friedrich de la Motte Fouqué',y:'1811',g:'konjunktiv1',
 c:'La figura procede de Paracelso, que llamó «ondinas» a los espíritus del agua; Ingeborg Bachmann le dio la voz en «Undine geht» (1961).',
 x:`Auf einer [Landzunge|die Landzunge|lengua de tierra] zwischen einem See und einem verrufenen Wald lebte ein alter Fischer mit seiner Frau. Eines Abends bat ein Ritter um [Obdach|das Obdach|cobijo]: Huldbrand von Ringstetten, der, wie er berichtete, durch allerlei spukhafte Erscheinungen aus dem Forst getrieben worden sei. Im Hause wuchs eine Pflegetochter auf, Undine, achtzehnjährig, von [betörender|betörend|embriagador/a] Schönheit und launisch wie das Wetter. Man habe sie, erzählten die Alten, triefend nass vor der Tür gefunden, kurz nachdem ihr eigenes Kind im See ertrunken sei.
 
@@ -165,7 +165,7 @@ s:['Ein Ritter bittet beim Fischer um Obdach.','Ein Priester traut das Paar.','U
 p:['der Gram=der Kummer','verstoßen≠aufnehmen','launisch≠ausgeglichen','arglos=nichtsahnend','verblassen≠sich verstärken'],
 f:['Er schwor, er ~wird~ sie niemals verlassen.|werde|Estilo indirecto en registro cuidado: Konjunktiv I.','Sie sagte, die Geister ~haben~ keine Seele.|hätten|En plural, haben (Konj. I) coincide con el indicativo: se sustituye por Konjunktiv II.']},
 
-{id:'de-schlemihl',n:'C1',t:'Peter Schlemihls wundersame Geschichte',a:'Adelbert von Chamisso',y:'1814',g:'konzessiv',e:'ocre|campo|hombre:140,caballero:270,oro:200',
+{id:'de-schlemihl',n:'C1',t:'Peter Schlemihls wundersame Geschichte',a:'Adelbert von Chamisso',y:'1814',g:'konzessiv',
 c:'Chamisso, noble francés exiliado que escribió en alemán su obra literaria, fue también botánico y dio la vuelta al mundo (1815–1818).',
 x:`Mit leeren Taschen und einem Empfehlungsschreiben kam ich in den Garten des reichen Herrn John, wo eine heitere [Gesellschaft|die Gesellschaft|reunión, sociedad] lustwandelte. Unter den Gästen fiel mir ein stiller, hagerer Mann im grauen Rock auf, von dem niemand [Notiz|Notiz nehmen von|hacer caso de] nahm, obwohl er Unerhörtes vollbrachte: Brauchte man ein Pflaster, ein Fernrohr, einen türkischen Teppich, ja drei gesattelte Pferde, so zog er sie aus seiner engen Tasche, und keiner wunderte sich.
 
@@ -183,7 +183,7 @@ s:['Schlemihl verkauft seinen Schatten.','Die Leute verspotten ihn auf der Stra�
 p:['die Tugend≠das Laster','ausweichen=meiden','der Schurke=der Halunke','behutsam=vorsichtig','versiegen≠sprudeln'],
 f:['~Trotzdem~ er Unerhörtes vollbrachte, wunderte sich keiner.|Obwohl|Trotzdem es adverbio en la norma escrita; la subordinada concesiva exige obwohl, obgleich, obschon.','Man verspottete ihn, obwohl er ~hatte Gold in Fülle~.|Gold in Fülle hatte|La subordinada concesiva con obwohl lleva el verbo conjugado al final.']},
 
-{id:'de-faust',n:'C2',t:'Faust. Der Pakt',a:'Johann Wolfgang von Goethe',y:'1808',g:'stil',e:'noche|interior|libro:90,hombre:170,caballero:280,vela:130',
+{id:'de-faust',n:'C2',t:'Faust. Der Pakt',a:'Johann Wolfgang von Goethe',y:'1808',g:'stil',
 c:'Goethe trabajó en el tema unos sesenta años; la segunda parte se publicó tras su muerte, en 1832. «Des Pudels Kern» es hoy una locución corriente.',
 x:`Nacht. In einem hochgewölbten, engen gotischen Zimmer sitzt ein Gelehrter und zieht [Bilanz|Bilanz ziehen|hacer balance]. Vier Fakultäten hat er durchmessen, Magister heißt er, Doktor gar, und führt seine Schüler doch nur an der Nase herum. Dass wir nichts wissen können, will ihm schier das Herz [verbrennen|quemar, consumir]. Wo die Bücher schweigen, soll die Magie reden: Er beschwört den Erdgeist – und wird von ihm [abgefertigt|abfertigen|despachar con desdén] wie ein Lehrling, der sich im Rang vergriffen hat.
 
@@ -201,7 +201,7 @@ s:['Faust beschwört den Erdgeist.','Ein Pudel folgt Faust und Wagner.','Mephist
 p:['rastlos≠gelassen','verweilen≠enteilen','der Handel=das Geschäft','ehrfürchtig≠respektlos','preisgeben=offenbaren'],
 f:['Er führt seine Schüler an der ~Hand~ herum.|Nase|Locución fija: jemanden an der Nase herumführen (tomar el pelo).','Wer wird dafür ~ankommen~?|aufkommen|für etwas aufkommen = responder económicamente de algo.']},
 
-{id:'de-schimmelreiter',n:'C2',t:'Der Schimmelreiter',a:'Theodor Storm',y:'1888',g:'syntaxkomplex',e:'mar|mar|jinete:190,luna:70,casa:345',
+{id:'de-schimmelreiter',n:'C2',t:'Der Schimmelreiter',a:'Theodor Storm',y:'1888',g:'syntaxkomplex',
 c:'Es la última novela corta de Storm, terminada pocos meses antes de su muerte; el dique («Deich») y el «Deichgraf» estructuran aún la memoria de Frisia septentrional.',
 x:`Wer an der nordfriesischen Küste bei Sturm über den [Deich|der Deich|dique] reitet, dem kann es begegnen, dass auf hagerem [Schimmel|der Schimmel|caballo blanco] eine Gestalt an ihm vorüberfliegt, lautlos, mit brennenden Augen im bleichen Gesicht, und dass sie, noch ehe er sich ihrer versichert hat, in einem Wehl verschwindet. Ein Schulmeister, Aufklärer aus Neigung und Erzähler aus Beruf, weiß, wer das war, und mag es doch nicht als [verbürgt|garantizado, fidedigno] ausgeben.
 

@@ -1,6 +1,6 @@
 /* BIBLIOTECA · Español — adaptaciones propias; glosas monolingües; formato en data/cuentos/de.js */
 CUENTOS.es.push(
-{id:'es-tio-conejo',n:'A1',v:'es-419',t:'Tío Conejo y Tío Tigre',a:'Tradición oral de Colombia y Venezuela',y:'oral',g:'es-a1-4',e:'verde|selva|conejo:120,tigre:250,luna:330',
+{id:'es-tio-conejo',n:'A1',v:'es-419',t:'Tío Conejo y Tío Tigre',a:'Tradición oral de Colombia y Venezuela',y:'oral',g:'es-a1-4',
 c:'Los cuentos de Tío Conejo circulan en todo el Caribe y tienen parientes en África occidental y en el «Brer Rabbit» afroestadounidense.',
 x:`Tío Conejo es pequeño, pero es muy [listo|inteligente, rápido de mente]. Tío Tigre es grande y [fuerte|con mucha fuerza], pero no piensa mucho. Los dos viven en la [selva|bosque tropical]. Tío Tigre siempre tiene hambre.
 
@@ -18,7 +18,7 @@ s:['Tío Conejo come una fruta.','Llega Tío Tigre.','Tío Tigre mira el agua.',
 p:['pequeño≠grande','flaco≠gordo','fácil≠difícil','listo=inteligente','empezar≠terminar'],
 f:['Yo no ~podo~ nadar.|puedo|poder cambia o > ue: puedo.','Tío Tigre ~quere~ el queso.|quiere|querer cambia e > ie: quiere.']},
 
-{id:'es-ratita',n:'A1',t:'La ratita presumida',a:'Tradición oral española',y:'s. XIX',g:'es-a1-1',e:'rosa|ciudad|raton:120,gato:300,rosa:210',
+{id:'es-ratita',n:'A1',t:'La ratita presumida',a:'Tradición oral española',y:'s. XIX',g:'es-a1-1',
 c:'Fernán Caballero recogió en el siglo XIX una variante muy próxima, «La hormiguita»; hay versiones en toda Hispanoamérica, a menudo con una cucaracha.',
 x:`La ratita es trabajadora y también es un poco [presumida|que quiere parecer guapa]. Vive en una casa pequeña y limpia. Todas las mañanas barre la puerta con una [escoba|objeto para barrer el suelo].
 
@@ -38,7 +38,7 @@ s:['La ratita barre la puerta.','La ratita compra un lazo rojo.','Pasa un burro.
 p:['guapo=bonito','limpio≠sucio','suave≠fuerte','bueno≠malo','hablar≠callar'],
 f:['La ratita ~está~ trabajadora.|es|Carácter: ser.','El gato ~es~ en la puerta.|está|Ubicación: estar.']},
 
-{id:'es-dorado',n:'A2',v:'es-419',t:'La leyenda de El Dorado',a:'Tradición muisca; Juan Rodríguez Freyle, «El Carnero»',y:'1638',g:'es-a2-3',e:'ocre|montana|balsa:200,sol:60',
+{id:'es-dorado',n:'A2',v:'es-419',t:'La leyenda de El Dorado',a:'Tradición muisca; Juan Rodríguez Freyle, «El Carnero»',y:'1638',g:'es-a2-3',
 c:'La Balsa Muisca, pieza de oro hallada en Pasca (Cundinamarca) en 1969, se conserva en el Museo del Oro de Bogotá y suele relacionarse con esta ceremonia.',
 x:`Antes de la llegada de los españoles, en las montañas frías de los Andes vivía el pueblo [muisca|pueblo indígena del centro de Colombia]. Los muiscas cultivaban maíz y papa, hacían [mantas|tela grande de algodón o lana] de algodón y cambiaban sal por oro con otros pueblos. Para ellos, el oro no era dinero: era un regalo para los dioses.
 
@@ -56,7 +56,7 @@ s:['El sobrino del cacique vivía en una cueva.','El pueblo caminaba hasta la la
 p:['profundo≠superficial','frío≠caliente','encender≠apagar','brillar=relucir','vaciar≠llenar'],
 f:['Cada año los muiscas ~cultivaron~ maíz.|cultivaban|Hábito en el pasado: imperfecto.','La gente ~decíamos~ que allí vivía una diosa.|decía|«La gente» concuerda en singular.']},
 
-{id:'es-pano',n:'A2',t:'El rey y el paño invisible',a:'Don Juan Manuel, «El conde Lucanor», ejemplo XXXII',y:'1335',g:'es-a2-2',e:'ocre|castillo|rey:200,hombre:80,hombre:310',
+{id:'es-pano',n:'A2',t:'El rey y el paño invisible',a:'Don Juan Manuel, «El conde Lucanor», ejemplo XXXII',y:'1335',g:'es-a2-2',
 c:'Andersen conoció el argumento por una traducción alemana y lo convirtió en «El traje nuevo del emperador» (1837), cinco siglos después.',
 x:`El conde Lucanor hablaba con Patronio, su [consejero|persona que da consejos]. «Un hombre me quiere contar un gran secreto —le dijo—, pero me pide que no hable de esto con nadie. ¿Qué hago?». Patronio le contó esta historia.
 
@@ -74,7 +74,7 @@ s:['Tres hombres llegaron al palacio.','El rey envió a un criado.','El rey alab
 p:['mentir≠decir la verdad','alabar≠criticar','pobre≠rico','perder≠ganar','desnudo≠vestido'],
 f:['El criado no ~vió~ nada.|vio|vio es monosílabo y no lleva tilde (Ortografía, 2010).','Los engañadores ~pidió~ oro y seda.|pidieron|Sujeto plural: pidieron.']},
 
-{id:'es-quijote',n:'B1',t:'Don Quijote y los molinos de viento',a:'Miguel de Cervantes',y:'1605',g:'es-b1-1',e:'ocre|campo|molino:90,molino:170,jinete:270,burro:340',
+{id:'es-quijote',n:'B1',t:'Don Quijote y los molinos de viento',a:'Miguel de Cervantes',y:'1605',g:'es-b1-1',
 c:'El episodio ocupa menos de dos páginas (I, 8); «luchar contra molinos de viento» es hoy locución en muchas lenguas.',
 x:`En un lugar de la Mancha vivía un [hidalgo|noble de categoría modesta] de unos cincuenta años que leía sin parar libros de caballerías. Leía por las noches y también por los días, y de tanto leer y dormir tan poco perdió el [juicio|capacidad de pensar bien]. Un día decidió hacerse caballero andante. Limpió unas armas viejas de sus bisabuelos, llamó Rocinante a su caballo, que estaba en los huesos, y él mismo se puso un nombre nuevo: don Quijote de la Mancha.
 
@@ -92,7 +92,7 @@ s:['El hidalgo decide hacerse caballero.','Convence a su vecino Sancho.','Ven lo
 p:['el juicio=la razón','lanzarse≠retroceder','el enemigo≠el amigo','torcido≠recto','prometer≠negar'],
 f:['Cabalgaban por el campo cuando ~veían~ los molinos.|vieron|Suceso que interrumpe: indefinido.','Don Quijote ~fue~ unos cincuenta años.|tenía|La edad se expresa con tener; en descripción, imperfecto.']},
 
-{id:'es-popol-vuh',n:'B1',v:'es-419',t:'Los gemelos y los señores de Xibalbá',a:'Popol Vuh, tradición k’iche’',y:'s. XVI',g:'es-b1-6',e:'noche|selva|piramide:200,pelota:120,buho:310,luna:50',
+{id:'es-popol-vuh',n:'B1',v:'es-419',t:'Los gemelos y los señores de Xibalbá',a:'Popol Vuh, tradición k’iche’',y:'s. XVI',g:'es-b1-6',
 c:'El manuscrito que conservamos es la copia y traducción de fray Francisco Ximénez (inicios del siglo XVIII), hoy en la Newberry Library de Chicago.',
 x:`Antes de que existiera el primer amanecer, debajo de la tierra estaba [Xibalbá|el inframundo de los k’iche’], el reino de los señores de la muerte. Dos hermanos que jugaban muy bien a la pelota habían hecho tanto ruido con su juego que los señores se habían enojado. Los habían invitado a jugar abajo, los habían engañado y los habían [sacrificado|matar en una ceremonia]. La cabeza de uno de ellos quedó colgada en un árbol seco, y el árbol se llenó de frutos.
 
@@ -112,7 +112,7 @@ s:['Los señores sacrifican a dos hermanos.','Nacen los gemelos en el mundo.','E
 p:['prudente≠imprudente','encender≠apagar','subir≠bajar','oscuro≠claro','enojarse=enfadarse'],
 f:['Cuando llegaron, ya ~han sabido~ los nombres.|sabían|Estado en el pasado: imperfecto.','El ratón mostró dónde ~ha escondido~ la abuela la pelota.|había escondido|Acción anterior a otra pasada: pluscuamperfecto.']},
 
-{id:'es-animas',n:'B2',t:'El monte de las ánimas',a:'Gustavo Adolfo Bécquer',y:'1861',g:'es-b2-3',e:'noche|montana|dama:100,lobo:240,arbol:310,luna:190',
+{id:'es-animas',n:'B2',t:'El monte de las ánimas',a:'Gustavo Adolfo Bécquer',y:'1861',g:'es-b2-3',
 c:'El monte existe, junto al Duero, en Soria; la ciudad celebra allí cada año, en torno al Día de Todos los Santos, la noche de las Ánimas.',
 x:`—Atad los perros y volvamos a la ciudad —dijo Alonso—. La noche se acerca, es día de Todos los Santos y estamos en el Monte de las [Ánimas|alma de un difunto].
 
@@ -136,7 +136,7 @@ s:['Alonso cuenta la historia del monte.','Beatriz dice que ha perdido la banda 
 p:['espantoso=horrible','ocultar≠mostrar','firme≠tembloroso','la aurora≠el ocaso','palidecer≠sonrojarse'],
 f:['Si ~tendría~ valor, iría al monte.|tuviera|En la prótasis irreal, imperfecto de subjuntivo; el condicional no pertenece a la norma culta general.','Si hubiera abierto los ojos, lo ~había visto~.|habría visto|Apódosis irreal de pasado: habría / hubiera + participio.']},
 
-{id:'es-cid',n:'B2',t:'Cantar de mio Cid. El destierro',a:'Anónimo (copia de Per Abbat)',y:'h. 1200',g:'es-b2-4',e:'ocre|campo|jinete:150,castillo:310,espada:230',
+{id:'es-cid',n:'B2',t:'Cantar de mio Cid. El destierro',a:'Anónimo (copia de Per Abbat)',y:'h. 1200',g:'es-b2-4',
 c:'Al único manuscrito conservado, del siglo XIV, le falta la primera hoja: la historia empieza, literalmente, con lágrimas.',
 x:`De los ojos le caían lágrimas, y volvía la cabeza para mirar lo que dejaba: puertas abiertas, candados rotos, perchas vacías, sin pieles ni [halcones|ave usada para cazar]. Suspiró mio Cid y habló con mesura: «¡Gracias a ti, Señor, Padre que estás en lo alto! Esto me han urdido mis enemigos malos».
 
@@ -156,7 +156,7 @@ s:['El Cid deja su casa vacía.','Una niña le habla en Burgos.','Antolínez ent
 p:['la mesura≠el exceso','atreverse=osar','expulsar≠acoger','el botín=el despojo','fiarse≠desconfiar'],
 f:['La niña dijo que el rey lo ~ha prohibido~.|había prohibido|Verbo introductor en pasado: pretérito perfecto → pluscuamperfecto.','Les pidió que ~guardaban~ el secreto.|guardaran|Petición en estilo indirecto: subjuntivo.']},
 
-{id:'es-maria',n:'C1',v:'es-419',t:'María',a:'Jorge Isaacs',y:'1867',g:'es-c1-1',e:'rosa|montana|dama:120,casa:300,ave:220,rosa:60',
+{id:'es-maria',n:'C1',v:'es-419',t:'María',a:'Jorge Isaacs',y:'1867',g:'es-c1-1',
 c:'La casa de la novela, la hacienda El Paraíso (El Cerrito, Valle del Cauca), es hoy museo y monumento nacional.',
 x:`Era yo niño aún cuando me alejaron de la casa paterna para que diera principio a mis estudios en Bogotá. En la noche víspera de mi viaje, una de mis hermanas entró a mi cuarto y, sin decirme una sola palabra [cariñosa|que muestra afecto], porque los sollozos le embargaban la voz, cortó de mi cabeza unos cabellos. A la mañana siguiente, María esperó humildemente su turno y juntó su mejilla sonrosada a la mía, helada por la primera sensación de dolor.
 
@@ -178,7 +178,7 @@ s:['El niño parte a estudiar a Bogotá.','María sufre un ataque nervioso.','Ef
 p:['divisar=avistar','helado≠ardiente','la dolencia=el padecimiento','partir≠regresar','siniestro≠favorable'],
 f:['Convenía que yo ~parta~ a Londres.|partiera|Principal en pasado: imperfecto de subjuntivo.','Yo habría querido que aquella página no ~exista~.|existiera|Condicional compuesto + imperfecto de subjuntivo.']},
 
-{id:'es-vida-sueno',n:'C1',t:'La vida es sueño',a:'Pedro Calderón de la Barca',y:'1636',g:'es-c1-3',e:'noche|montana|torre:220,corona:120,hombre:300,estrellas:60',
+{id:'es-vida-sueno',n:'C1',t:'La vida es sueño',a:'Pedro Calderón de la Barca',y:'1636',g:'es-c1-3',
 c:'El motivo del durmiente trasladado procede de fuentes orientales (Las mil y una noches, Barlaam y Josafat); Grillparzer y Hofmannsthal lo retomaron en Austria.',
 x:`Entre unos peñascos de Polonia, a la hora en que la luz ya engaña, una joven vestida de hombre rueda con su caballo monte abajo. Se llama Rosaura y viene a cobrar una deuda de honor. Oye cadenas. De una [torre|edificio alto y estrecho] que parece crecida de la roca sale la voz de un hombre cubierto de pieles, a la luz de una lámpara: ¿qué delito ha cometido, pregunta a los cielos, aparte del de nacer? El ave, el pez, el arroyo gozan de una libertad que a él, teniendo más [alma|principio espiritual del ser humano], se le niega. Es Segismundo, y no sabe quién es.
 
@@ -198,7 +198,7 @@ s:['Rosaura descubre la torre.','Segismundo despierta en palacio.','Arroja a un 
 p:['el albedrío=la libertad','el consuelo≠la aflicción','digno≠indigno','la fiera=la bestia','costoso≠fácil'],
 f:['~A pesar~ que los astros lo anunciaron, el príncipe se dominó.|A pesar de|Locución concesiva: a pesar de que.','Lo encerró, ~porque~ que temía a los astros.|puesto|Locución causal: puesto que.']},
 
-{id:'es-celestina',n:'C2',t:'La Celestina',a:'Fernando de Rojas',y:'1499',g:'es-c2-6',e:'noche|ciudad|mujer:120,oro:200,torre:310,luna:60',
+{id:'es-celestina',n:'C2',t:'La Celestina',a:'Fernando de Rojas',y:'1499',g:'es-c2-6',
 c:'«Celestina» pasó a ser nombre común: «alcahueta», según el DLE. Rojas afirma haber hallado escrito el primer acto y añadido los demás.',
 x:`En esto veo, Melibea, la grandeza de Dios: así entra Calisto en un [huerto|terreno cercado con plantas y frutales], persiguiendo un halcón, y así entra en la perdición, persiguiendo una imagen. La frase es de oración y el propósito no lo es; ella, que ha oído ambas cosas, lo despide con furia. Vuelve él a su casa, manda cerrar la ventana y declara a su criado Sempronio que no es cristiano, sino melibeo: a Melibea adora, en Melibea cree. Cabe preguntarse, desde luego, si no estaremos ante una [parodia|imitación burlesca]. El galán ha leído todos los versos y no ha entendido el género en que vive.
 
@@ -218,7 +218,7 @@ s:['Melibea despide a Calisto con furia.','Celestina obtiene el cordón.','Los c
 p:['en balde=en vano','la franqueza≠la hipocresía','ponderar=sopesar','leal≠desleal','la perdición≠la salvación'],
 f:['Llovía; ~ahora bien~, abrió el paraguas.|por tanto|«Ahora bien» es contraargumentativo; aquí se necesita un consecutivo.','Vino la vieja. Por ~lo cierto~, traía hilado.|cierto|Digresor: por cierto.']},
 
-{id:'es-martin-fierro',n:'C2',v:'es-419',t:'Martín Fierro',a:'José Hernández',y:'1872',g:'es-c2-2',e:'ocre|pampa|jinete:210,guitarra:90,sol:320',
+{id:'es-martin-fierro',n:'C2',v:'es-419',t:'Martín Fierro',a:'José Hernández',y:'1872',g:'es-c2-2',
 c:'El poema, en sextinas octosílabas, reproduce rasgos del habla gauchesca (voseo, «naides», «ansí»); la segunda parte, «La vuelta», es de 1879.',
 x:`Aquí me pongo a cantar, dice, y es una fórmula y es también un acto: el hombre a quien se lo han quitado todo comprueba que le queda la [voz|sonido que produce la garganta]. Pide a los santos del cielo que le refresquen la memoria. Lo que viene después no lo cuenta un narrador; lo canta un [gaucho|jinete y ganadero de las llanuras rioplatenses] prófugo, al compás de la vigüela, y en ese desplazamiento cabe entera la novedad del libro. Los letrados habían escrito antes sobre el gaucho, y hasta como el gaucho, para reírse de él en la ciudad. Hernández, periodista y federal vencido, le presta la imprenta y procura que no se note el préstamo.
 

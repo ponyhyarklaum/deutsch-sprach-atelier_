@@ -3,7 +3,7 @@
    sub:  ''      elección de nivel a pantalla completa
          n:A2    estante del nivel        m:A2  matriz de contenidos
          c:ID    lectura con narración, glosario y actividades
-   Textos en data/cuentos/*.js; ilustraciones en modules/escenas.js.
+   Textos en data/cuentos/*.js; recortes en biblioteca/recortes y data/ilustraciones.js.
    ===================================================================== */
 (function(){
 const e=s=>TEXTO.esc(s), t=k=>UI.t(k), LV=['A1','A2','B1','B2','C1','C2'], LG=['de','en','fr','es'];
@@ -18,19 +18,22 @@ const total=TODO.length+1;
 let F='', player=null;
 const host=()=>document.getElementById('m-bib2');
 const ir=s=>xGo('cuentos',s);
+/* recortes de grabados de dominio público; sin la imagen (versión en un solo archivo) queda el fondo de color */
+const RC=id=>RECORTES.C[id]||['#8a5a12',[],''];
+const recorte=(id,alt,perez)=>'<span class="esc" style="--ac:'+RC(id)[0]+'"><img src="biblioteca/recortes/'+(LV.includes(id)?'n':'')+id+'.webp" width="'+(LV.includes(id)?'360" height="780':'750" height="500')+'" alt="'+(alt?e(RC(id)[2]):'')+'"'+(perez?' loading="lazy"':'')+' decoding="async" onerror="this.remove()"></span>';
+const credito=id=>RC(id)[1].map(n=>{ const l=RECORTES.L[n]; return e(l[0]?l[0]+', ':'')+'<a href="https://www.gutenberg.org/ebooks/'+n+'" target="_blank" rel="noopener"><i>'+e(l[1])+'</i></a> ('+e(l[2])+')'; }).join('; ');
 const PROGR=id=>window.PROG?PROG.get('cuento',id):null;
 const I={ play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>', pausa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h4v16H7zM13 4h4v16h-4z"/></svg>', atras:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>' };
 
 /* ---------- 1 · nivel a pantalla completa ---------- */
 function vNivel(){
   return '<div class="bb-niv"><header class="fo-cab"><button class="fo-ico" data-port>'+I.atras+'<span>'+t('portada')+'</span></button><b>'+t('biblioteca')+'</b><button class="fo-ico" data-s="m:">'+t('matriz')+'</button></header>'
-   +'<h1>'+t('bibT')+'</h1><div class="bb-puertas">'+LV.map((n,i)=>{ const c=deNivel(n); return '<button class="bb-pu p'+i+'" data-s="n:'+n+'"><span class="bb-arco">'+ESCENA.svg(['alba|bosque|casa:200','verde|campo|judia:200','ocre|ciudad|flautista:200','noche|bosque|luna:200,buho:200','mar|mar|barco:200,luna:290','noche|castillo|libro:200,estrellas:120'][i],{corta:1,sem:'n'+n})+'</span><b>'+n+'</b><span class="bb-pt">'+t('n_'+n)+'</span><small>'+c.length+' '+t('obras')+'</small></button>'; }).join('')+'</div></div>';
+   +'<h1>'+t('bibT')+'</h1><div class="bb-puertas">'+LV.map((n,i)=>{ const c=deNivel(n); return '<button class="bb-pu p'+i+'" data-s="n:'+n+'"><span class="bb-arco">'+recorte(n)+'</span><b>'+n+'</b><span class="bb-pt">'+t('n_'+n)+'</span><small>'+c.length+' '+t('obras')+'</small></button>'; }).join('')+'</div></div>';
 }
 /* ---------- 2 · estante ---------- */
 function tapa(c){
   const p=PROGR(c.id), al=c===ALICE;
-  const cab=al?'<span class="esc alice"><img src="biblioteca/alice/img/1.webp" alt="" loading="lazy"></span>':ESCENA.svg(c.e,{marco:marco(c),sem:c.id});
-  const dentro=cab+'<span class="bb-tt" lang="'+c.l+'">'+e(c.t)+'</span><span class="bb-au">'+e(c.a)+' · '+e(c.y)+'</span><span class="bb-me"><i class="lg-t">'+c.l.toUpperCase()+'</i>'+(al?t('larga'):'')+(p!=null?'<i class="bb-ok">✓ '+p+' %</i>':'')+'</span>';
+  const dentro=recorte(c.id,0,1)+'<span class="bb-tt" lang="'+c.l+'">'+e(c.t)+'</span><span class="bb-au">'+e(c.a)+' · '+e(c.y)+'</span><span class="bb-me"><i class="lg-t">'+c.l.toUpperCase()+'</i>'+(al?t('larga'):'')+(p!=null?'<i class="bb-ok">✓ '+p+' %</i>':'')+'</span>';
   return al?'<a class="bb-tapa" href="'+c.url+'">'+dentro+'</a>':'<button class="bb-tapa" data-s="c:'+c.id+'">'+dentro+'</button>';
 }
 const filtro=()=>'<div class="ac-seg bb-fil" role="group" aria-label="'+t('lengua')+'">'+[['',t('todas')]].concat(LG.map(l=>[l,NOM[l]])).map(([k,n])=>'<button data-f="'+k+'" aria-pressed="'+(F===k)+'">'+n+'</button>').join('')+'</div>';
@@ -81,15 +84,15 @@ function vLectura(id){
   const P=TEXTO.parrafos(c.x), gl=[]; let n=1; const cuerpo=P.map((p,i)=>{ const r=frasesHTML(p,gl,n); n+=r.n; return '<p'+(i?'':' class="ini"')+'>'+r.h+'</p>'; }).join('');
   const L=deNivel(c.n).filter(x=>x!==ALICE&&x.l===c.l), sig=L[(L.indexOf(c)+1)%L.length]!==c?L[(L.indexOf(c)+1)%L.length]:null, prox=TODO.find(x=>x.l===c.l&&x.n===LV[LV.indexOf(c.n)+1]);
   const s2=(L.indexOf(c)===L.length-1?prox:null)||sig, g=gramDe(c), ac=actosDe(c);
-  return '<div class="bb-lib" style="--ac:'+ESCENA.acento(c.e)+'"><header class="fo-cab bb-cab"><button class="fo-ico" data-s="n:'+c.n+'">'+I.atras+'<span>'+c.n+'</span></button>'
+  return '<div class="bb-lib" style="--ac:'+RC(c.id)[0]+'"><header class="fo-cab bb-cab"><button class="fo-ico" data-s="n:'+c.n+'">'+I.atras+'<span>'+c.n+'</span></button>'
    +'<div class="bb-rep" role="group" aria-label="'+t('escuchar')+'"><button class="bb-play" aria-label="'+t('escuchar')+'">'+I.play+'</button><input type="range" class="bb-seek" min="0" max="100" value="0" step="0.1" aria-label="'+t('escuchar')+'"><span class="bb-tm">0:00</span><button class="bb-vel" aria-label="'+t('velocidad')+'">1×</button></div>'
-   +'<button class="fo-ico" data-pdf="'+c.id+'">PDF</button></header>'
-   +'<article class="bb-hoja m-'+marco(c)+'" lang="'+c.l+'">'+ESCENA.svg(c.e,{marco:marco(c),sem:c.id,alt:c.t})
+   +'<span class="bb-hz"><button class="fo-ico" data-aju="ad" aria-label="'+t('ajustes')+'">Aa</button><button class="fo-ico" data-pdf="'+c.id+'">PDF</button></span></header>'
+   +'<article class="bb-hoja m-'+marco(c)+'" lang="'+c.l+'">'+recorte(c.id,1)
    +'<p class="bb-k">'+NOM[c.l]+' · '+c.n+'</p><h1 class="frs" data-i="0">'+e(c.t)+'</h1><p class="bb-a">'+e(c.a)+' · '+e(c.y)+'</p><div class="bb-orn" aria-hidden="true">❧</div>'
    +'<div class="bb-tx">'+cuerpo+'</div><div class="bb-orn" aria-hidden="true">❦</div></article>'
    +'<div class="fo-c bb-ext"><p class="ac-note">'+t('tocar')+'</p>'
    +'<details class="bb-det"><summary>'+t('glosario')+' <small>'+gl.length+'</small></summary><table class="bb-gl">'+gl.map(x=>'<tr><td lang="'+c.l+'"><b>'+e(x.l)+'</b></td><td>'+e(x.g)+'</td><td><button class="bb-oir" data-o="'+e(x.l)+'" aria-label="'+t('escuchar')+': '+e(x.l)+'">♪</button></td></tr>').join('')+'</table></details>'
-   +'<details class="bb-det"><summary>'+t('contexto')+'</summary><p lang="es">'+e(c.c)+'</p><p>'+t('ligada')+': <button class="bb-ln" data-gr="'+c.id+'">'+e(g.t)+'</button></p></details>'
+   +'<details class="bb-det"><summary>'+t('contexto')+'</summary><p lang="es">'+e(c.c)+'</p><p>'+t('recortes')+': '+credito(c.id)+'.</p><p>'+t('ligada')+': <button class="bb-ln" data-gr="'+c.id+'">'+e(g.t)+'</button></p></details>'
    +'<h2 class="bb-h2">'+t('actividades')+'</h2><div class="bb-acts">'+ac.map((k,i)=>'<button class="bb-ab" data-a="'+k+'" aria-expanded="false">'+JUEGOS.icono(k)+'<span>'+nomAct(k)+'</span></button>').join('')+'</div><div class="bb-act" id="bbAct"></div>'
    +(s2?'<button class="bb-sig" data-s="c:'+s2.id+'"><small>'+t('sigObra')+' · '+s2.n+'</small><b lang="'+s2.l+'">'+e(s2.t)+'</b></button>':'')+'</div></div>';
 }
@@ -137,7 +140,7 @@ function htmlPDF(id){
   const lang=' lang="'+c.l+'"', h2=s=>'<h2>'+s+'</h2>'; const ps=mz(gl.filter((x,i,a)=>a.findIndex(y=>y.g===x.g)===i),rn('p')).slice(0,6), pb=mz(ps,rn('q')); const su=mz(c.s,rn('s')), sa=c.p.map(JUEGOS.csa), sb=mz(sa,rn('t'));
   const Q=c.q.map(q=>{ const o=q.split('|'); return {p:o[0],c:o[1],o:mz(o.slice(1),rn(o[0]))}; });
   const hu=JUEGOS.dHuecos(c,P.slice(1,3).join(' ')), hg=hu.tr.filter(x=>x[0]==='§').map(x=>x.slice(1)); let k=0;
-  return '<div class="cu-pdf"'+lang+' style="--ac:'+ESCENA.acento(c.e)+'"><div class="cu-port">'+ESCENA.svg(c.e,{marco:marco(c),sem:c.id})+'<p class="cu-k">'+NOM[c.l]+' · '+c.n+'</p><h1>'+e(c.t)+'</h1><p class="cu-a">'+e(c.a)+' · '+e(c.y)+'</p></div>'
+  return '<div class="cu-pdf"'+lang+' style="--ac:'+RC(c.id)[0]+'"><div class="cu-port">'+recorte(c.id)+'<p class="cu-nv">'+NOM[c.l]+' · '+c.n+'</p><h1>'+e(c.t)+'</h1><p class="cu-a">'+e(c.a)+' · '+e(c.y)+'</p></div>'
    +'<div class="cu-tx">'+P.map(p=>'<p>'+p.replace(/\[([^\]|]+)(?:\|[^\]|]+)?\|([^\]]+)\]/g,(m,f)=>'\uE000'+f+'\uE001').split(/(\uE000[^\uE001]*\uE001)/).map(s=>s[0]==='\uE000'?'<u>'+e(s.slice(1,-1))+'</u><sup>'+(++k)+'</sup>':e(s)).join('')+'</p>').join('')+'</div>'
    +h2(t('glosario'))+'<ol class="cu-gl">'+gl.map(g=>'<li><b>'+e(g.l)+'</b> '+e(g.g)+'</li>').join('')+'</ol>'
    +'<div class="cu-ej">'+h2('1 · '+t('comprension'))+'<ol>'+Q.map(q=>'<li>'+e(q.p)+'<br>'+q.o.map((o,i)=>'<span class="cu-op">'+ab[i]+') '+e(o)+'</span>').join(' ')+'</li>').join('')+'</ol>'

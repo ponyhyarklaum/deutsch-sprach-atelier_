@@ -1,6 +1,6 @@
 /* BIBLIOTECA · Français — adaptaciones propias; formato en data/cuentos/de.js */
 CUENTOS.fr.push(
-{id:'fr-cendrillon',n:'A1',t:'Cendrillon',a:'Charles Perrault',y:'1697',g:'fr-a1-2',e:'noche|castillo|dama:120,calabaza:220,zapato:290,luna:50',
+{id:'fr-cendrillon',n:'A1',t:'Cendrillon',a:'Charles Perrault',y:'1697',g:'fr-a1-2',
 c:'El zapato de cristal («pantoufle de verre») está en la edición de Perrault de 1697; la hipótesis de que fuera «vair» (piel) es un debate del siglo XIX.',
 x:`Cendrillon est une jeune fille [douce|doux, douce|dulce, amable]. Elle habite avec sa belle-mère et ses deux sœurs. Les sœurs ne travaillent pas. Cendrillon prépare les repas, lave les [robes|une robe|vestido] et nettoie la maison. Le soir, elle est très [fatiguée|fatigué, -e|cansado/a].
 
@@ -16,7 +16,7 @@ s:['Les sœurs partent au bal.','La fée arrive.','Cendrillon danse avec le prin
 p:['petite≠grande','heureux=content','pleurer≠rire','vieille≠jeune','arriver≠partir'],
 f:['Les sœurs ne ~travaille~ pas.|travaillent|Tercera persona del plural en -er: -ent.','Cendrillon ~perds~ une chaussure.|perd|elle perd, sin -s.']},
 
-{id:'fr-cigale',n:'A1',t:'La Cigale et la Fourmi',a:'Jean de La Fontaine',y:'1668',g:'fr-a1-5',e:'nieve|campo|hormiga:120,cigarra:260,pino:340',
+{id:'fr-cigale',n:'A1',t:'La Cigale et la Fourmi',a:'Jean de La Fontaine',y:'1668',g:'fr-a1-5',
 c:'La fábula abre el primer libro de La Fontaine (1668), que retoma a Esopo; el autor no escribe moraleja y deja el juicio al lector.',
 x:`C’est l’[été|un été|verano]. Il fait beau et il fait chaud. La [Cigale|une cigale|cigarra] chante dans un arbre. Elle chante le matin, elle chante l’après-midi et elle chante le soir. Elle ne travaille pas, elle n’a pas le temps !
 
@@ -34,7 +34,7 @@ s:['La Cigale chante dans un arbre.','La Fourmi porte des grains.','L’hiver ar
 p:['l’été≠l’hiver','chaud≠froid','fermer≠ouvrir','petite≠grande','demander≠répondre'],
 f:['La Cigale n’a pas ~du~ pain.|de|Tras negación, el partitivo pasa a de.','Je ~chante ne pas~.|ne chante pas|La negación rodea al verbo: ne … pas.']},
 
-{id:'fr-chat-botte',n:'A2',t:'Le Chat botté',a:'Charles Perrault',y:'1697',g:'fr-a2-4',e:'ocre|campo|gatobotas:150,castillo:300,conejo:220',
+{id:'fr-chat-botte',n:'A2',t:'Le Chat botté',a:'Charles Perrault',y:'1697',g:'fr-a2-4',
 c:'El título completo en Perrault es «Le Maître chat ou le Chat botté»; Straparola (siglo XVI) ya contaba una versión italiana.',
 x:`Un vieux [meunier|un meunier|molinero] est mort. Il a laissé son moulin à son premier fils, son âne au deuxième et son chat au troisième. Le plus jeune était triste. « Qu’est-ce que je vais faire avec un chat ? » Mais le chat lui a répondu : « Donne-moi un [sac|un sac|saco] et une paire de [bottes|une botte|bota], et tu vas voir ! »
 
@@ -52,7 +52,7 @@ s:['Le jeune homme reçoit un chat.','Le chat apporte un lapin au roi.','Le roi 
 p:['triste≠content','jeune≠vieux','riche≠pauvre','offrir=donner','impossible≠possible'],
 f:['Il a apporté le lapin au roi : il ~lui~ a apporté au roi.|l’|El COD «le lapin» se sustituye por le / l’.','Le chat ~a allé~ dans la forêt.|est allé|aller forma el passé composé con être.']},
 
-{id:'fr-belle-bete',n:'A2',t:'La Belle et la Bête',a:'Jeanne-Marie Leprince de Beaumont',y:'1756',g:'fr-a2-2',e:'rosa|castillo|rosa:190,dama:110,bestia:285',
+{id:'fr-belle-bete',n:'A2',t:'La Belle et la Bête',a:'Jeanne-Marie Leprince de Beaumont',y:'1756',g:'fr-a2-2',
 c:'Leprince de Beaumont, institutriz en Londres, abrevió con fines educativos un relato extenso de Mme de Villeneuve (1740).',
 x:`Il était une fois un riche [marchand|un marchand|comerciante] qui avait trois filles. Les deux aînées étaient jalouses et paresseuses. La plus jeune, qu’on appelait la Belle, aimait lire et était toujours gentille.
 
@@ -70,7 +70,7 @@ s:['Le marchand perd ses bateaux.','Il cueille une rose.','La Belle part au châ
 p:['paresseux≠travailleur','gentil≠méchant','horrible≠beau','le chagrin≠la joie','avoir peur=craindre'],
 f:['Tous les soirs, la Bête ~est venue~ parler avec elle.|venait|Hábito en el pasado: imparfait.','Il ~neigeais~ et il faisait nuit.|neigeait|3.ª persona del imparfait: -ait.']},
 
-{id:'fr-vingt-mille',n:'B1',t:'Vingt mille lieues sous les mers',a:'Jules Verne',y:'1870',g:'fr-b1-1',e:'mar|mar|submarino:190,pulpo:300,pez:80',
+{id:'fr-vingt-mille',n:'B1',t:'Vingt mille lieues sous les mers',a:'Jules Verne',y:'1870',g:'fr-b1-1',
 c:'Las veinte mil leguas miden la distancia recorrida, no la profundidad: equivalen a unos 80 000 km, dos vueltas al mundo.',
 x:`En 1866, tous les journaux parlaient d’un [monstre|un monstre|monstruo] marin. Il était plus grand et plus rapide qu’une [baleine|une baleine|ballena], et il brillait la nuit. Comme plusieurs navires avaient été touchés, les États-Unis ont envoyé une frégate pour le chasser. Moi, Pierre Aronnax, professeur au Muséum de Paris, j’étais à [bord|à bord|a bordo] avec Conseil, mon fidèle domestique, et Ned Land, le meilleur harponneur du monde.
 
@@ -88,7 +88,7 @@ s:['Les journaux parlent d’un monstre marin.','Le professeur tombe à la mer.'
 p:['rapide≠lent','fidèle≠infidèle','dur≠mou','s’évader=fuir','couler≠flotter'],
 f:['Nous ~avons nagé~ depuis des heures quand j’ai touché du métal.|nagions|Acción en curso interrumpida: imparfait.','Je ~m’ai~ réveillé dans une cabane.|me suis|Los pronominales forman el passé composé con être.']},
 
-{id:'fr-mousquetaires',n:'B1',t:'Les Trois Mousquetaires',a:'Alexandre Dumas',y:'1844',g:'fr-b1-5',e:'ocre|ciudad|mosquetero:130,espada:210,mosquetero:290',
+{id:'fr-mousquetaires',n:'B1',t:'Les Trois Mousquetaires',a:'Alexandre Dumas',y:'1844',g:'fr-b1-5',
 c:'Dumas trabajó con Auguste Maquet. D’Artagnan existió (Charles de Batz de Castelmore) y murió en Maastricht en 1673.',
 x:`En avril 1625, un jeune [Gascon|gascón (de Gascuña)] nommé d’Artagnan est arrivé à Paris sur un vieux cheval jaune dont tout le monde se moquait. Il avait dix-huit ans, une longue [épée|une épée|espada], très peu d’argent et une lettre pour M. de Tréville, le capitaine des mousquetaires du roi. Malheureusement, en route, un inconnu qui avait une cicatrice au visage la lui avait [volée|voler|robar].
 
@@ -106,7 +106,7 @@ s:['Un inconnu vole la lettre.','D’Artagnan heurte Athos.','Il ramasse un mouc
 p:['fier≠honteux','se moquer de=rire de','interdit≠permis','gagner≠perdre','la guerre≠la paix'],
 f:['C’est une amitié ~que~ on parle encore.|dont|parler de quelqu’un / quelque chose → dont.','L’endroit ~que~ ils se trouvaient était interdit.|où|Lugar: où.']},
 
-{id:'fr-notre-dame',n:'B2',t:'Notre-Dame de Paris',a:'Victor Hugo',y:'1831',g:'fr-b2-1',e:'noche|ciudad|catedral:200,jorobado:110,dama:310',
+{id:'fr-notre-dame',n:'B2',t:'Notre-Dame de Paris',a:'Victor Hugo',y:'1831',g:'fr-b2-1',
 c:'La novela impulsó la conservación del patrimonio gótico y contribuyó a la restauración de la catedral por Lassus y Viollet-le-Duc.',
 x:`Le 6 janvier 1482, Paris fêtait à la fois les Rois et la fête des Fous. Sur la place de Grève, une foule admirait une jeune [gitane|une gitane|gitana] qui dansait avec sa petite chèvre aux cornes dorées. Elle s’appelait la Esmeralda. Du haut des tours, un prêtre la regardait lui aussi : Claude Frollo, l’archidiacre de Notre-Dame, un [savant|un savant|sabio, erudito] austère qui avait tout sacrifié à l’étude et qui découvrait, avec horreur, qu’il n’était qu’un homme.
 
@@ -124,7 +124,7 @@ s:['Frollo recueille un enfant abandonné.','La Esmeralda donne à boire à Quas
 p:['austère≠joyeux','abandonner≠recueillir','difforme≠harmonieux','versatile=changeant','repousser≠attirer'],
 f:['On riait de celui qu’on ~a~ couronné la veille.|avait|Anterioridad respecto de un pasado: plus-que-parfait.','Il crut qu’ils ~viennent~ la tuer.|venaient|Concordancia: principal en pasado → imparfait para la simultaneidad.']},
 
-{id:'fr-venus-ille',n:'B2',t:'La Vénus d’Ille',a:'Prosper Mérimée',y:'1837',g:'fr-b2-3',e:'noche|campo|estatua:200,anillo:290,arbol:80,luna:330',
+{id:'fr-venus-ille',n:'B2',t:'La Vénus d’Ille',a:'Prosper Mérimée',y:'1837',g:'fr-b2-3',
 c:'Mérimée fue inspector general de Monumentos Históricos: el narrador arqueólogo es un guiño a su propio oficio.',
 x:`Je me rendais à Ille, en Catalogne française, afin que M. de Peyrehorade, un aimable [antiquaire|un antiquaire|anticuario, estudioso de antigüedades] de province, me fasse visiter les ruines de la région. Mon guide m’apprit deux nouvelles : le fils de la maison allait se marier, et l’on avait déterré, sous un vieil [olivier|un olivier|olivo], une grande femme noire toute en bronze. « Une idole ! dit-il. Elle vous regarde avec ses yeux blancs… On dirait qu’elle vous dévisage. Elle est tombée sur la jambe de Jean Coll et la lui a cassée. »
 
@@ -144,7 +144,7 @@ s:['On déterre une statue de bronze.','Une pierre lancée contre la statue revi
 p:['ravi=enchanté','le dédain≠l’estime','lourd≠léger','pâle≠rouge','la hâte≠la lenteur'],
 f:['Je doute qu’il ~est~ possible de conclure.|soit|douter que + subjonctif.','Bien qu’il ~a~ trop bu, Alphonse dit peut-être la vérité.|ait|bien que + subjonctif: ait bu.']},
 
-{id:'fr-candide',n:'C1',t:'Candide ou l’Optimisme',a:'Voltaire',y:'1759',g:'fr-c1-4',e:'ocre|campo|castillo:70,hombre:170,barco:320',
+{id:'fr-candide',n:'C1',t:'Candide ou l’Optimisme',a:'Voltaire',y:'1759',g:'fr-c1-4',
 c:'El blanco de la sátira es el optimismo de Leibniz tal como lo divulgó Wolff; el terremoto de Lisboa (1755) pesa en toda la obra.',
 x:`Il y avait en Westphalie, dans le château de monsieur le baron de Thunder-ten-tronckh, un jeune garçon à qui la nature avait donné les mœurs les plus douces. Il avait le [jugement|le jugement|juicio] assez droit, avec l’esprit le plus simple ; c’est, je crois, pour cette raison qu’on le nommait Candide. Le précepteur Pangloss y enseignait la métaphysico-théologo-cosmolonigologie. Il prouvait admirablement qu’il n’y a point d’effet sans [cause|une cause|causa], et que, dans ce meilleur des mondes possibles, le château du baron était le plus beau des châteaux. Les nez ayant été faits pour porter des [lunettes|les lunettes|gafas, anteojos], aussi avons-nous des lunettes.
 
@@ -164,7 +164,7 @@ s:['Candide est chassé du château.','La terre tremble à Lisbonne.','Candide q
 p:['acariâtre≠affable','la cause≠la conséquence','s’ennuyer≠s’amuser','soutenir=affirmer','laid≠beau'],
 f:['~Grâce au~ tremblement de terre, la ville fut détruite.|À cause du|grâce à introduce una causa favorable; à cause de, neutra o desfavorable.','Il parlait si bien ~de sorte que~ tout le monde le croyait.|que|Consecutiva de intensidad: si + adverbio + que.']},
 
-{id:'fr-tristan',n:'C1',t:'Tristan et Iseut',a:'Béroul y Thomas (materia medieval)',y:'s. XII',g:'fr-c1-1',e:'mar|mar|barco:220,dama:110,copa:320',
+{id:'fr-tristan',n:'C1',t:'Tristan et Iseut',a:'Béroul y Thomas (materia medieval)',y:'s. XII',g:'fr-c1-1',
 c:'Las versiones de Béroul y Thomas se conservan solo fragmentarias; Gottfried von Straßburg la llevó al alemán hacia 1210 y Wagner a la ópera en 1865.',
 x:`Seigneurs, vous plaît-il d’entendre un beau conte d’amour et de mort ? Orphelin dès sa naissance, ce qui lui valut son nom de tristesse, Tristan fut élevé en Cornouailles, à la cour de son oncle, le roi Marc. Il y devint le meilleur des [chevaliers|un chevalier|caballero] et le plus habile des harpeurs. Quand le géant Morholt vint d’Irlande réclamer un [tribut|un tribut|tributo] de trois cents jeunes gens, nul autre que lui n’osa le combattre. Il le tua, laissant dans le crâne du vaincu un éclat de son épée ; mais l’arme de l’autre était empoisonnée, et sa blessure n’aurait jamais guéri si une princesse aux cheveux d’or, qui ignorait son nom, ne l’avait soigné sur l’autre rive.
 
@@ -184,7 +184,7 @@ s:['Tristan tue le Morholt.','Les deux jeunes gens boivent le philtre.','Marc é
 p:['la haine≠l’amour','habile≠maladroit','la peine=la souffrance','guérir≠blesser','noire≠blanche'],
 f:['S’ils ~auraient su~, ils n’auraient pas bu.|avaient su|Tras si hipotético nunca condicional: plus-que-parfait.','Il aurait ~pouvu~ les tuer.|pu|Participio de pouvoir: pu.']},
 
-{id:'fr-bovary',n:'C2',t:'Madame Bovary',a:'Gustave Flaubert',y:'1857',g:'fr-c2-2',e:'rosa|interior|dama:200,libro:90,ventana:310',
+{id:'fr-bovary',n:'C2',t:'Madame Bovary',a:'Gustave Flaubert',y:'1857',g:'fr-c2-2',
 c:'Flaubert fue procesado en 1857 por ultraje a la moral y absuelto; «bovarysme» lo acuñó Jules de Gaultier (1892).',
 x:`Que lui manquait-il donc ? Un mari, elle en avait un, officier de santé à Tostes, qui l’aimait, qui le lui disait à heures fixes, et dont la conversation était plate comme un [trottoir|un trottoir|acera, andén] de rue. Charles n’enseignait rien, ne savait rien, ne souhaitait rien. Il la croyait heureuse ; et elle lui en voulait de ce calme si bien assis, de cette pesanteur sereine, du bonheur même qu’elle lui donnait.
 
@@ -204,7 +204,7 @@ s:['Emma danse à la Vaubyessard.','Le couple s’installe à Yonville.','Rodolp
 p:['débonnaire=bienveillant','la félicité≠le malheur','l’ivresse≠la sobriété','plat≠saillant','la lassitude≠l’entrain'],
 f:['Avant qu’elle se ~maria~, elle avait cru aimer.|mariât|avant que + subjonctif; en registro literario, imparfait du subjonctif.','Il ~eut~ voulu être cet homme.|eût|Conditionnel passé 2.ª forma: eût + participio, con acento circunflejo.']},
 
-{id:'fr-cleves',n:'C2',t:'La Princesse de Clèves',a:'Madame de La Fayette',y:'1678',g:'fr-c2-3',e:'rosa|castillo|dama:140,caballero:270,corazon:205',
+{id:'fr-cleves',n:'C2',t:'La Princesse de Clèves',a:'Madame de La Fayette',y:'1678',g:'fr-c2-3',
 c:'Se publicó sin nombre de autor. La escena de la confesión suscitó una encuesta del «Mercure galant» entre sus lectores, un hito en la historia de la recepción.',
 x:`La magnificence et la galanterie n’ont jamais paru en France avec tant d’éclat que dans les dernières années du règne de Henri second. L’[ambition|l’ambition|ambición] et l’amour étaient l’âme de cette cour, et occupaient également les hommes et les femmes ; il y avait tant d’intérêts et tant de cabales différentes que l’amour était toujours mêlé aux affaires, et les affaires à l’amour. Personne n’y était tranquille, ni indifférent.
 
