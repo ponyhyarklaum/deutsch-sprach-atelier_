@@ -185,7 +185,7 @@ function datos(k,l,n){
   const D={
    quiz:()=>toma(preguntas(l,n),10), pares:()=>{ const s=new Set(); return toma(lex(l,n),30).filter(x=>!s.has(x.b)&&s.add(x.b)).slice(0,6); }, memo:()=>toma(lex(l,n).filter(x=>x.a.length<19&&x.b.length<21&&x.a!==x.b),6),
    sa:()=>{ const s=new Set(); return toma(BANCO.sa[l][n].split(';').concat(C.flatMap(x=>x.p)).map(csa),30).filter(x=>!s.has(x.b)&&!s.has(x.a)&&s.add(x.b)&&s.add(x.a)).slice(0,6); },
-   huecos:()=>dHuecos(c,trozo(c)), caza:()=>dCaza(c,trozo(c)),
+   huecos:()=>dHuecos(c,trozo(c)), caza:()=>{ let d=dCaza(c,trozo(c)); for(let i=0;i<12&&d.q.length<3;i++) d=dCaza(c,trozo(c)); return d; },
    orden:()=>toma(C.flatMap(x=>x.s).concat(l==='de'?SATZ[n].map(x=>x.r):[]).map(s=>s.replace(/[.]$/,'')).filter(s=>{ const w=s.split(' ').length; return w>3&&w<12&&!/[?!:;«„“»–]/.test(s); }),5),
    sucesos:()=>c.s, corrige:()=>toma(C.flatMap(x=>x.f).concat(l==='de'?ST.filter(s=>s.lvl===n).flatMap(s=>s.korr||[]):[]),5),
    dictado:()=>toma(C.flatMap(x=>x.s),4),
