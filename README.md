@@ -89,6 +89,7 @@ deutsch-atelier/
 │   └── cultura.js          «¿Sabías que…?», países, variedades, noticieros; libros y consejos
 ├── js/
 │   ├── texto.js            División en frases, glosas y utilidades (también las usa tools/narrar.py)
+│   ├── iconos.js           Familia única de iconos, al estilo de los grabados
 │   ├── ui.js               Textos de las páginas nuevas en cuatro lenguas
 │   ├── voz.js              Audio: grabaciones primero; si no, la mejor voz del dispositivo
 │   ├── app.js              Núcleo: navegación, vistas y prácticas

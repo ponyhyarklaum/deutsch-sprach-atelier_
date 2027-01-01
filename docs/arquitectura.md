@@ -56,3 +56,9 @@ El historial (atrás/adelante) y «Recientes» se alimentan de `histPush({go, ni
 Un elemento de `NAV` con `sub` (p. ej. `{t:'Fonética', go:'lnarea', sub:'a:fonetica'}`) se dibuja con
 `data-sub`; al pulsarlo se llama a `xGo(go, sub)`, que aplica `SUBSET[go](sub)`, anota el historial y abre la
 página. Para restaurar desde el historial, el módulo registra `HSUB[go]`.
+
+## Iconos
+
+`js/iconos.js` contiene todos los dibujos (24 × 24). Para añadir uno: una entrada en `I`, su tinte en `TONO` y, si es de una
+página del menú, su clave en `MINI` (`js/app.js`) o en `ic:` del propio menú. `IGUAL` reúne los nombres que comparten dibujo.
+En HTML fijo basta `<svg viewBox="0 0 24 24" data-ic="clave"></svg>`.

@@ -19,7 +19,10 @@ Incluidas en `media/fonts/` (formato WOFF2, subconjunto latino, vía Fontsource)
 Texto de la licencia: https://openfontlicense.org/open-font-license-official-text/
 Las tipografías pueden usarse, incrustarse y redistribuirse con el programa, pero no venderse por sí solas.
 
-## Icono «brain» — Lucide, licencia ISC
+## Iconos — Lucide, licencia ISC
+
+Los iconos de `js/iconos.js` son dibujos propios. Las flechas, las marcas ✓ y ✕ y el contorno del pergamino («Resumen»)
+parten de Lucide.
 
 Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT).
 All other copyright (c) for Lucide are held by Lucide Contributors 2022.

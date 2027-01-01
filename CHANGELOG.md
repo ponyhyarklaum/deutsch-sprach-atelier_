@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.1.1] — 2027-01-01
+### Cambiado
+- **Iconos**: una sola familia, dibujada al estilo de los grabados de la biblioteca (tinta, rayado de buril y un tinte), para
+  el menú, la portada, la barra superior, las actividades, los cursos y las fichas. Cada entrada del menú tiene el suyo; los
+  niveles usan un escudo que se llena de A1 a C2.
+### Optimizado
+- Los iconos viven en `js/iconos.js`; antes estaban repartidos en doce archivos, con dibujos repetidos.
+
 ## [7.1.0] — 2027-01-01
 ### Cambiado
 - **Una sola interfaz**: el aula (barra lateral, barra superior, tarjetas, botones y cursos) adopta el aspecto de la portada y
