@@ -4,10 +4,11 @@
 1. Copie un bloque de `data/cuentos/<lengua>.js`. El formato está explicado en la cabecera de `de.js`.
 2. Marque las palabras difíciles en el texto: `[Wald|der Wald|bosque]` (forma, lema, glosa) o `[krank|enfermo/a]`.
    De esas marcas salen el glosario, el texto con huecos, el cazapalabras, las parejas y la memoria. Use al menos diez.
-3. Elija la ilustración con `e: 'paleta|fondo|motivo:x,motivo:x'`.
-   - Paletas: `noche`, `alba`, `rosa`, `ocre`, `verde`, `mar`, `nieve`.
-   - Fondos: `bosque`, `campo`, `ciudad`, `castillo`, `mar`, `montana`, `nieve`, `interior`, `selva`, `pampa`.
-   - Motivos: `ESCENA.motivos` en la consola del navegador muestra la lista. `x` va de 40 a 360.
+3. Añada la ilustración en dos pasos:
+   - una receta en `CUENTOS` de `tools/recortes.py` (fondo, disco, jirón y piezas) y `python tools/recortes.py <id>`;
+     necesita Pillow, NumPy y SciPy;
+   - su entrada en `data/ilustraciones.js`: color, libros de origen y texto alternativo.
+   Use solo grabados de dominio público: compruebe la fecha de muerte del ilustrador, no solo la del autor del texto.
 4. Ejecute `node tools/validar.js`.
 5. Grabe la voz y genere el PDF:
    `python tools/narrar.py --modelos RUTA --id <id>` y `node tools/pdf.js URL <id>`.

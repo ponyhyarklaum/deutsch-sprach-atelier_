@@ -34,19 +34,21 @@ Cada nivel es un **curso** con página de presentación y ficha técnica (requis
 criterios del examen oficial e hitos de aprobado).
 
 Comunes: gramática contrastiva ES·DE·EN·FR, botón **«El Bombillo»** con estrategias basadas en la ciencia
-cognitiva, idioma de la interfaz (español, Deutsch, English, Français) en el panel «Aa», tipografía de rótulo
-propia de cada lengua (Fraktur, IM Fell English, Garamond, Ibarra Real Nova) y cuenta de Google opcional.
+cognitiva, y un único panel de **Ajustes** (tema, letra, tamaño, interlineado, márgenes, alineación,
+idioma de la interfaz y voz) que vale para la portada, la biblioteca y el aula. Cuenta de Google opcional.
 
 Se distribuye de tres formas, todas generadas desde este repositorio:
 
 | Salida | Archivo | Uso |
 |---|---|---|
 | **Sitio web** | `dist/web/` · `dist/deutsch-atelier-web.zip` | Subir a un alojamiento: incluye narración, PDF y *Alicia* |
-| Página autónoma | `dist/deutsch-atelier.html` | Un solo archivo; lee con la voz del dispositivo e imprime los PDF |
+| Página autónoma | `dist/deutsch-atelier.html` | Un solo archivo, sin ilustraciones ni grabaciones: lee con la voz del dispositivo e imprime los PDF |
 | Paquete SCORM 1.2 | `dist/deutsch-atelier-scorm12.zip` | Subir a Moodle como actividad «Paquete SCORM» |
 
 ![Portada](docs/img/portada.png)
-![Biblioteca](docs/img/biblioteca.png)
+![Niveles de la biblioteca](docs/img/niveles.png)
+![Estante B1](docs/img/biblioteca.png)
+![Curso](docs/img/inicio-claro.png)
 
 ## Estructura
 
@@ -55,11 +57,13 @@ deutsch-atelier/
 ├── index.html              Punto de entrada de desarrollo (enlaza css/, data/, js/, modules/)
 ├── css/
 │   ├── fonts.css           @font-face de las tipografías locales
-│   ├── base.css            Componentes, vistas y tokens base
-│   ├── theme.css           Capa visual: acrílico, Liquid Glass, tipografía de periódico, Österreich
-│   ├── lectura.css         Modo lectura (fondos de papel, letra, interlineado, márgenes)
-│   ├── curso.css           Páginas de curso, acabado acrílico con bisel
-│   ├── foco.css            Portada, biblioteca, actividades y cuadernillo impreso
+│   ├── temas.css           Paleta única: Papel, Blanco, Sepia, Verde y Noche (todos los colores salen de aquí)
+│   ├── base.css            Componentes y vistas
+│   ├── theme.css           Tipografía y secciones Österreich / Schweiz
+│   ├── lectura.css         Letra, interlineado, márgenes y alineación elegidos en Ajustes
+│   ├── curso.css           Páginas de curso
+│   ├── aula.css            Barra lateral, barra superior, tarjetas y botones del aula
+│   ├── foco.css            Portada, biblioteca, actividades, ajustes y cuadernillo impreso
 │   └── idiomas.css         Interruptor de lengua, conjugador, contrastiva, pie de recursos, aviso de cookies
 ├── data/                   Contenido puro, sin lógica (se carga antes que js/app.js)
 │   ├── verbos.js           Repertorio verbal
@@ -80,6 +84,7 @@ deutsch-atelier/
 │   ├── paises.js           Vocabulario y rasgos de cada país («¿Sabías que…?»)
 │   ├── banco.js            Banco léxico alineado ES·DE·EN·FR, sinónimos y antónimos por nivel
 │   ├── cuentos/            de.js · en.js · fr.js · es.js (49 cuentos), tiempos.js y sonidos.js (índices de audio)
+│   ├── ilustraciones.js    Créditos, color y texto alternativo de cada recorte
 │   ├── lingcurso.js        Plan de estudios lingüístico: 8 cursos × 3 módulos
 │   └── cultura.js          «¿Sabías que…?», países, variedades, noticieros; libros y consejos
 ├── js/
@@ -93,7 +98,6 @@ deutsch-atelier/
 │   ├── portada.js          Portada, esquinas y página de actividades
 │   ├── biblioteca.js       Niveles, estante, matriz, lector y cuadernillo PDF
 │   ├── juegos.js           Motor de las doce actividades
-│   ├── escenas.js          Ilustraciones SVG propias (motivos, fondos y marcos)
 │   ├── corrector.js        Corrección con LanguageTool, solo a petición
 │   ├── rutas.js            Direcciones propias y botones Atrás / Adelante del navegador
 │   ├── oesterreich.js      Sección Österreich (datos + vista)
@@ -108,8 +112,8 @@ deutsch-atelier/
 │   ├── linguistica.js      Enfoque analítico: ámbitos, herramientas y biblioteca abierta
 │   ├── idiomas.js          Interruptores de lengua y de enfoque, vistas EN/FR/ES, contrastiva, tiempos, pie de recursos
 │   ├── anuncios.js         Google AdSense con consentimiento previo (solo web; excluido del SCORM)
-│   ├── lectura.js          Panel de lectura tipo Kindle («Aa» en la barra superior)
-│   ├── interfaz.js         Idioma de la interfaz (ES · DE · EN · FR), dentro del panel «Aa»
+│   ├── ajustes.js          Panel único de Ajustes: tema, lectura, idioma y voz
+│   ├── interfaz.js         Traducción de la interfaz (ES · DE · EN · FR)
 │   └── bombillo.js         «El Bombillo»: ayuda rápida con estrategias basadas en la investigación
 ├── media/
 │   ├── fonts/              Inter, Tinos, UnifrakturMaguntia, IM Fell, Cormorant, Ibarra (OFL)
@@ -117,6 +121,7 @@ deutsch-atelier/
 ├── biblioteca/
 │   ├── alice/              Alice im Wunderland (A2), con imágenes en archivos aparte
 │   ├── audio/              Narración de los cuentos y banco de palabras (MP3)
+│   ├── recortes/           56 collages de grabados de dominio público (WebP)
 │   └── pdf/                Cuadernillos (texto, glosario, ejercicios y soluciones)
 ├── scorm/
 │   └── imsmanifest.xml     Manifiesto SCORM 1.2
@@ -126,6 +131,7 @@ deutsch-atelier/
 │   ├── probar.js           Prueba de extremo a extremo (Playwright)
 │   ├── narrar.py           Graba los cuentos con voces neuronales libres
 │   ├── narrar_banco.py     Graba el banco de palabras
+│   ├── recortes.py         Descarga los grabados y compone los recortes
 │   ├── pdf.js              Genera los cuadernillos PDF
 │   └── check_links.py      Verifica los enlaces externos
 ├── ads.txt.example         Plantilla de ads.txt para AdSense

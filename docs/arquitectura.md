@@ -8,6 +8,7 @@
   de nada; el build lo verificó evaluando cada bloque por separado.
 
 ## Capas
+0. `css/temas.css` — la paleta. Cada tema define `--pa`, `--ho`, `--ti`, `--az`…; los nombres antiguos (`--bg`, `--ink`, `--brand`…) son alias.
 1. `css/base.css` — componentes y vistas originales.
 2. `css/theme.css` — redefine tokens (`--bg`, `--card`, `--ink`, `--news`, `--fraktur`…) y superficies.
    Para cambiar la identidad visual, editar solo esta hoja.
@@ -29,7 +30,7 @@
 
 ## Páginas a pantalla completa
 `modules/portada.js` registra `portada`, `cuentos` y `juegos`. Al abrirlas, `<html>` recibe la clase `en-foco`, que oculta
-la barra lateral, la cabecera y los botones flotantes (`css/foco.css`). Su estado viaja en el subestado del historial
+la barra lateral y la cabecera (`css/foco.css`). Su estado viaja en el subestado del historial
 (`n:A2`, `c:de-faust`, `j:quiz`…) y `modules/rutas.js` lo refleja en la dirección.
 
 ## Añadir una sección nueva

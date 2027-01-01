@@ -1,5 +1,23 @@
 # Changelog
 
+## [7.1.0] — 2027-01-01
+### Cambiado
+- **Una sola interfaz**: el aula (barra lateral, barra superior, tarjetas, botones y cursos) adopta el aspecto de la portada y
+  la biblioteca. Los tres botones flotantes pasan a la barra superior.
+- **Ajustes** reúne en un panel lo que estaba repartido entre «Ajustes» y «Lectura»: temas Papel, Blanco, Sepia, Verde y
+  Noche, letra, tamaño, interlineado, márgenes, alineación, idioma y voz. Se aplica también al lector de la biblioteca,
+  donde se abre con «Aa». El tema inicial es Papel.
+- **Ilustraciones**: las siluetas se sustituyen por 56 recortes de grabados antiguos de dominio público, con crédito y texto
+  alternativo. Los niveles y los ámbitos lingüísticos usan los mismos recortes. Los 49 PDF se han regenerado.
+### Corregido
+- Franja blanca sobre la portada, la biblioteca y las actividades.
+- Contraste insuficiente en verbos, léxico y exámenes; listas desplegables sin nombre para lectores de pantalla.
+- El cazapalabras podía salir con solo dos palabras.
+### Optimizado
+- La versión web carga una página de 26 KB, una hoja de estilo y un script con huella en el nombre, que el navegador guarda
+  en caché. Antes, todo viajaba en un HTML de 3,5 MB en cada visita.
+- Paleta única en `css/temas.css`; se retiran 88 selectores sin uso, `modules/escenas.js` y `modules/lectura.js`.
+
 ## [7.0.0] — 2026-12-31
 ### Añadido
 - **Portada nueva**: lengua → nivel → cuatro puertas. Biblioteca, Cultura, Lingüística y Ajustes en las esquinas. El aula
