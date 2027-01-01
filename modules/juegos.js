@@ -9,12 +9,6 @@
 (function(){
 const e=s=>TEXTO.esc(s), t=k=>UI.t(k), mz=TEXTO.mezcla, LV=['A1','A2','B1','B2','C1','C2'];
 const son=k=>{ try{ sfx[k](); }catch(x){} };
-const icono={
- quiz:'<path d="M4 4h7v7H4zM13 13h7v7h-7z"/><circle cx="16.5" cy="7.5" r="3.5"/><path d="M7.5 13 11 20H4z"/>', pares:'<circle cx="5" cy="6" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M7.4 6.8 16.6 17M7.4 17.2 16.6 7"/>',
- memo:'<rect x="3" y="5" width="8" height="12" rx="1.6"/><rect x="13" y="7" width="8" height="12" rx="1.6"/><path d="M7 9v4M5 11h4"/>', sa:'<path d="M5 8h14M5 13h14M8 18 16 3"/>', huecos:'<path d="M3 6h18M3 12h5M16 12h5M3 18h11"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/>',
- caza:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5"/>', orden:'<path d="M3 7h5M10 7h4M16 7h5M3 13h8M13 13h8"/><path d="m9 19 3 2 3-2"/>', sucesos:'<path d="M10 5h11M10 12h11M10 19h11"/><path d="M4 3.5v4M3 11h2.5L3 14h2.6M3 17.5h2.4l-1.4 1.6 1.4 1.4H3"/>',
- corrige:'<path d="M4 7h10M4 12h7M4 17h9"/><path d="m16 11 5 5M21 11l-5 5"/>', dictado:'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.6 6a8.5 8.5 0 0 1 0 12"/>', letras:'<rect x="3" y="8" width="7" height="8" rx="1.4"/><rect x="14" y="5" width="7" height="8" rx="1.4"/><path d="M5 14l1.5-4L8 14M16 11V7h1.6a1 1 0 0 1 0 2H16h2a1 1 0 0 1 0 2z"/>',
- clas:'<path d="M3 5h7v6H3zM14 5h7v6h-7zM8.500 15h7v5h-7z"/>', escribe:'<path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/>'};
 const LISTA=['quiz','pares','memo','sa','huecos','caza','orden','sucesos','corrige','dictado','letras','clas','escribe'];
 const vacio=el=>{ el.innerHTML='<p class="ac-note">—</p>'; };
 const barra=(i,n)=>'<div class="ac-prog" role="progressbar" aria-label="'+t('progreso')+'" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+i+'"><i style="width:'+(i/n*100)+'%"></i></div>';
@@ -198,7 +192,7 @@ function datos(k,l,n){
   }[k]();
   return {D,c,v,texto:['huecos','caza','sucesos','escribe'].includes(k)?c:null};
 }
-window.JUEGOS={LISTA,A,datos,cq,csa,dHuecos,dCaza,lex,igual,icono:k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icono[k]+'</svg>',
+window.JUEGOS={LISTA,A,datos,cq,csa,dHuecos,dCaza,lex,igual,icono:k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONOS[k]+'</svg>',
  /* actividad con cabecera de resultado */
  monta(k,el,D,o){
   if(['pares','memo','orden','dictado','letras','clas'].includes(k)) VOZ.prepara(o.l);

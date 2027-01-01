@@ -5,8 +5,6 @@
    ===================================================================== */
 (function(){
 if(typeof IRREG==='undefined') return;
-const I='<path d="M4 6h16M4 12h10M4 18h7"/><path d="m16 15 3 3 3-3M19 18V9"/>';
-IC.stamm=I;
 let q='', aux='';
 const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function render(){

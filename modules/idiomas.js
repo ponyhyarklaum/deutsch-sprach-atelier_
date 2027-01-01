@@ -24,18 +24,7 @@ const host=u=>u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0];
 const D=()=>DATA[LANG];
 
 /* ---------- iconos propios ---------- */
-const XI={
- globe:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/>',
- scale:'<path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z"/>',
- clock:'<circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/>',
- video:'<rect x="2.5" y="5" width="14" height="14" rx="2.5"/><path d="m16.5 10 5-3v10l-5-3"/>',
- award:'<circle cx="12" cy="9" r="6"/><path d="m8.5 13.9-1.5 7.6 5-3 5 3-1.5-7.6"/>',
- dict:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 0 6.5 24H20"/><path d="M9 7h7M9 11h5"/>',
- conj:'<path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 14l3 3-3 3"/>',
- ext:'<path d="M7 17 17 7M8 7h9v9"/>'
-};
-Object.assign(IC,{xglobe:XI.globe,xscale:XI.scale,xclock:XI.clock,xvideo:XI.video,xaward:XI.award,xdict:XI.dict,xconj:XI.conj});
-const ic=k=>'<svg viewBox="0 0 24 24">'+XI[k]+'</svg>';
+const ic=k=>'<svg viewBox="0 0 24 24">'+IC[k]+'</svg>';
 
 /* ---------- páginas ---------- */
 Object.assign(PAGES,{
@@ -51,7 +40,7 @@ Object.assign(RECT,{conj:['Conjugador','Alemán, inglés y francés'],contr:['Co
 /* el alemán sigue la misma disposición que las otras lenguas, con sus páginas propias dentro de cada grupo */
 const NAV_DE=[
  {t:'Inicio',go:'home',ic:'home'},
- {t:'Itinerario',ic:'steps',hijos:[{t:'Todos los cursos',go:'cursos'}].concat(NIV.map(n=>({t:n.k+' · '+n.n,go:'curso',sub:'c:'+n.k})))},
+ {t:'Itinerario',ic:'steps',hijos:[{t:'Todos los cursos',go:'cursos'}].concat(NIV.map(n=>({t:n.k+' · '+n.n,go:'curso',sub:'c:'+n.k,ic:'n'+(NIVI[n.k]+1)})))},
  {t:'Gramática',ic:'bulb',hijos:[{t:'Todas las unidades',go:'temas'},{t:'Theorie',go:'refer'},{t:'Satzbau',go:'satzbau'},{t:'Verbos irregulares',go:'stamm'},{t:'Conjugador',go:'conj'},{t:'Gramática contrastiva',go:'contr'},{t:'Grammatikbücher',go:'biblio'}]},
  {t:'Léxico y práctica',ic:'layers',hijos:[{t:'Wortschatz',go:'wortschatz'},{t:'Todo el léxico',go:'palabras'},{t:'Vocabulario interno',go:'kern'},{t:'Repertorio verbal',go:'verbos'},{t:'Modos de práctica',go:'hub'}]},
  {t:'Recursos oficiales',ic:'xvideo',hijos:[{t:'Vídeo e inmersión',go:'immers'},{t:'Exámenes y nivel',go:'examen'},{t:'Diccionario',go:'buscar'}]},
@@ -60,7 +49,7 @@ const NAV_DE=[
 function navX(L){
   return [
    {t:'Inicio',go:'xhome',ic:'home'},
-   {t:'Itinerario',ic:'steps',hijos:[{t:'Todos los cursos',go:'cursos'}].concat(LV.map(k=>({t:k+' · '+NIV[NIVI[k]].n,go:'curso',sub:'c:'+k})))},
+   {t:'Itinerario',ic:'steps',hijos:[{t:'Todos los cursos',go:'cursos'}].concat(LV.map(k=>({t:k+' · '+NIV[NIVI[k]].n,go:'curso',sub:'c:'+k,ic:'n'+(NIVI[k]+1)})))},
    {t:'Gramática',ic:'bulb',hijos:[{t:'Todas las unidades',go:'xtemas'},{t:'Conjugador',go:'conj'},{t:'Gramática contrastiva',go:'contr'}]},
    {t:'Recursos oficiales',ic:'xvideo',hijos:[{t:'Directorio',go:'xrec'},{t:'Vídeo y audio',go:'xvid'},{t:'Exámenes y nivel',go:'xexam'},{t:'Diccionarios',go:'xdic'}]},
    {t:'Planificación',ic:'xclock',hijos:[{t:'Tiempo de aprendizaje',go:'tiempos'}]}
@@ -117,12 +106,12 @@ function setLang(l,silencioso){
 }
 LANGAPI.get=()=>LANG;
 LANGAPI.set=(l,s)=>setLang(l,s);
-/* lengua de estudio: botón flotante con un cerebro (icono «brain» de Lucide, licencia ISC), entre el bombillo y el gorro (único lugar donde se cambia) */
+/* lengua de estudio: botón de la barra superior con el código de la lengua (único lugar donde se cambia) */
 window.enBarra=b=>{ b.setAttribute('aria-label',b.title); document.querySelector('.toptools').prepend(b); };   /* lengua, enfoque y ayuda viven en la barra superior */
 function montaSwitch(){
   if(document.getElementById('lenguaBtn')) return;
   const b=document.createElement('button'); b.className='fab lengua-fab'; b.id='lenguaBtn'; b.setAttribute('aria-haspopup','dialog'); b.title='Lengua de estudio';
-  b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg><i class="lg-tag"></i>';
+  b.innerHTML='<i class="lg-tag"></i>';
   const p=document.createElement('div'); p.className='fab-pan lengua-pan'; p.setAttribute('role','dialog'); p.setAttribute('aria-label','Lengua de estudio');
   enBarra(b); document.body.appendChild(p);
   const OP=[['de','Alemán','Deutsch'],['en','Inglés','English'],['fr','Francés','Français'],['es','Español','Español']];
@@ -261,7 +250,7 @@ function quizWire(u){
   box.querySelectorAll('[data-xu]').forEach(b=>b.onclick=()=>{ try{sfx.nav();}catch(e){} xGo('xunit','u:'+b.dataset.xu); window.scrollTo({top:0,behavior:'smooth'}); });
 }
 function resCard(r){
-  return '<a class="oe-card oe-link" href="'+r[2]+'" target="_blank" rel="noopener"><div class="oe-ic">'+ic(r[0]==='video'?'video':r[0]==='test'?'award':r[0]==='dic'?'dict':'globe')+'</div><div><h3>'+esc(r[1])+'</h3><p>'+esc(r[3])+'</p><small>'+host(r[2])+' · '+r[4].split(' ').join(' ')+'</small></div><svg class="ext" viewBox="0 0 24 24">'+XI.ext+'</svg></a>';
+  return '<a class="oe-card oe-link" href="'+r[2]+'" target="_blank" rel="noopener"><div class="oe-ic">'+ic(r[0]==='video'?'video':r[0]==='test'?'award':r[0]==='dic'?'dict':'globe')+'</div><div><h3>'+esc(r[1])+'</h3><p>'+esc(r[3])+'</p><small>'+host(r[2])+' · '+r[4].split(' ').join(' ')+'</small></div><svg class="ext" viewBox="0 0 24 24">'+IC.ext+'</svg></a>';
 }
 const CATN={gram:'Gramática',video:'Vídeo y audio',skill:'Destrezas y léxico',test:'Pruebas y exámenes',dic:'Diccionarios'};
 function vNivel(){
@@ -279,7 +268,7 @@ function vNivel(){
    +'<div class="oe-h">1 · Gramática <small>'+U.length+' unidades · orden recomendado</small></div><div class="unitlist xl-ul">'
    +U.map((u,j)=>'<div class="unit" data-xu="'+u.id+'"><span class="un">'+(j+1)+'</span><div class="ut"><b>'+esc(u.t)+'</b><span>'+esc(u.sub)+' · '+u.h+' h'+(u.pre.length?' · requiere: '+u.pre.map(p=>{const x=unidad(p);return x?esc(x.t):''}).join(', '):'')+'</span></div></div>').join('')+'</div>'
    +['skill','video','test'].map((c,j)=>{ const l=R.filter(r=>r[0]===c); return l.length?'<div class="oe-h">'+(j+2)+' · '+CATN[c]+' <small>'+l.length+' recursos de nivel '+k+'</small></div><div class="oe-grid">'+l.map(resCard).join('')+'</div>':''; }).join('')
-   +(ex?'<div class="oe-h">Certificado oficial</div><div class="oe-grid"><a class="oe-card oe-link" href="'+ex[1]+'" target="_blank" rel="noopener"><div class="oe-ic">'+ic('award')+'</div><div><h3>'+esc(ex[0])+'</h3><p>Información oficial del examen que acredita el nivel '+k+'.</p><small>'+host(ex[1])+'</small></div><svg class="ext" viewBox="0 0 24 24">'+XI.ext+'</svg></a></div>':'');
+   +(ex?'<div class="oe-h">Certificado oficial</div><div class="oe-grid"><a class="oe-card oe-link" href="'+ex[1]+'" target="_blank" rel="noopener"><div class="oe-ic">'+ic('award')+'</div><div><h3>'+esc(ex[0])+'</h3><p>Información oficial del examen que acredita el nivel '+k+'.</p><small>'+host(ex[1])+'</small></div><svg class="ext" viewBox="0 0 24 24">'+IC.ext+'</svg></a></div>':'');
 }
 function vRec(){
   const L=D();
@@ -475,11 +464,11 @@ function setModo(m,silencioso){
   aplicaNav();
   if(!silencioso){ const d=m==='ling'?'lnhome':(LANG==='de'?'home':'xhome'); navSel=d; goDestino(d); sideNav(); }
 }
-/* enfoque: botón flotante con gorro de graduación (encima del bombillo) */
+/* enfoque: botón de la barra superior */
 (function(){
   if(document.getElementById('modoBtn')) return;
   const b=document.createElement('button'); b.className='fab modo-fab'; b.id='modoBtn'; b.setAttribute('aria-haspopup','dialog'); b.title='Enfoque: Práctica o Lingüística';
-  b.innerHTML='<svg viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5"/><path d="M22 9v6"/><circle cx="22" cy="16" r=".8"/></svg>';
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC.lnling+'</svg>';
   const p=document.createElement('div'); p.className='fab-pan modo-pan'; p.setAttribute('role','dialog'); p.setAttribute('aria-label','Enfoque');
   enBarra(b); document.body.appendChild(p);
   const OP=[['prac','Práctica','Comunicarse, leer, escribir y entender: cursos por nivel, gramática, lectura, cultura.'],['ling','Lingüística','Estudiar la lengua: fonética, morfología, sintaxis, léxico, dialectología, con plan de estudios.']];

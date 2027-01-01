@@ -4,26 +4,7 @@
    PAGES y SECS y envuelve goMode y homeFilas. Reutiliza las clases .oe-*.
    ===================================================================== */
 (function(){
-const I={
- cross:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7.5v9M7.5 12h9"/>',
- globe:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/>',
- book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
- wave:'<path d="M2 12h2l3-7 4 14 3-9 2 4h6"/>',
- grammar:'<path d="M4 7V5h16v2M9 20h6M12 5v15"/>',
- map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
- award:'<circle cx="12" cy="9" r="6"/><path d="m8.5 13.9-1.5 7.6 5-3 5 3-1.5-7.6"/>',
- laptop:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>',
- doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
- news:'<path d="M4 22h16a2 2 0 0 0 2-2V4H8v16a2 2 0 0 1-4 0V9h4"/><path d="M12 8h6M12 12h6M12 16h4"/>',
- tv:'<rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="m8 2.5 4 3.5 4-3.5"/>',
- school:'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>',
- speak:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
- headph:'<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
- ss:'<path d="M7 20V8a4 4 0 0 1 8 0c0 2-2 3-2 3s4 .5 4 4.5a4.5 4.5 0 0 1-6 4.2"/>',
- ext:'<path d="M7 17 17 7M8 7h9v9"/>'
-};
-const ic=k=>'<svg viewBox="0 0 24 24">'+I[k]+'</svg>';
-IC.cross=I.cross;
+const ic=k=>'<svg viewBox="0 0 24 24">'+IC[k]+'</svg>';
 const FLAG='<svg class="ch-flag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#d52b1e"/><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg>';
 
 /* ---------- datos ---------- */
@@ -183,7 +164,7 @@ function vGruss(){
 }
 function linkCard(r){
   const host=r[2].replace(/^https?:\/\/(www\.)?/,'').split('/')[0];
-  return '<a class="oe-card oe-link" href="'+r[2]+'" target="_blank" rel="noopener"><div class="oe-ic">'+ic(r[1])+'</div><div><h3>'+r[0]+'</h3><p>'+r[3]+'</p><small>'+host+'</small></div><svg class="ext" viewBox="0 0 24 24">'+I.ext+'</svg></a>';
+  return '<a class="oe-card oe-link" href="'+r[2]+'" target="_blank" rel="noopener"><div class="oe-ic">'+ic(r[1])+'</div><div><h3>'+r[0]+'</h3><p>'+r[3]+'</p><small>'+host+'</small></div><svg class="ext" viewBox="0 0 24 24">'+IC.ext+'</svg></a>';
 }
 const grp=(t,s,k)=>'<div class="oe-h">'+t+' <small>'+s+'</small></div><div class="oe-grid">'+RES.filter(r=>r[4]===k).map(linkCard).join('')+'</div>';
 function vPruef(){

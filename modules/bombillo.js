@@ -71,7 +71,7 @@ const AYUDA=[
 ];
 const IR={tarjetas:'tarjetas',palabras:'palabras',temas:'temas',conj:'conj',xvid:'xvid',pcult:'pcult',pcura:'pcura',plect:'plect',lntool:'lntool',ptrad:'ptrad',xrec:'xrec',pprog:'pprog',tiempos:'tiempos'};
 const b=document.createElement('button'); b.className='bulb'; b.id='bulbBtn'; b.title='¿Qué quieres mejorar?'; b.setAttribute('aria-haspopup','dialog');
-b.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.3 1 2.2h5.2c0-.9.4-1.7 1-2.2A6 6 0 0 0 12 3z"/></svg>';
+b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC.idea+'</svg>';
 const p=document.createElement('div'); p.className='bulb-pan'; p.setAttribute('role','dialog'); p.setAttribute('aria-label','Ayuda rápida');
 enBarra(b); document.body.appendChild(p);
 let sel=null;

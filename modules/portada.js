@@ -14,7 +14,6 @@ const FOCO={portada:'port',cuentos:'bib2',juegos:'jueg'};
 Object.assign(PAGES,{portada:['Portada','fo','port'],cuentos:['Biblioteca','fo','bib2'],juegos:['Actividades','fo','jueg']});
 Object.keys(FOCO).forEach(k=>{ const id=FOCO[k]; SECS.push(id); if(!document.getElementById('m-'+id)){ const s=document.createElement('section'); s.id='m-'+id; s.className='hide foco'; document.querySelector('.content').prepend(s); } });
 PAGES.home[0]='Resumen'; PAGES.xhome[0]='Resumen';
-Object.assign(IC,{pt:'<path d="M4 21V9l8-6 8 6v12z"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/>',bb:'<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5 3.600-.8 3 15-3.600.8z"/>',jg:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.500" cy="8.500" r="1.300"/><circle cx="15.500" cy="15.500" r="1.300"/><circle cx="12" cy="12" r="1.300"/>'});
 Object.assign(MINI,{portada:'pt',cuentos:'bb',juegos:'jg'}); Object.assign(COLOR,{cuentos:'#c9a227',juegos:'#9db58a'});
 Object.assign(RECT,{cuentos:['Biblioteca','50 clásicos adaptados'],juegos:['Actividades','Doce dinámicas']});
 /* barra lateral: portada, biblioteca y actividades encabezan el menú de cualquier lengua y enfoque */
@@ -29,8 +28,8 @@ const BD={
  co:'<path fill="#f2c430" d="M0 0h40v20H0z"/><path fill="#33477f" d="M0 20h40v10H0z"/><path fill="#c8353c" d="M0 30h40v10H0z"/>', es:'<path fill="#c8353c" d="M0 0h40v40H0z"/><path fill="#f2c430" d="M0 10h40v20H0z"/>'};
 const PAR={de:['de','at'],en:['gb','us'],fr:['fr','qc'],es:['co','es']}; let nb=0;
 function bandera(l){ const id='bd'+(nb++), [a,b]=PAR[l]; return '<svg class="pt-bd" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="'+id+'"><circle cx="20" cy="20" r="19"/></clipPath><clipPath id="'+id+'b"><path d="M40 0V40H0z"/></clipPath></defs><g clip-path="url(#'+id+')">'+BD[a]+'<g clip-path="url(#'+id+'b)">'+BD[b]+'</g><path d="M40 0 0 40" stroke="#fff" stroke-width="1.600"/></g><circle cx="20" cy="20" r="19" fill="none" stroke="rgba(0,0,0,.14)"/></svg>'; }
-const ES={bib:'<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5 3.600-.8 3 15-3.600.8z"/>',cul:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.500 3 3.500 15 0 18M12 3c-3.500 3-3.500 15 0 18"/>',aju:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',lin:'<path d="M12 4v4M12 8 6 13M12 8l6 5M6 13v3M18 13v3"/><circle cx="12" cy="4" r="1.500"/><circle cx="6" cy="18" r="1.800"/><circle cx="18" cy="18" r="1.800"/>'};
-const esq=(k,p,n)=>'<button class="esq '+p+'" data-e="'+k+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ES[k]+'</svg><span>'+n+'</span></button>';
+const ES={bib:'bb',cul:'xglobe',aju:'ajustes',lin:'lnling'};
+const esq=(k,p,n)=>'<button class="esq '+p+'" data-e="'+k+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[ES[k]]+'</svg><span>'+n+'</span></button>';
 const esquinas=()=>esq('bib','ai',t('biblioteca'))+esq('cul','ad',t('cultura'))+esq('aju','bi',t('ajustes'))+esq('lin','bd',t('ling'));
 
 function vLenguas(){
@@ -39,11 +38,11 @@ function vLenguas(){
    +LG.map(k=>'<button class="pt-p" data-l="'+k+'">'+bandera(k)+'<span>'+t(k)+'</span></button>').join('')+'</div>'
    +'<p class="pt-n">A1 – C2 · '+t('gratis')+'</p>'+(visto?'<button class="pt-s" data-l="'+l+'">'+t('seguir')+': '+t(l)+' '+NIVEL+' ›</button>':'')+'</div></div>';
 }
-const IT={leer:'<path d="M12 6c-2-1.500-4.400-2.100-8-1.900v13.900c3.600-.2 6 .4 8 1.900 2-1.500 4.400-2.100 8-1.900V4.100c-3.600-.2-6 .4-8 1.900zM12 6v14"/>',jugar:'<rect x="3.500" y="3.500" width="17" height="17" rx="4"/><circle cx="8.500" cy="8.500" r="1.200"/><circle cx="12" cy="12" r="1.200"/><circle cx="15.500" cy="15.500" r="1.200"/>',gram:'<path d="M4 6h16M4 12h10M4 18h13"/><path d="m17 10 3 2-3 2"/>',escribir:'<path d="M12 20h9"/><path d="M16.400 3.600a2.100 2.100 0 1 1 3 3L7 19l-4 1 1-4z"/>'};
+const IT={leer:'plect',jugar:'jg',gram:'bulb',escribir:'pen'};
 function vInicio(l){
   return '<div class="pt">'+esquinas()+'<div class="pt-c"><button class="pt-lg" data-l="">'+bandera(l)+'<span>'+t(l)+'</span><small>'+t('cambiar')+'</small></button><h1>'+t('qNivel')+'</h1>'
    +'<div class="pt-v" role="group" aria-label="'+t('qNivel')+'">'+LV.map(n=>'<button data-n="'+n+'" aria-pressed="'+(n===NIVEL)+'">'+n+'</button>').join('')+'</div><p class="pt-n"><span id="ptNv">'+t('n_'+NIVEL)+'</span> · <button class="pt-tx" data-g="test">'+t('nose')+'</button></p>'
-   +'<div class="pt-g">'+['leer','jugar','gram','escribir'].map(k=>'<button class="pt-k k-'+k+'" data-g="'+k+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+IT[k]+'</svg><b>'+t(k)+'</b><small>'+t(k+'D')+'</small></button>').join('')+'</div>'
+   +'<div class="pt-g">'+['leer','jugar','gram','escribir'].map(k=>'<button class="pt-k k-'+k+'" data-g="'+k+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[IT[k]]+'</svg><b>'+t(k)+'</b><small>'+t(k+'D')+'</small></button>').join('')+'</div>'
    +'<p class="pt-r">'+[['itin','itin'],['conj','conj'],['dic','dic'],['todo','todo']].map(([k,n])=>'<button class="pt-tx" data-g="'+k+'">'+t(n)+'</button>').join('')+'</p></div></div>';
 }
 function lleva(g){

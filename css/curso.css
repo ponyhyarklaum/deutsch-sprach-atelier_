@@ -200,7 +200,6 @@ html[data-lengua=fr] .pa-hd b,html[data-lengua=es] .pa-hd b{font-weight:700}
 .lengua-fab{position:fixed;right:18px;bottom:80px;z-index:80;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);
   background:var(--card-solid,var(--card));box-shadow:var(--bevel),0 10px 30px -10px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer;
   transition:transform .22s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.lengua-fab svg{width:24px;height:24px;fill:none;stroke:#c2185b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .lengua-fab:hover,.lengua-fab.on{transform:scale(1.06)}
 .lg-tag{position:absolute;right:-4px;bottom:-4px;min-width:22px;padding:2px 4px;border-radius:999px;background:var(--ink);color:var(--bg);font-style:normal;font-size:.6rem;font-weight:800;letter-spacing:.04em;text-align:center;box-shadow:0 0 0 2px var(--bg)}
 .lengua-pan{position:fixed;right:18px;bottom:144px;z-index:81;width:min(320px,calc(100vw - 32px));padding:16px;border-radius:18px;

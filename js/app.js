@@ -1223,7 +1223,7 @@ const SUB={
 const SECS=['home','nivel','immers','examen','vocab','lista','dic','gram','refer','stories','hub','practica','puzzle','wort','satz','kern'];
 const NAV=[
  {t:'Inicio', go:'home', ic:'home'},
- {t:'Itinerario', ic:'steps', hijos: [{t:'Todos los cursos', go:'cursos'}].concat(NIV.map(n=>({t:n.k+' · '+n.n, go:'curso', sub:'c:'+n.k})))},
+ {t:'Itinerario', ic:'steps', hijos: [{t:'Todos los cursos', go:'cursos'}].concat(NIV.map(n=>({t:n.k+' · '+n.n, go:'curso', sub:'c:'+n.k, ic:'n'+(NIVI[n.k]+1)})))},
  {t:'Grundlagen', ic:'layers', hijos:[
    {t:'Wortschatz', go:'wortschatz'}, {t:'Theorie', go:'refer'},
    {t:'Satzbau', go:'satzbau'}, {t:'Vocabulario interno', go:'kern'}]},
@@ -1394,31 +1394,10 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.querySele
 $('#subnav').onclick=e=>{const b=e.target.closest('button[data-go]');if(b)goMode(b.dataset.go);};
 
 /* ---------- INICIO ---------- */
-const IC={
- book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
- bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>',
- play:'<circle cx="12" cy="12" r="9.5"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/>',
- chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>',
- puzzle:'<path d="M9 4h6v3a2 2 0 1 0 4 0h1v6h-3a2 2 0 1 0 0 4h3v3H9v-3a2 2 0 1 1-4 0H4V8h1a2 2 0 1 0 4 0z"/>',
- cards:'<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 3h10.5A2.5 2.5 0 0 1 21 5.5V16"/>',
- pen:'<path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/>',
- target:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
- grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
- arrows:'<path d="M7 7h10v10M17 7 7 17"/>',
- home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
- steps:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>',
- layers:'<path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
- tool:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
- head:'<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
- search:'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>',
- read:'<path d="M12 6c-2-1.5-4.4-2.1-7-1.9v13c2.6-.2 5 .4 7 1.9 2-1.5 4.4-2.1 7-1.9v-13c-2.6-.2-5 .4-7 1.9z"/><path d="M12 6v13"/>',
- sigma:'<path d="M18 5H6l6 7-6 7h12"/>',
- flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/>',
- quill:'<path d="M12.7 19a2 2 0 0 0 1.4-.6l6.2-6.2a6 6 0 0 0-8.5-8.5L5.6 9.9A2 2 0 0 0 5 11.3V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22M17.5 15H9"/>'
-};
+const IC=ICONOS;   /* js/iconos.js */
 const svg=k=>'<svg viewBox="0 0 24 24">'+IC[k]+'</svg>';
 /* icono de una hoja de la barra lateral: se deduce del destino */
-const nvi=(go,ic)=>'<svg class="li" viewBox="0 0 24 24">'+(IC[MINI[go]||ic||'grid']||IC.grid)+'</svg>';
+const nvi=(go,ic)=>'<svg class="li" viewBox="0 0 24 24">'+(IC[ic||MINI[go]]||IC.grid)+'</svg>';
 function saludo(){ return ['Willkommen','Bienvenido']; }
 function homeNiv(){
   const bt=k=>{const n=NIV[NIVI[k]], p=nvProgreso(k);
@@ -3692,16 +3671,16 @@ function topWire(){
 }
 
 /* --- portada al modo lista de reproducción --- */
-const MINI={home:'home',nivel:'steps',palabras:'book',verbos:'chat',buscar:'search',temas:'bulb',refer:'quill',
- lectura:'read',hub:'play',immers:'head',examen:'target',wortschatz:'sigma',satzbau:'puzzle',
- kern:'pen',conjugar:'chat',escribir:'pen',tarjetas:'cards',genero:'target',puzzle:'puzzle'};
+const MINI={home:'home',nivel:'steps',palabras:'book',verbos:'chat',buscar:'xdict',temas:'bulb',refer:'quill',
+ lectura:'read',hub:'play',immers:'head',examen:'xaward',wortschatz:'sigma',satzbau:'puzzle',
+ kern:'kern',xhome:'home',xtemas:'bulb',xrec:'xglobe',xvid:'head',xexam:'xaward',xdic:'xdict',conjugar:'chat',escribir:'pen',tarjetas:'cards',genero:'target',puzzle:'puzzle'};
 const COLOR={nivel:'#8fb0c0',palabras:'#9db58a',verbos:'#d79a86',buscar:'#d39a6c',temas:'#d9b25a',
  refer:'#a99bb8',lectura:'#d09a90',hub:'#a99bb8',immers:'#d9a08e',examen:'#cf8a63',
  wortschatz:'#9db58a',satzbau:'#8db5ad',kern:'#9aa8c4',conjugar:'#d79a86',escribir:'#8fb0c0',
  tarjetas:'#c99aa2',genero:'#9db58a',puzzle:'#8db5ad'};
 function fila(t,d,go,niv,col){
   return '<button class="row2" data-hgo="'+go+'"'+(niv?' data-hniv="'+niv+'"':'')+' style="--pc:'+(col||COLOR[go]||'var(--brand)')+'">'
-   +'<span class="rmini">'+svg(MINI[go]||'grid')+(niv?'<i>'+niv+'</i>':'')+'</span>'
+   +'<span class="rmini">'+svg(niv&&NIVI[niv]>=0&&/^(nivel|curso)$/.test(go)?'n'+(NIVI[niv]+1):MINI[go]||'grid')+(niv?'<i>'+niv+'</i>':'')+'</span>'
    +'<span class="rtxt"><b>'+t+'</b><span>'+d+'</span></span></button>';
 }
 function homeFilas(){

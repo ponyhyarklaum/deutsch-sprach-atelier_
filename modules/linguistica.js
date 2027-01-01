@@ -15,13 +15,12 @@ const VOZ={de:'de-DE',en:'en-GB',fr:'fr-FR',es:'es-ES'};
 const LS={mod:null,area:'fonetica',tool:'arbol',arbol:'',seg:'',kw:'',q:{}};
 Object.assign(PAGES,{lnhome:['Lingüística','ln','ling'],lnarea:['Ámbito lingüístico','ln','ling'],lntool:['Herramientas lingüísticas','ln','ling'],lnbib:['Biblioteca abierta','ln','ling']});
 SECS.push('ling');
-Object.assign(IC,{lnling:'<path d="M4 19V5M4 12h7M11 5v14M15 9a3 3 0 1 1 0 6M15 9h5M20 9v10"/>',lntool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',lnbib:'<path d="M4 4h5v16H4zM10 4h5v16h-5zM16 5l4-1 2 15-4 1z"/>'});
 Object.assign(MINI,{lnhome:'lnling',lnarea:'lnling',lntool:'lntool',lnbib:'lnbib'});
 const TOOLS=[['arbol','Árbol sintáctico','Dibuje la estructura de constituyentes a partir de corchetes etiquetados.'],['afi','Inventario fonológico (AFI)','Sonidos de la lengua con ejemplos que se pueden escuchar.'],['seg','Segmentador morfológico','Separa prefijos, raíz y sufijos frecuentes de una palabra.'],['kwic','Concordancias (KWIC)','Busca una forma en los textos de la app y la muestra en contexto.'],['swadesh','Léxico comparado','Lista básica en cuatro lenguas con notas etimológicas.']];
 window.LNNAV=function(l){
   return [{t:'Inicio lingüístico',go:'lnhome',ic:'home'},
-   {t:'Plan de estudios',ic:'lnling',hijos:LING.areas.map(([k,t])=>({t,go:'lnarea',sub:'a:'+k}))},
-   {t:'Herramientas',ic:'lntool',hijos:TOOLS.map(([k,t])=>({t,go:'lntool',sub:'t:'+k}))},
+   {t:'Plan de estudios',ic:'lnling',hijos:LING.areas.map(([k,t])=>({t,go:'lnarea',sub:'a:'+k,ic:k}))},
+   {t:'Herramientas',ic:'lntool',hijos:TOOLS.map(([k,t])=>({t,go:'lntool',sub:'t:'+k,ic:k}))},
    {t:'Biblioteca',ic:'lnbib',hijos:[{t:'Acceso abierto',go:'lnbib'},{t:'Gramática contrastiva',go:'contr'},{t:'Conjugador',go:'conj'}]}];
 };
 SUBSET.lnarea=s=>{ const p=s.slice(2).split(':'); LS.area=p[0]; LS.mod=p[1]!=null?+p[1]:null; }; SUBSET.lntool=s=>{ LS.tool=s.slice(2); };
