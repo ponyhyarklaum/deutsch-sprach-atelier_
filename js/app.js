@@ -37,18 +37,6 @@ const raizDe=v=>v.PR[3].split(' ')[0].replace(/en$/,'');
 const irregPres=v=>v.k==='mod'||!v.PR[1].split(' ')[0].startsWith(raizDe(v))||!v.PR[2].split(' ')[0].startsWith(raizDe(v));
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
-/* ---------- tema ---------- */
-const THEMES=['light','dark'], TLBL={light:'Tema claro',dark:'Tema oscuro'};
-let ti=0;
-function applyTheme(){
-  const t=THEMES[ti];
-  const eff = t;
-  document.documentElement.dataset.theme=eff;
-  $('#themeLbl').textContent=TLBL[t];
-}
-$('#btnTheme').onclick=()=>{ti=(ti+1)%2;applyTheme();};
-applyTheme();
-
 /* ---------- helpers ---------- */
 function tagsHTML(v){
   let s='<span class="tag k-'+v.k+'">'+KIND[v.k]+'</span>';
@@ -485,12 +473,12 @@ const VOCAB=(function(){
 })();
 const NIVORD={A1:0,A2:1,B1:2,B2:3,C1:4,C2:5};
 const NIV=[
- {k:'A1',n:'Acceso',c:'#8fc4ff',d:'Comprender y emplear expresiones cotidianas y frases muy sencillas destinadas a satisfacer necesidades inmediatas. Presentarse, preguntar y dar datos personales.'},
- {k:'A2',n:'Plataforma',c:'#84dcc0',d:'Comprender frases y expresiones de uso frecuente relacionadas con áreas de experiencia inmediata. Describir el pasado, el entorno y las necesidades inmediatas.'},
- {k:'B1',n:'Umbral',c:'#f2c777',d:'Producir textos sencillos y coherentes sobre temas conocidos, narrar experiencias, justificar opiniones y desenvolverse en la mayor parte de las situaciones de viaje.'},
- {k:'B2',n:'Avanzado',c:'#f4a97f',d:'Comprender las ideas principales de textos complejos, argumentar con matiz, defender un punto de vista y relacionarse con hablantes nativos sin esfuerzo por ninguna de las partes.'},
- {k:'C1',n:'Dominio operativo',c:'#c9aefc',d:'Comprender textos extensos y exigentes, reconocer sentidos implícitos, expresarse con fluidez sin buscar la expresión y usar la lengua con flexibilidad en el ámbito académico y profesional.'},
- {k:'C2',n:'Maestría',c:'#ff9fb0',d:'Comprender sin esfuerzo prácticamente todo lo que oye o lee, reconstruir la información argumentando de manera coherente y expresarse espontáneamente con precisión y matiz estilístico.'}
+ {k:'A1',n:'Acceso',c:'#8fb0c0',d:'Comprender y emplear expresiones cotidianas y frases muy sencillas destinadas a satisfacer necesidades inmediatas. Presentarse, preguntar y dar datos personales.'},
+ {k:'A2',n:'Plataforma',c:'#9db58a',d:'Comprender frases y expresiones de uso frecuente relacionadas con áreas de experiencia inmediata. Describir el pasado, el entorno y las necesidades inmediatas.'},
+ {k:'B1',n:'Umbral',c:'#d9b25a',d:'Producir textos sencillos y coherentes sobre temas conocidos, narrar experiencias, justificar opiniones y desenvolverse en la mayor parte de las situaciones de viaje.'},
+ {k:'B2',n:'Avanzado',c:'#cf8a63',d:'Comprender las ideas principales de textos complejos, argumentar con matiz, defender un punto de vista y relacionarse con hablantes nativos sin esfuerzo por ninguna de las partes.'},
+ {k:'C1',n:'Dominio operativo',c:'#a99bb8',d:'Comprender textos extensos y exigentes, reconocer sentidos implícitos, expresarse con fluidez sin buscar la expresión y usar la lengua con flexibilidad en el ámbito académico y profesional.'},
+ {k:'C2',n:'Maestría',c:'#d79a86',d:'Comprender sin esfuerzo prácticamente todo lo que oye o lee, reconstruir la información argumentando de manera coherente y expresarse espontáneamente con precisión y matiz estilístico.'}
 ];
 const NIVI={}; NIV.forEach((n,i)=>NIVI[n.k]=i);
 /* Categorización visible: tres niveles de base y un grupo B1+ que reúne lo avanzado.
@@ -1141,13 +1129,13 @@ const PREF={
 
 /* ============ ADVERBIOS · TEKAMOLO ============ */
 const TEKA={
- te:{n:'Temporal',pr:'wann? · wie lange? · wie oft?',c:'#6fd3ac',
+ te:{n:'Temporal',pr:'wann? · wie lange? · wie oft?',c:'#93b291',
      l:[['heute','hoy'],['gestern','ayer'],['morgen','mañana'],['jetzt','ahora'],['später','más tarde'],['früh','temprano'],['spät','tarde'],['immer','siempre'],['meistens','casi siempre'],['oft','a menudo'],['manchmal','a veces'],['selten','raramente'],['nie','nunca'],['zuerst','primero'],['danach','después'],['bald','pronto'],['gerade','justo ahora'],['schon','ya'],['noch','todavía'],['wieder','otra vez'],['am Montag','el lunes'],['seit zwei Jahren','desde hace dos años'],['jeden Tag','todos los días'],['um acht Uhr','a las ocho']]},
- ka:{n:'Causal',pr:'warum? · weshalb? · wozu?',c:'#f0c46a',
+ ka:{n:'Causal',pr:'warum? · weshalb? · wozu?',c:'#d2ab55',
      l:[['deshalb','por eso'],['deswegen','por ese motivo'],['darum','por eso'],['trotzdem','a pesar de ello'],['wegen des Wetters','a causa del tiempo'],['aus Angst','por miedo'],['aus diesem Grund','por esta razón'],['dank deiner Hilfe','gracias a tu ayuda']]},
- mo:{n:'Modal',pr:'wie? · womit? · mit wem?',c:'#8fb4ff',
+ mo:{n:'Modal',pr:'wie? · womit? · mit wem?',c:'#93a9c4',
      l:[['gern','con gusto'],['schnell','rápido'],['langsam','despacio'],['gut','bien'],['schlecht','mal'],['laut','en voz alta'],['leise','en voz baja'],['allein','solo'],['zusammen','juntos'],['sehr','muy'],['ziemlich','bastante'],['mit dem Bus','en autobús'],['zu Fuß','a pie'],['mit meiner Schwester','con mi hermana'],['ohne Probleme','sin problemas']]},
- lo:{n:'Local',pr:'wo? · wohin? · woher?',c:'#c3a3f7',
+ lo:{n:'Local',pr:'wo? · wohin? · woher?',c:'#a796b5',
      l:[['hier','aquí'],['dort','allí'],['da','ahí'],['oben','arriba'],['unten','abajo'],['links','a la izquierda'],['rechts','a la derecha'],['geradeaus','todo recto'],['draußen','fuera'],['drinnen','dentro'],['überall','en todas partes'],['nach Hause','a casa (dirección)'],['zu Hause','en casa (posición)'],['im Büro','en la oficina'],['nach Berlin','a Berlín'],['aus Kolumbien','de Colombia']]}
 };
 
@@ -1474,12 +1462,12 @@ $('#m-home').addEventListener('click',e=>{const c=e.target.closest('[data-go]');
 
 /* ---------- TODOS LOS MODOS DE PRÁCTICA ---------- */
 const MODOS=[
- ['conjugar','chat','#ff9fb0','Conjugación','Escriba la forma pedida de cualquiera de los '+'184'+' verbos en siete tiempos y modos: Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I, Konjunktiv II e Imperativo.'],
- ['escribir','pen','#8fc4ff','Vocabulario activo','Traduzca al alemán letra a letra, con artículo obligatorio en los sustantivos y teclado de Umlaut.'],
- ['tarjetas','cards','#ffa3c8','Tarjetas','Repaso con volteo y cola de repetición espaciada, en ambas direcciones.'],
- ['genero','target','#84dcc0','Género','Entrenador de der, die, das con la regla aplicable y la clase de plural en cada respuesta.'],
- ['puzzle','puzzle','#7fd8c6','Rompecabezas de oraciones','Ordene las piezas y ancle después cada una a su función sintáctica, con código de color por caso.'],
- ['temas','bulb','#f2c777','Cuestionarios de gramática','Diez preguntas por tema en las 59 unidades, con puntuación por rapidez, racha y revisión de errores.']
+ ['conjugar','chat','#d79a86','Conjugación','Escriba la forma pedida de cualquiera de los '+'184'+' verbos en siete tiempos y modos: Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I, Konjunktiv II e Imperativo.'],
+ ['escribir','pen','#8fb0c0','Vocabulario activo','Traduzca al alemán letra a letra, con artículo obligatorio en los sustantivos y teclado de Umlaut.'],
+ ['tarjetas','cards','#c99aa2','Tarjetas','Repaso con volteo y cola de repetición espaciada, en ambas direcciones.'],
+ ['genero','target','#9db58a','Género','Entrenador de der, die, das con la regla aplicable y la clase de plural en cada respuesta.'],
+ ['puzzle','puzzle','#8db5ad','Rompecabezas de oraciones','Ordene las piezas y ancle después cada una a su función sintáctica, con código de color por caso.'],
+ ['temas','bulb','#d9b25a','Cuestionarios de gramática','Diez preguntas por tema en las 59 unidades, con puntuación por rapidez, racha y revisión de errores.']
 ];
 function hubRender(){
   $('#hubOut').innerHTML='<p class="dicintro">Seis modos de entrenamiento independientes. Ninguno depende de otro: puede entrar por donde le convenga y todos registran su propio progreso.</p>'
@@ -1643,9 +1631,9 @@ function prefRender(){
    +'<tr><td>Con zu</td><td>auf<b>zu</b>stehen</td><td>zu verstehen</td></tr>'
    +'<tr><td>Con modal</td><td>Ich muss <b>aufstehen</b>.</td><td>Ich muss verstehen.</td></tr></table>'
    +'<p style="font-size:.86rem">Los verbos terminados en <b>-ieren</b> tampoco se separan y nunca llevan <i>ge-</i>: <i>studiert, telefoniert, organisiert</i>.</p></div>'
-   +blk('Prefijos separables',PREF.sep, '#f4b183','Siempre tónicos. En la oración principal el prefijo se va al final; en el participio, el <i>ge-</i> se cuela entre el prefijo y la raíz.')
-   +blk('Prefijos inseparables',PREF.insep,'#c9aefc','Siempre átonos. Nunca se separan y su participio no lleva <i>ge-</i>.')
-   +blk('Prefijos de doble comportamiento',PREF.dual,'#f2c777','Separables cuando el sentido es literal y espacial; inseparables cuando es figurado. El significado cambia con el acento.');
+   +blk('Prefijos separables',PREF.sep, '#d39a6c','Siempre tónicos. En la oración principal el prefijo se va al final; en el participio, el <i>ge-</i> se cuela entre el prefijo y la raíz.')
+   +blk('Prefijos inseparables',PREF.insep,'#a99bb8','Siempre átonos. Nunca se separan y su participio no lleva <i>ge-</i>.')
+   +blk('Prefijos de doble comportamiento',PREF.dual,'#d9b25a','Separables cuando el sentido es literal y espacial; inseparables cuando es figurado. El significado cambia con el acento.');
 }
 
 /* ---------- TEKAMOLO ---------- */
@@ -3707,10 +3695,10 @@ function topWire(){
 const MINI={home:'home',nivel:'steps',palabras:'book',verbos:'chat',buscar:'search',temas:'bulb',refer:'quill',
  lectura:'read',hub:'play',immers:'head',examen:'target',wortschatz:'sigma',satzbau:'puzzle',
  kern:'pen',conjugar:'chat',escribir:'pen',tarjetas:'cards',genero:'target',puzzle:'puzzle'};
-const COLOR={nivel:'#8fc4ff',palabras:'#84dcc0',verbos:'#ff9fb0',buscar:'#f4b183',temas:'#f2c777',
- refer:'#c9aefc',lectura:'#f5a9a9',hub:'#c9aefc',immers:'#ffb3a7',examen:'#f4a97f',
- wortschatz:'#84dcc0',satzbau:'#7fd8c6',kern:'#9db4f5',conjugar:'#ff9fb0',escribir:'#8fc4ff',
- tarjetas:'#ffa3c8',genero:'#84dcc0',puzzle:'#7fd8c6'};
+const COLOR={nivel:'#8fb0c0',palabras:'#9db58a',verbos:'#d79a86',buscar:'#d39a6c',temas:'#d9b25a',
+ refer:'#a99bb8',lectura:'#d09a90',hub:'#a99bb8',immers:'#d9a08e',examen:'#cf8a63',
+ wortschatz:'#9db58a',satzbau:'#8db5ad',kern:'#9aa8c4',conjugar:'#d79a86',escribir:'#8fb0c0',
+ tarjetas:'#c99aa2',genero:'#9db58a',puzzle:'#8db5ad'};
 function fila(t,d,go,niv,col){
   return '<button class="row2" data-hgo="'+go+'"'+(niv?' data-hniv="'+niv+'"':'')+' style="--pc:'+(col||COLOR[go]||'var(--brand)')+'">'
    +'<span class="rmini">'+svg(MINI[go]||'grid')+(niv?'<i>'+niv+'</i>':'')+'</span>'

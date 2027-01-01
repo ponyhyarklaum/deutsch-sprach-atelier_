@@ -15,7 +15,7 @@ Object.assign(PAGES,{portada:['Portada','fo','port'],cuentos:['Biblioteca','fo',
 Object.keys(FOCO).forEach(k=>{ const id=FOCO[k]; SECS.push(id); if(!document.getElementById('m-'+id)){ const s=document.createElement('section'); s.id='m-'+id; s.className='hide foco'; document.querySelector('.content').prepend(s); } });
 PAGES.home[0]='Resumen'; PAGES.xhome[0]='Resumen';
 Object.assign(IC,{pt:'<path d="M4 21V9l8-6 8 6v12z"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/>',bb:'<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5 3.600-.8 3 15-3.600.8z"/>',jg:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.500" cy="8.500" r="1.300"/><circle cx="15.500" cy="15.500" r="1.300"/><circle cx="12" cy="12" r="1.300"/>'});
-Object.assign(MINI,{portada:'pt',cuentos:'bb',juegos:'jg'}); Object.assign(COLOR,{cuentos:'#c9a227',juegos:'#84dcc0'});
+Object.assign(MINI,{portada:'pt',cuentos:'bb',juegos:'jg'}); Object.assign(COLOR,{cuentos:'#c9a227',juegos:'#9db58a'});
 Object.assign(RECT,{cuentos:['Biblioteca','50 clásicos adaptados'],juegos:['Actividades','Doce dinámicas']});
 /* barra lateral: portada, biblioteca y actividades encabezan el menú de cualquier lengua y enfoque */
 const _sn=sideNav; sideNav=function(){ if(!NAV[0]||NAV[0].go!=='portada'){ NAV.unshift({t:'Portada',go:'portada',ic:'pt'},{t:'Biblioteca',go:'cuentos',ic:'bb'},{t:'Actividades',go:'juegos',ic:'jg'}); const h=NAV.find(n=>n.go==='home'||n.go==='xhome'); if(h) h.t='Resumen'; } _sn(); };
@@ -70,16 +70,6 @@ function linguistica(){
   p.querySelector('[data-ot]').onclick=linguistica; p.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>VOZ.di(b.querySelector('b').textContent,b.dataset.w));
   p.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>{ p.close(); xGo('lnarea','a:'+b.dataset.ar); }); p.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>{ p.close(); xGo('lntool','t:'+b.dataset.to); });
 }
-function ajustes(){
-  const osc=document.documentElement.dataset.theme==='dark';
-  const p=panel('bi',t('ajustes'),'<section class="es-s"><h3>'+t('idioma')+'</h3><div class="ac-seg">'+LG.map(k=>'<button data-ui="'+k+'" aria-pressed="'+(UI.l()===k)+'">'+NOM[k]+'</button>').join('')+'</div></section>'
-   +'<section class="es-s"><h3>'+t('voz')+'</h3>'+LG.map(l=>'<label class="es-vz"><span>'+NOM[l]+'</span><select data-vz="'+l+'"><option value="">'+t('vozAuto')+'</option>'+VOZ.lista(l).slice(0,12).map(v=>'<option'+(VOZ.preferida(l)===v.name?' selected':'')+' value="'+e(v.name)+'">'+e(v.name)+' ('+v.lang+')</option>').join('')+'</select><button class="bb-oir" data-pr="'+l+'" aria-label="'+t('escuchar')+' '+NOM[l]+'">♪</button></label>').join('')+'</section><label class="ac-chk"><input type="checkbox" id="esTm"'+(osc?' checked':'')+'> '+t('tema')+'</label><div class="es-b"><button class="ac-btn" data-pg>'+t('progreso')+'</button></div>');
-  p.querySelectorAll('[data-ui]').forEach(b=>b.onclick=()=>{ INTERFAZ.set(b.dataset.ui); refresca(); ajustes(); });
-  p.querySelectorAll('[data-vz]').forEach(s=>s.onchange=()=>VOZ.elige(s.dataset.vz,s.value));
-  p.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>VOZ.di({de:'Schön, dass Sie da sind.',en:'It is lovely to have you here.',fr:'Je suis ravi de vous accueillir.',es:'Qué gusto tenerle por aquí.'}[b.dataset.pr],b.dataset.pr));
-  p.querySelector('#esTm').onchange=x=>{ if(window.rdSet) rdSet({...rdGet(),paper:x.target.checked?'negro':'blanco'}); else { ti=x.target.checked?1:0; applyTheme(); } };
-  p.querySelector('[data-pg]').onclick=()=>{ p.close(); goDestino('pprog'); };
-}
 function pinta(sub){
   const el=document.getElementById('m-port'), l=sub&&sub[0]==='l'&&LG.includes(sub.slice(2))?sub.slice(2):'';
   if(l&&IDIOMAS.get()!==l) IDIOMAS.set(l,true);
@@ -88,7 +78,7 @@ function pinta(sub){
   el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ const k=b.dataset.l; if(k&&k!==IDIOMAS.get()) IDIOMAS.set(k,true); xGo('portada',k?'l:'+k:''); });
   el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ ponNivel(b.dataset.n); son(); el.querySelectorAll('[data-n]').forEach(q=>q.setAttribute('aria-pressed',q===b)); el.querySelector('#ptNv').textContent=t('n_'+NIVEL); });
   el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>lleva(b.dataset.g));
-  el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>({bib:()=>{ BIBLIOTECA.filtra(''); xGo('cuentos',''); },cul:()=>cultura(IDIOMAS.get()),aju:ajustes,lin:linguistica})[b.dataset.e]());
+  el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>({bib:()=>{ BIBLIOTECA.filtra(''); xGo('cuentos',''); },cul:()=>cultura(IDIOMAS.get()),aju:()=>AJUSTES.abre('bi'),lin:linguistica})[b.dataset.e]());
 }
 const son=()=>{ try{ sfx.tap(); }catch(x){} };
 /* ---------- actividades ---------- */
@@ -128,6 +118,6 @@ function refresca(){ if(FOCO[page]) monta(page); }
 /* en inglés, francés y español, las páginas que solo tienen contenido alemán llevan a su equivalente */
 const EQ={nivel:'xnivel',temas:'xtemas',examen:'xexam',immers:'xvid',buscar:'xdic',home:'xhome'};
 const _gd=goDestino; goDestino=function(g){ return _gd(IDIOMAS.get()!=='de'&&EQ[g]?EQ[g]:g); };
-window.PORTADA={nivel:ponNivel,actual:()=>NIVEL,refresca,FOCO,bandera};
+window.PORTADA={panel,nivel:ponNivel,actual:()=>NIVEL,refresca,FOCO,bandera};
 sideNav();
 })();

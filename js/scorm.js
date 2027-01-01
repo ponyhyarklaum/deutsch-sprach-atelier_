@@ -49,7 +49,7 @@
     } else {
       try{ for(var k in (d.g||{})) GSTAT[k]={best:d.g[k]}; (d.s||[]).forEach(function(k3){ STDONE[k3]=true; }); }catch(e){}
     }
-    try{ if(d.rd && window.rdSet) window.rdSet(d.rd); else if(d.th==='dark' && typeof ti!=='undefined'){ ti=1; applyTheme(); } }catch(e){}
+    try{ if(d.rd && window.rdSet) window.rdSet(d.rd); else if(d.th==='dark' && window.rdSet) window.rdSet({v:2,paper:'negro'}); }catch(e){}
     try{ if(d.p && d.p.l && d.p.l!==LANGAPI.get() && LANGAPI.set) LANGAPI.set(d.p.l,true); }catch(e){}
     try{ if(d.p && d.p.go && d.p.go!=='home' && d.p.go!=='xhome' && d.p.go!=='portada'){ navSel=d.p.niv?d.p.niv+':'+d.p.go:d.p.go;
          if(d.p.niv) goNivel(d.p.niv,d.p.go); else goDestino(d.p.go);

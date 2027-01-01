@@ -44,7 +44,7 @@ Object.assign(PAGES,{
  tiempos:['Tiempo de aprendizaje','lenguas','lang'], conj:['Conjugador','lenguas','conj'], contr:['Gramática contrastiva','lenguas','contr']});
 SECS.push('lang','conj','contr');
 Object.assign(MINI,{conj:'xconj',contr:'xscale',tiempos:'xclock'});
-Object.assign(COLOR,{conj:'#ff9fb0',contr:'#c9aefc',tiempos:'#f2c777'});
+Object.assign(COLOR,{conj:'#d79a86',contr:'#a99bb8',tiempos:'#d9b25a'});
 Object.assign(RECT,{conj:['Conjugador','Alemán, inglés y francés'],contr:['Contrastiva','ES · DE · EN · FR'],tiempos:['Tiempo de aprendizaje','Horas y requisitos']});
 
 /* ---------- navegación lateral por lengua ---------- */
@@ -118,12 +118,13 @@ function setLang(l,silencioso){
 LANGAPI.get=()=>LANG;
 LANGAPI.set=(l,s)=>setLang(l,s);
 /* lengua de estudio: botón flotante con un cerebro (icono «brain» de Lucide, licencia ISC), entre el bombillo y el gorro (único lugar donde se cambia) */
+window.enBarra=b=>{ b.setAttribute('aria-label',b.title); document.querySelector('.toptools').prepend(b); };   /* lengua, enfoque y ayuda viven en la barra superior */
 function montaSwitch(){
   if(document.getElementById('lenguaBtn')) return;
   const b=document.createElement('button'); b.className='fab lengua-fab'; b.id='lenguaBtn'; b.setAttribute('aria-haspopup','dialog'); b.title='Lengua de estudio';
   b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg><i class="lg-tag"></i>';
   const p=document.createElement('div'); p.className='fab-pan lengua-pan'; p.setAttribute('role','dialog'); p.setAttribute('aria-label','Lengua de estudio');
-  document.body.appendChild(b); document.body.appendChild(p);
+  enBarra(b); document.body.appendChild(p);
   const OP=[['de','Alemán','Deutsch'],['en','Inglés','English'],['fr','Francés','Français'],['es','Español','Español']];
   function pinta(){ p.innerHTML='<div class="bp-h"><b>Lengua de estudio</b><button class="bp-x" aria-label="Cerrar">✕</button></div>'
     +'<div class="lg-ops">'+OP.map(([k,n,nat])=>'<button class="lg-op'+(LANG===k?' on':'')+'" data-l="'+k+'" role="radio" aria-checked="'+(LANG===k)+'"><span class="lg-k lg-'+k+'">'+k.toUpperCase()+'</span><span><b>'+n+'</b><small>'+nat+'</small></span></button>').join('')+'</div>';
@@ -191,15 +192,15 @@ function vHome(){
   h+='<div class="rowttl"><h3>Niveles</h3><span>horas guiadas acumuladas</span></div><div class="rowgrid">'
    +LV.map(k=>fila(k+' · '+NIV[NIVI[k]].n,horas(k)+' · '+U.filter(u=>u.lvl===k).length+' unidades','data-xgo="curso" data-xsub="c:'+k+'"',col(k),'steps')).join('')+'</div>';
   h+='<div class="rowttl"><h3>Gramática</h3></div><div class="rowgrid">'
-   +fila('Todas las unidades',U.length+' unidades con teoría y cuestionario','data-xgo="xtemas"','#f2c777','bulb')
-   +fila('Conjugador','Todas las formas, resaltadas, con entrenamiento','data-xgo="conj"','#ff9fb0','xconj')
-   +fila('Gramática contrastiva','Español · alemán · inglés · francés','data-xgo="contr"','#c9aefc','xscale')
-   +fila('Tiempo de aprendizaje','Horas por tema y por nivel, con requisitos','data-xgo="tiempos"','#f2c777','xclock')+'</div>';
+   +fila('Todas las unidades',U.length+' unidades con teoría y cuestionario','data-xgo="xtemas"','#d9b25a','bulb')
+   +fila('Conjugador','Todas las formas, resaltadas, con entrenamiento','data-xgo="conj"','#d79a86','xconj')
+   +fila('Gramática contrastiva','Español · alemán · inglés · francés','data-xgo="contr"','#a99bb8','xscale')
+   +fila('Tiempo de aprendizaje','Horas por tema y por nivel, con requisitos','data-xgo="tiempos"','#d9b25a','xclock')+'</div>';
   h+='<div class="rowttl"><h3>Recursos oficiales</h3></div><div class="rowgrid">'
-   +fila('Directorio',L.RES.length+' recursos gratuitos verificados','data-xgo="xrec"','#84dcc0','xglobe')
-   +fila('Vídeo y audio','Canales y pódcasts oficiales por nivel','data-xgo="xvid"','#ffb3a7','xvideo')
-   +fila('Exámenes y nivel','Prueba de nivel y certificados oficiales','data-xgo="xexam"','#f4a97f','xaward')
-   +fila('Diccionarios','Búsqueda directa en diccionarios de referencia','data-xgo="xdic"','#8fc4ff','xdict')+'</div>';
+   +fila('Directorio',L.RES.length+' recursos gratuitos verificados','data-xgo="xrec"','#9db58a','xglobe')
+   +fila('Vídeo y audio','Canales y pódcasts oficiales por nivel','data-xgo="xvid"','#d9a08e','xvideo')
+   +fila('Exámenes y nivel','Prueba de nivel y certificados oficiales','data-xgo="xexam"','#cf8a63','xaward')
+   +fila('Diccionarios','Búsqueda directa en diccionarios de referencia','data-xgo="xdic"','#8fb0c0','xdict')+'</div>';
   h+='<div class="numbers">'+[[U.length,'unidades'],[U.reduce((a,u)=>a+u.q.length,0),'preguntas'],[L.RES.length,'recursos'],[6,'niveles']].map(([x,l])=>'<div class="num"><b>'+x+'</b><span>'+l+'</span></div>').join('')+'</div>';
   return h;
 }
@@ -466,9 +467,9 @@ function pieRecursos(){
 montaSwitch();
 const _hf=homeFilas;
 homeFilas=function(){ return _hf()+'<div class="rowttl"><h3>Lenguas</h3></div><div class="rowgrid">'
-  +fila('Conjugador','Alemán, inglés y francés, con entrenamiento','data-hgo="conj"','#ff9fb0','xconj')
-  +fila('Gramática contrastiva','Español · alemán · inglés · francés','data-hgo="contr"','#c9aefc','xscale')
-  +fila('Tiempo de aprendizaje','Horas por tema y por nivel','data-hgo="tiempos"','#f2c777','xclock')+'</div>'; };
+  +fila('Conjugador','Alemán, inglés y francés, con entrenamiento','data-hgo="conj"','#d79a86','xconj')
+  +fila('Gramática contrastiva','Español · alemán · inglés · francés','data-hgo="contr"','#a99bb8','xscale')
+  +fila('Tiempo de aprendizaje','Horas por tema y por nivel','data-hgo="tiempos"','#d9b25a','xclock')+'</div>'; };
 function setModo(m,silencioso){
   if(m!=='prac'&&m!=='ling') return; MODO=m; try{localStorage.setItem(LKEY,m);}catch(e){}
   aplicaNav();
@@ -480,7 +481,7 @@ function setModo(m,silencioso){
   const b=document.createElement('button'); b.className='fab modo-fab'; b.id='modoBtn'; b.setAttribute('aria-haspopup','dialog'); b.title='Enfoque: Práctica o Lingüística';
   b.innerHTML='<svg viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5"/><path d="M22 9v6"/><circle cx="22" cy="16" r=".8"/></svg>';
   const p=document.createElement('div'); p.className='fab-pan modo-pan'; p.setAttribute('role','dialog'); p.setAttribute('aria-label','Enfoque');
-  document.body.appendChild(b); document.body.appendChild(p);
+  enBarra(b); document.body.appendChild(p);
   const OP=[['prac','Práctica','Comunicarse, leer, escribir y entender: cursos por nivel, gramática, lectura, cultura.'],['ling','Lingüística','Estudiar la lengua: fonética, morfología, sintaxis, léxico, dialectología, con plan de estudios.']];
   function pinta(){ p.innerHTML='<div class="bp-h"><b>Enfoque</b><button class="bp-x" aria-label="Cerrar">✕</button></div>'
     +OP.map(([k,t,d])=>'<button class="mo-op'+(MODO===k?' on':'')+'" data-m="'+k+'"><span class="mo-r"></span><span><b>'+t+'</b><small>'+d+'</small></span></button>').join('');
