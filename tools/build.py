@@ -8,14 +8,15 @@ Uso:
     python tools/build.py --scorm-audio    # incluye la narración en el SCORM (pesa unos 45 MB más)
 
 Salidas:
-    dist/web/                         sitio completo: index.html + biblioteca/ (audio, PDF y «Alicia»)
+    dist/web/                         sitio completo: index.html ligero + css/ y js/ en un archivo cada uno
+                                      (con huella en el nombre: se guardan en caché) + media/ + biblioteca/
     dist/deutsch-atelier-web.zip      lo mismo, comprimido para subirlo a un alojamiento
     dist/deutsch-atelier.html         la aplicación en un solo archivo (sin narración: usa la voz del dispositivo)
     dist/deutsch-atelier-scorm12.zip  paquete para Moodle
 
 Solo usa la biblioteca estándar de Python 3.8+.
 """
-import os, base64, mimetypes, re, sys, zipfile, shutil, subprocess
+import os, base64, hashlib, mimetypes, re, sys, zipfile, shutil, subprocess
 from pathlib import Path
 from xml.dom import minidom
 
@@ -72,6 +73,20 @@ def inline_scripts(html: str) -> str:
     return re.sub(r'<script src="([^"]+)"( data-web)?(?: defer)?></script>',
                   lambda m: "<script>\n%s\n</script>" % min_js((ROOT / m.group(1)).read_text(encoding="utf-8"), m.group(1)).replace("</script", "<\\/script"), html)
 
+def pagina_web(html: str) -> str:
+    """Versión web: una hoja y un script con huella, para que la página pinte antes y el navegador los guarde en caché."""
+    css = "\n".join(min_css((ROOT / f).read_text(encoding="utf-8")) for f in re.findall(r'<link rel="stylesheet" href="([^"]+)">', html))
+    js = "\n;".join(min_js((ROOT / f).read_text(encoding="utf-8"), f) for f in re.findall(r'<script src="([^"]+)"[^>]*></script>', html))
+    def guarda(carpeta, texto, ext):
+        f = "%s/atelier-%s.%s" % (carpeta, hashlib.sha256(texto.encode()).hexdigest()[:10], ext)
+        (WEB_DIR / carpeta).mkdir(exist_ok=True)
+        (WEB_DIR / f).write_text(texto, encoding="utf-8")
+        return f
+    fc, fj = guarda("css", css, "css"), guarda("js", js, "js")
+    html = re.sub(r'<link rel="stylesheet" href="[^"]+">\n?', "", html)
+    html = re.sub(r'<script src="[^"]+"[^>]*></script>\n?', "", html)
+    return html.replace("</head>", '<link rel="stylesheet" href="%s">\n<script src="%s" defer></script>\n</head>' % (fc, fj))
+
 def copia_biblioteca(dest: Path, partes) -> None:
     for x in partes:
         src = ROOT / "biblioteca" / x
@@ -90,7 +105,7 @@ def comprime(carpeta: Path, salida: Path) -> None:
             z.write(f, f.relative_to(carpeta).as_posix(), compress_type=zipfile.ZIP_STORED if f.suffix in ya else zipfile.ZIP_DEFLATED)
 
 def build() -> None:
-    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    html = fuente = (ROOT / "index.html").read_text(encoding="utf-8")
     # hojas de estilo
     html = re.sub(r'<link rel="stylesheet" href="([^"]+)">',
                   lambda m: "<style>\n%s\n</style>" % inline_css(m.group(1)), html)
@@ -111,13 +126,14 @@ def build() -> None:
     (SCORM_DIR / "index.html").write_text(html_scorm, encoding="utf-8")
     # la biblioteca viaja en archivos aparte: el navegador solo descarga lo que se abre
     audio = "--scorm-audio" in sys.argv
-    copia_biblioteca(SCORM_DIR, ["alice"] + (["audio"] if audio else []))
+    copia_biblioteca(SCORM_DIR, ["alice", "recortes"] + (["audio"] if audio else []))
     WEB_DIR.mkdir()
-    (WEB_DIR / "index.html").write_text(html, encoding="utf-8")
-    copia_biblioteca(WEB_DIR, ["alice", "audio", "pdf"])
+    (WEB_DIR / "index.html").write_text(pagina_web(fuente), encoding="utf-8")
+    copia_biblioteca(WEB_DIR, ["alice", "recortes", "audio", "pdf"])
+    shutil.copytree(ROOT / "media", WEB_DIR / "media", dirs_exist_ok=True)
     # manifiesto SCORM con la lista completa de archivos (algunos LMS solo copian los declarados)
     man = (ROOT / "scorm" / "imsmanifest.xml").read_text(encoding="utf-8")
-    extra = "".join('\n      <file href="%s"/>' % f.relative_to(SCORM_DIR).as_posix() for f in sorted(SCORM_DIR.rglob("*")) if f.is_file() and f.name != "index.html" or f.parent.name == "alice" and f.is_file())
+    extra = "".join('\n      <file href="%s"/>' % f.relative_to(SCORM_DIR).as_posix() for f in sorted(SCORM_DIR.rglob("*")) if f.is_file() and f != SCORM_DIR / "index.html")
     (SCORM_DIR / "imsmanifest.xml").write_text(man.replace('<file href="index.html"/>', '<file href="index.html"/>' + extra), encoding="utf-8")
     comprime(SCORM_DIR, SCORM_ZIP)
     comprime(WEB_DIR, WEB_ZIP)
