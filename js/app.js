@@ -1532,7 +1532,7 @@ let kT=null,kI=0,kPts=0,kOk=0,kStreak=0,kTime=20,kInt=null,kLock=false,kWrong=[]
 /* Las opciones se identifican por letra, no por figura geométrica: la letra es
    inequívoca al dictarla en voz alta y permite remitir a una respuesta concreta
    en la corrección. El orden cromático es azul, rojo, verde y amarillo.       */
-const LETRAS=['A','B','C','D','E','F'];
+const LETRAS='abcdef';
 function kStart(i){ histPush({go:'temas',sub:'k:'+i}); kT=i;kI=0;kPts=0;kOk=0;kStreak=0;kWrong=[];kQ(); }
 function kQ(){
   clearInterval(kInt); kLock=false; kTime=20;
@@ -1544,7 +1544,7 @@ function kQ(){
    +'<div class="kprog"><i style="width:'+(kI/t.q.length*100)+'%"></i></div>'
    +'<div class="kq"><h3>'+q[0]+'</h3></div>'
    +'<div class="kmid"><div class="ktimer" id="kTimer">20</div><div class="kcount"><b id="kPtsB">'+kPts+'</b><span>puntos</span></div></div>'
-   +'<div class="kgrid">'+[1,2,3,4].map((n,j)=>'<button class="kopt k'+(j%4)+'" data-a="'+j+'"><span class="sh">'+LETRAS[j%6]+'</span>'+q[n]+'</button>').join('')+'</div>'
+   +'<div class="kgrid">'+[1,2,3,4].map((n,j)=>'<button class="kopt" data-a="'+j+'"><span class="sh">'+LETRAS[j%6]+'</span>'+q[n]+'</button>').join('')+'</div>'
    +'<div class="kfb" id="kFb"></div></div>';
   $('#kQuit').onclick=()=>{clearInterval(kInt);gramList();};
   $('.kgrid').onclick=e=>{const b=e.target.closest('[data-a]');if(b)kAnswer(+b.dataset.a);};
@@ -1561,7 +1561,8 @@ function kAnswer(a){
   if(good){ kOk++; kStreak++; kPts+=Math.round(600+400*(kTime/20))+kStreak*20; }
   else { kStreak=0; kWrong.push({q:p[0],c:p[ok+1],e:p[6],mine:a>=0?p[a+1]:'sin responder'}); }
   $$('.kopt').forEach(b=>{const j=+b.dataset.a;
-    if(j===ok) b.classList.add('win'); else b.classList.add('dim');});
+    b.disabled=true; if(j===ok) b.classList.add('win'); else if(j===a) b.classList.add('mal');});
+  $('#kPtsB').textContent=kPts;
   const fb=$('#kFb');
   fb.className='kfb '+(good?'ok':'no')+' on';
   fb.innerHTML=(good?'<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:var(--ok);stroke-width:2.4;stroke-linecap:round"><path d="m4 12 5.5 5.5L20 7"/></svg>'
@@ -2637,7 +2638,7 @@ function stPruebaQ(){
    +'<button class="btn" id="evQuit">Salir</button></div>'
    +'<div class="kprog"><i style="width:'+(E.i/E.pool.length*100)+'%"></i></div>'
    +'<div class="kq"><h3>'+q.t+'</h3></div>'
-   +'<div class="kgrid">'+q.o.map((o,j)=>'<button class="kopt k'+(j%4)+'" data-a="'+j+'"><span class="sh">'+LETRAS[j%6]+'</span>'+o+'</button>').join('')+'</div>'
+   +'<div class="kgrid">'+q.o.map((o,j)=>'<button class="kopt" data-a="'+j+'"><span class="sh">'+LETRAS[j%6]+'</span>'+o+'</button>').join('')+'</div>'
    +'<div class="kfb" id="evFb"></div></div>';
   $('#evQuit').onclick=()=>stOpen(ST.indexOf(E.s));
   $('.kgrid').onclick=e=>{
@@ -2645,7 +2646,7 @@ function stPruebaQ(){
     const a=+b.dataset.a, bien=a===q.c;
     if(bien){E.ok++;sfx.ok();} else sfx.no();
     E.res.push({t:q.t,mine:q.o[a],c:q.o[q.c],ok:bien,e:q.e});
-    $$('.kopt').forEach(x=>{const j=+x.dataset.a; if(j===q.c)x.classList.add('win'); else x.classList.add('dim');});
+    $$('.kopt').forEach(x=>{const j=+x.dataset.a; x.disabled=true; if(j===q.c)x.classList.add('win'); else if(j===a)x.classList.add('mal');});
     const fb=$('#evFb'); fb.className='kfb '+(bien?'ok':'no')+' on';
     fb.innerHTML='<div><b>'+(bien?'Correcto':'La respuesta correcta es «'+q.o[q.c]+'»')+'</b>'+q.e
       +'<div style="margin-top:12px"><button class="btn pri" id="evNext">'+(E.i+1<E.pool.length?'Siguiente':'Ver resultado')+'</button></div></div>';

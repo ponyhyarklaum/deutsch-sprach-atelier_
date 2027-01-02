@@ -1,5 +1,14 @@
 # Changelog
 
+## [7.1.2] — 2027-01-02
+### Cambiado
+- **Cuestionarios**: las opciones se identifican con a, b, c y d, sobre fondo neutro, en lugar de formas geométricas y
+  colores. El verde y el rojo quedan solo para la corrección, junto a ✓ y ✗. Vale para el concurso, los
+  cuestionarios de gramática, lecturas, lingüística, Austria y Suiza, y los exámenes. En el concurso se puede responder
+  con las teclas a–d o 1–4.
+### Corregido
+- El marcador no sumaba los puntos hasta pasar a la pregunta siguiente.
+
 ## [7.1.1] — 2027-01-01
 ### Cambiado
 - **Iconos**: una sola familia, dibujada al estilo de los grabados de la biblioteca (tinta, rayado de buril y un tinte), para

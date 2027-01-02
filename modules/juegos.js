@@ -19,7 +19,10 @@ const A={
  /* datos: [{p,o:[…],c,x}] */
  quiz(el,D,o){
   let i=0,ok=0,pts=0,ra=0,mx=0,eq=1,re=true,PT=[0],T=null,ini=0; const S=20;
-  const formas=['▲','◆','●','■'];
+  const marcador=()=>(eq>1?PT.join(' · '):pts)+' '+t('puntos');
+  /* a, b, c, d: también con el teclado (o 1–4) */
+  const tecla=x=>{ if(!el.isConnected){ document.removeEventListener('keydown',tecla); return; } if(x.ctrlKey||x.metaKey||x.altKey||x.repeat||/^(INPUT|TEXTAREA|SELECT)$/.test(x.target.tagName)||document.querySelector('dialog[open]')) return; let n='abcd'.indexOf(x.key.toLowerCase()); if(n<0) n='1234'.indexOf(x.key); const b=n<0||x.key.length>1?null:el.querySelectorAll('.kq-b:not(:disabled)')[n]; if(b){ x.preventDefault(); b.click(); } };
+  document.addEventListener('keydown',tecla);
   function portada(){
     if(o.simple){ re=false; pinta(); return; }
     el.innerHTML='<div class="kq-ini"><p>'+D.length+' × '+t('pregunta').toLowerCase()+'</p><div class="ac-seg" role="group" aria-label="'+t('equipos')+'">'+[1,2,3,4].map(n=>'<button data-eq="'+n+'" aria-pressed="'+(n===eq)+'">'+(n===1?t('solo'):n+' '+t('equipos').toLowerCase())+'</button>').join('')+'</div><label class="ac-chk"><input type="checkbox"'+(re?' checked':'')+'> '+t('reloj')+' ('+S+' s)</label><button class="ac-btn pri kq-go">'+t('jugar')+'</button></div>';
@@ -30,8 +33,8 @@ const A={
   function pinta(){
     clearInterval(T); if(i>=D.length){ if(ok/D.length>=.7) son('win'); o.fin(ok,D.length,eq>1?PT.map((p,k)=>'<span><b>'+(k+1)+'</b> '+p+'</span>').join(''):(o.simple?'':pts+' '+t('puntos')+' · '+t('racha')+' '+mx)); return; }
     const q=D[i], ord=mz(q.o.map((_,j)=>j));
-    el.innerHTML='<div class="kqz"><div class="kq-top"><span>'+t('pregunta')+' '+(i+1)+' / '+D.length+'</span>'+(eq>1?'<span class="kq-eq">'+t('turno')+' '+(i%eq+1)+'</span>':'')+(o.simple?'':'<span>'+(eq>1?PT.join(' · '):pts)+' '+t('puntos')+'</span>')+'</div>'
-     +(re?'<div class="kq-t"><i></i></div>':barra(i,D.length))+'<h3 class="kq-p" lang="'+o.l+'">'+e(q.p)+'</h3><div class="kq-o">'+ord.map((j,k)=>'<button class="kq-b k'+k+'" data-j="'+j+'" lang="'+o.l+'"><span aria-hidden="true">'+formas[k%4]+'</span>'+e(q.o[j])+'</button>').join('')+'</div><div class="ac-fb" aria-live="polite"></div></div>';
+    el.innerHTML='<div class="kqz"><div class="kq-top"><span>'+t('pregunta')+' '+(i+1)+' / '+D.length+'</span>'+(eq>1?'<span class="kq-eq">'+t('turno')+' '+(i%eq+1)+'</span>':'')+(o.simple?'':'<span class="kq-pt">'+marcador()+'</span>')+'</div>'
+     +(re?'<div class="kq-t"><i></i></div>':barra(i,D.length))+'<h3 class="kq-p" lang="'+o.l+'">'+e(q.p)+'</h3><div class="kq-o">'+ord.map((j,k)=>'<button class="kq-b" data-j="'+j+'" lang="'+o.l+'"><b>'+'abcdef'[k]+'</b><span>'+e(q.o[j])+'</span></button>').join('')+'</div><div class="ac-fb" aria-live="polite"></div></div>';
     ini=performance.now();
     if(re){ const b=el.querySelector('.kq-t i'); T=setInterval(()=>{ if(!el.isConnected){ clearInterval(T); return; } const r=1-(performance.now()-ini)/(S*1000); b.style.width=Math.max(0,r*100)+'%'; if(r<=0) resp(-1); },100); }
     el.querySelectorAll('.kq-b').forEach(b=>b.onclick=()=>resp(+b.dataset.j));
@@ -41,6 +44,7 @@ const A={
     clearInterval(T); const q=D[i], bien=j===q.c, s=(performance.now()-ini)/1000;
     if(bien){ ok++; ra++; mx=Math.max(mx,ra); const g=500+(re?Math.round(500*Math.max(0,1-s/S)):0)+Math.min(ra-1,5)*50; pts+=g; PT[i%eq]+=g; son('ok'); } else { ra=0; son('no'); }
     el.querySelectorAll('.kq-b').forEach(b=>{ b.disabled=true; const k=+b.dataset.j; b.classList.add(k===q.c?'si':k===j?'mal':'gris'); });
+    const m=el.querySelector('.kq-pt'); if(m) m.textContent=marcador();
     el.querySelector('.ac-fb').innerHTML='<p class="'+(bien?'ok':'no')+'">'+(bien?'✓':'✗')+(q.x?' '+e(q.x):bien?'':' '+t('solucion')+': '+e(q.o[q.c]))+'</p><button class="ac-btn pri">'+t('siguiente')+'</button>';
     const n=el.querySelector('.ac-fb button'); n.onclick=()=>{ i++; pinta(); }; n.focus({preventScroll:true});
   }

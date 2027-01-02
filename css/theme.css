@@ -133,8 +133,6 @@ dialog::backdrop{background:rgba(10,12,20,.28);-webkit-backdrop-filter:blur(6px)
 .oe-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
 .oe-opts button{border:1px solid var(--line);background:var(--glass);box-shadow:var(--hl);border-radius:14px;padding:12px 14px;font:inherit;font-size:.95rem;color:var(--ink);cursor:pointer;text-align:left;transition:.15s}
 .oe-opts button:hover{background:var(--glass-strong);transform:translateY(-1px)}
-.oe-opts button.ok{background:color-mix(in srgb,#30a46c 18%,transparent);border-color:#30a46c}
-.oe-opts button.no{background:color-mix(in srgb,#e5484d 14%,transparent);border-color:#e5484d}
 .oe-bar{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(--ink3);font-size:.84rem}
 .oe-bar .nvbar{flex:1;height:6px}
 .oe-bar .nvbar i{display:block;height:100%;background:var(--at)}
@@ -237,8 +235,6 @@ h1,h2,h3,h4,.greet,.rowttl h3,.oe-h,.oe-card h3,.contcard b,.pick h3,.topic h4,.
 .pill.on:hover{background:var(--brand);color:#fff}
 .oe-cat button.on:hover{background:var(--at);color:#fff}
 .oe-opts button:disabled{cursor:default;transform:none}
-.oe-opts button.ok:hover{background:color-mix(in srgb,#30a46c 18%,transparent)}
-.oe-opts button.no:hover{background:color-mix(in srgb,#e5484d 14%,transparent)}
 .startquiz{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--ink)}
 
 /* ---- Schweiz: misma maqueta que Österreich, con rojo suizo y bandera cuadrada ---- */

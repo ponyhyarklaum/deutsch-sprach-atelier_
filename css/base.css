@@ -464,30 +464,6 @@ html[data-theme=dark] .artsel button.on{color:#12140f}
 .kcount b{display:block;font-size:1.7rem;line-height:1}
 .kcount span{font-size:.82rem;color:var(--ink3);font-weight:600;}
 .kgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.kopt{position:relative;overflow:hidden;display:flex;align-items:center;gap:0;padding:17px 18px 17px 58px;
-  border:2px solid rgba(0,0,0,.08);border-radius:12px;cursor:pointer;
-  font-size:1.02rem;font-weight:750;text-align:left;transition:.16s;box-shadow:0 4px 0 rgba(0,0,0,.13);min-height:72px}
-.kopt:hover{transform:translateY(-2px)}
-.kopt:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
-/* La letra deja de ser un distintivo junto al texto y pasa a ser marca de agua:
-   desborda la tarjeta por arriba y por abajo, y el recorte de la caja la corta.
-   El relleno izquierdo de la tarjeta reserva su sitio para que el enunciado no
-   se le monte encima.                                                        */
-.kopt .sh{position:absolute;left:-9px;top:50%;
-  transform:translateY(-50%);transform-origin:left center;
-  font-family:var(--display);font-size:4.1rem;font-weight:800;line-height:.82;letter-spacing:-.03em;
-  opacity:.26;pointer-events:none;user-select:none;
-  transition:opacity .18s,transform .22s cubic-bezier(.2,.8,.3,1)}
-.kopt:hover .sh{opacity:.38;transform:translateY(-50%) scale(1.07)}
-.kopt:active .sh{transform:translateY(-50%) scale(.98)}
-.kopt.win .sh{opacity:.5}
-/* azul · rojo · verde · amarillo */
-.kopt.k0{background:#bcd0f4;color:#22376a}
-.kopt.k1{background:#f2bdbd;color:#6b2222}
-.kopt.k2{background:#bde0c3;color:#22502f}
-.kopt.k3{background:#f6dfab;color:#5f4514}
-.kopt.dim{opacity:.32;filter:grayscale(.5)}
-.kopt.win{outline:3px solid var(--ok);outline-offset:2px;transform:scale(1.02)}
 .kfb{margin-top:16px;padding:16px 18px;border-radius:14px;font-size:.95rem;display:none;gap:12px;align-items:flex-start}
 .kfb.on{display:flex;animation:pop .25s}
 .kfb.ok{background:var(--okb);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent)}
@@ -1378,7 +1354,7 @@ main section:not(.hide){animation:fadeUp .34s cubic-bezier(.2,.8,.3,1)}
 .icobtn:active,.navbtns button:active:not(:disabled){transform:scale(.95)}
 .row2:active,.pick:active,.clstab:active,.nvcard:active,.stcard:active,.hnv:active,.topic:active{transform:scale(.985)}
 .snav button:active{transform:translateX(2px) scale(.99)}
-.exopt:active,.kopt:active{transform:scale(.99)}
+.exopt:active{transform:scale(.99)}
 
 /* ondas al pulsar */
 .rip{position:absolute;border-radius:50%;transform:scale(0);opacity:.35;pointer-events:none;

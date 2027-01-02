@@ -70,3 +70,15 @@ html[data-theme=dark] .i-t{fill:color-mix(in srgb,var(--ic,var(--ti2)) 34%,trans
 .toptools .bulb.on svg{fill:none}.toptools .modo-fab.ling svg{color:var(--pa)}
 .oe-card .oe-ic{width:46px;height:46px;background:var(--pa2);box-shadow:none}.oe-card .oe-ic svg,.pick .pico svg{width:28px;height:28px;stroke:var(--ti);stroke-width:1.3}
 .i-t.c{fill-rule:evenodd}
+/* --- opciones de respuesta: a, b, c, d sobre fondo neutro; el color solo aparece al corregir --- */
+.oe-opts,.exopts{counter-reset:op}
+.kopt,.oe-opts button,.exopt{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border:1px solid var(--fi);border-radius:14px;background:var(--ho);color:var(--ti);font:600 1rem/1.35 var(--ui);text-align:left;cursor:pointer;box-shadow:none;transition:border-color .12s,background .12s}
+.oe-opts button::before,.exopt::before{counter-increment:op;content:counter(op,lower-alpha)}
+.kopt .sh,.oe-opts button::before,.exopt::before{flex:none;box-sizing:border-box;width:32px;height:32px;padding-bottom:3px;border:1px solid var(--ti2);border-radius:50%;display:grid;place-items:center;font:700 1.1rem/1 var(--tit)}
+:is(.kopt,.oe-opts button,.exopt):hover:not(:disabled){border-color:var(--az);background:var(--pa2);color:var(--ti);transform:none}
+.exopt.sel{border-color:var(--az);background:color-mix(in srgb,var(--az) 10%,var(--ho));color:var(--ti)}.exopt.sel::before{background:var(--az);border-color:var(--az);color:var(--pa)}
+:is(.kopt.win,.oe-opts button.ok,.exopt.ok),:is(.kopt.win,.oe-opts button.ok,.exopt.ok):hover{border-color:var(--si)!important;background:var(--si2)!important;color:var(--si)!important;box-shadow:inset 0 0 0 1px var(--si)}
+:is(.kopt.mal,.oe-opts button.no,.exopt.no),:is(.kopt.mal,.oe-opts button.no,.exopt.no):hover{border-color:var(--ma)!important;background:var(--ma2)!important;color:var(--ma)!important;box-shadow:inset 0 0 0 1px var(--ma)}
+.kopt.win .sh,.kopt.mal .sh,.oe-opts button:is(.ok,.no)::before,.exopt:is(.ok,.no)::before{border-color:currentColor;background:none;color:inherit}
+:is(.kopt.win,.oe-opts button.ok,.exopt.ok)::after{content:"✓"/"";margin-left:auto}:is(.kopt.mal,.oe-opts button.no,.exopt.no)::after{content:"✗"/"";margin-left:auto}
+.ktimer{background:none;border:2px solid var(--or);color:var(--ti);box-sizing:border-box}.ktimer.warn{background:none;border-color:var(--ma);color:var(--ma)}
