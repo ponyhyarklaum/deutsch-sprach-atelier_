@@ -3,25 +3,7 @@
    Se integra en la navegación existente sin tocar el resto del código.
    ===================================================================== */
 (function(){
-const OE_IC={
- mountain:'<path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="m4.1 15 3.9-6 2.2 4.4"/>',
- globe:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/>',
- book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
- wave:'<path d="M2 12h2l3-7 4 14 3-9 2 4h6"/>',
- grammar:'<path d="M4 7V5h16v2M9 20h6M12 5v15"/>',
- map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
- cup:'<path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5v2.5M12 2.5v2.5"/>',
- award:'<circle cx="12" cy="9" r="6"/><path d="m8.5 13.9-1.5 7.6 5-3 5 3-1.5-7.6"/>',
- laptop:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>',
- doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
- image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
- news:'<path d="M4 22h16a2 2 0 0 0 2-2V4H8v16a2 2 0 0 1-4 0V9h4"/><path d="M12 8h6M12 12h6M12 16h4"/>',
- school:'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>',
- speak:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
- ext:'<path d="M7 17 17 7M8 7h9v9"/>'
-};
-const ic=(k)=>'<svg viewBox="0 0 24 24">'+OE_IC[k]+'</svg>';
-IC.mountain=OE_IC.mountain;
+const ic=(k)=>'<svg viewBox="0 0 24 24">'+IC[k]+'</svg>';
 
 /* ---------- datos ---------- */
 const AUSTR=[ // [Österreich, Deutschland, español, categoría]
@@ -135,15 +117,13 @@ const pos=NAV.findIndex(n=>n.t==='Werkzeuge');
 NAV.splice(pos<0?NAV.length:pos,0,{t:'Österreich',ic:'mountain',hijos:OEP.map(([k,t])=>({t,go:k}))});
 
 let oeQ=null, oeCat='Todas', oeFil='';
-const say=t=>{ try{ const u=new SpeechSynthesisUtterance(t.replace(/\(Pl\.\)/,'')); u.lang='de-AT'; u.rate=.92;
-  const v=speechSynthesis.getVoices().find(v=>/de-AT/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang)); if(v)u.voice=v;
-  speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} };
+const say=t=>VOZ.di(t.replace(/\(Pl\.\)/,''),'de',{reg:'de-AT',vel:.92});
 const sayBtn=t=>'<button class="oe-say" data-say="'+t.replace(/"/g,'&quot;')+'" title="Escuchar">'+ic('speak')+'</button>';
 
 function hero(){
   return '<div class="oe-hero"><div class="oe-top"><span class="oe-flag"><i></i><i></i><i></i></span><span class="oe-kick">Österreichisches Deutsch</span></div>'
    +'<h1>Österreich</h1><p class="oe-dateline">Wien · Sprache und Alltag · Varietät des Deutschen</p><p>El alemán no tiene un único estándar: Alemania, Austria y Suiza tienen cada uno su norma culta. Aquí está la variedad austríaca: su léxico propio, sus saludos, el examen ÖSD y los portales oficiales para practicar.</p></div>'
-   +'<div class="oe-seg" role="tablist">'+OEP.map(([k,t])=>'<button data-oe="'+k+'"'+(page===k?' class="on"':'')+'>'+t+'</button>').join('')+'</div>';
+   +'<div class="oe-seg" role="group">'+OEP.map(([k,t])=>'<button data-oe="'+k+'"'+(page===k?' class="on"':'')+'>'+t+'</button>').join('')+'</div>';
 }
 function vUeberblick(){
   const card=(i,t,p,ex)=>'<div class="oe-card"><div class="oe-ic">'+ic(i)+'</div><h3>'+t+'</h3><p>'+p+'</p>'+(ex?'<span class="oe-ex">'+ex+'</span>':'')+'</div>';
@@ -226,7 +206,7 @@ function vPruef(){
 }
 function linkCard(r){
   const host=r[2].replace(/^https?:\/\/(www\.)?/,'').split('/')[0];
-  return '<a class="oe-card oe-link" href="'+r[2]+'" target="_blank" rel="noopener"><div class="oe-ic">'+ic(r[1])+'</div><div><h3>'+r[0]+'</h3><p>'+r[3]+'</p><small>'+host+'</small></div><svg class="ext" viewBox="0 0 24 24">'+OE_IC.ext+'</svg></a>';
+  return '<a class="oe-card oe-link" href="'+r[2]+'" target="_blank" rel="noopener"><div class="oe-ic">'+ic(r[1])+'</div><div><h3>'+r[0]+'</h3><p>'+r[3]+'</p><small>'+host+'</small></div><svg class="ext" viewBox="0 0 24 24">'+IC.ext+'</svg></a>';
 }
 function vLern(){
   const g=(t,s,arr)=>'<div class="oe-h">'+t+' <small>'+s+'</small></div><div class="oe-grid">'+arr.map(linkCard).join('')+'</div>';

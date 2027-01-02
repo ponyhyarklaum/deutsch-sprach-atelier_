@@ -1,5 +1,63 @@
 # Changelog
 
+## [7.1.2] — 2027-01-02
+### Cambiado
+- **Cuestionarios**: las opciones se identifican con a, b, c y d, sobre fondo neutro, en lugar de formas geométricas y
+  colores. El verde y el rojo quedan solo para la corrección, junto a ✓ y ✗. Vale para el concurso, los
+  cuestionarios de gramática, lecturas, lingüística, Austria y Suiza, y los exámenes. En el concurso se puede responder
+  con las teclas a–d o 1–4.
+### Corregido
+- El marcador no sumaba los puntos hasta pasar a la pregunta siguiente.
+
+## [7.1.1] — 2027-01-01
+### Cambiado
+- **Iconos**: una sola familia, dibujada al estilo de los grabados de la biblioteca (tinta, rayado de buril y un tinte), para
+  el menú, la portada, la barra superior, las actividades, los cursos y las fichas. Cada entrada del menú tiene el suyo; los
+  niveles usan un escudo que se llena de A1 a C2.
+### Optimizado
+- Los iconos viven en `js/iconos.js`; antes estaban repartidos en doce archivos, con dibujos repetidos.
+
+## [7.1.0] — 2027-01-01
+### Cambiado
+- **Una sola interfaz**: el aula (barra lateral, barra superior, tarjetas, botones y cursos) adopta el aspecto de la portada y
+  la biblioteca. Los tres botones flotantes pasan a la barra superior.
+- **Ajustes** reúne en un panel lo que estaba repartido entre «Ajustes» y «Lectura»: temas Papel, Blanco, Sepia, Verde y
+  Noche, letra, tamaño, interlineado, márgenes, alineación, idioma y voz. Se aplica también al lector de la biblioteca,
+  donde se abre con «Aa». El tema inicial es Papel.
+- **Ilustraciones**: las siluetas se sustituyen por 56 recortes de grabados antiguos de dominio público, con crédito y texto
+  alternativo. Los niveles y los ámbitos lingüísticos usan los mismos recortes. Los 49 PDF se han regenerado.
+### Corregido
+- Franja blanca sobre la portada, la biblioteca y las actividades.
+- Contraste insuficiente en verbos, léxico y exámenes; listas desplegables sin nombre para lectores de pantalla.
+- El cazapalabras podía salir con solo dos palabras.
+### Optimizado
+- La versión web carga una página de 26 KB, una hoja de estilo y un script con huella en el nombre, que el navegador guarda
+  en caché. Antes, todo viajaba en un HTML de 3,5 MB en cada visita.
+- Paleta única en `css/temas.css`; se retiran 88 selectores sin uso, `modules/escenas.js` y `modules/lectura.js`.
+
+## [7.0.0] — 2026-12-31
+### Añadido
+- **Portada nueva**: lengua → nivel → cuatro puertas. Biblioteca, Cultura, Lingüística y Ajustes en las esquinas. El aula
+  anterior sigue íntegra en «Todo el contenido».
+- **Biblioteca** de 50 clásicos adaptados (A1–C2) en cuatro lenguas, con ilustraciones propias, narración sincronizada frase
+  a frase, glosario, actividades, matriz de contenidos y cuadernillos PDF.
+- **Doce actividades** para las cuatro lenguas y los seis niveles, y escritura libre con corrector (LanguageTool).
+- **Direcciones propias** (`#/es/cuentos/…`): se pueden compartir enlaces y funcionan Atrás y Adelante del navegador.
+- `tools/validar.js` y `tools/probar.js`; la integración continua valida ya los contenidos.
+### Corregido
+- **Ningún botón de PDF funcionaba**: el contenedor de impresión no existía y la función se interrumpía con un error.
+- Dos preguntas de español (participios de *escribir* y *abrir*) repetían una opción; en la primera, una de las dos
+  respuestas correctas se marcaba como error.
+- La voz elegía a menudo la opción más robótica del sistema. `js/voz.js` puntúa las voces y sustituye a seis
+  implementaciones distintas.
+- Páginas que desbordaban en el móvil: examen, relatos, Wortschatz, fichas de curso y ámbitos lingüísticos.
+- El progreso de SCORM podía cortarse a 4 000 caracteres y volverse ilegible al crecer el contenido. El formato nuevo es
+  compacto y lee los intentos anteriores.
+- La portada repetía la tarjeta «Continuar»; los colores de texto secundario no alcanzaban el contraste AA.
+### Optimizado
+- *Alice im Wunderland* pasa de un HTML de 5,4 MB a 0,1 MB más imágenes que se cargan al llegar a ellas.
+- Scripts con `defer`; se retira código sin uso de `js/app.js`.
+
 ## [6.4.2] — 2026-11-09
 ### Cambiado
 - Repositorio público enlazado en el aviso legal y en el README (insignias, descargas).

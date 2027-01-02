@@ -8,7 +8,6 @@ const KINDL = {reg:'Regulares',str:'Irregulares',mix:'Mixtos',mod:'Modales',aux:
 const TN = ['Präsens','Präteritum','Perfekt','Plusquamperfekt','Futur I','Konjunktiv II','Imperativ'];
 const TES = ['Presente','Pretérito','Pretérito perfecto','Pluscuamperfecto','Futuro simple','Condicional · Subjuntivo II','Imperativo'];
 
-const perf=(v,i)=>(v.a==='h'?HAB[i]:SEI[i])+' … '+v.pp;
 const HATTE=['hatte','hattest','hatte','hatten','hattet','hatten'];
 const WAREN=['war','warst','war','waren','wart','waren'];
 const WERD=['werde','wirst','wird','werden','werdet','werden'];
@@ -37,18 +36,6 @@ const perfPlain=(v,i)=>(v.a==='h'?HAB[i]:SEI[i])+' '+v.pp;
 const raizDe=v=>v.PR[3].split(' ')[0].replace(/en$/,'');
 const irregPres=v=>v.k==='mod'||!v.PR[1].split(' ')[0].startsWith(raizDe(v))||!v.PR[2].split(' ')[0].startsWith(raizDe(v));
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-
-/* ---------- tema ---------- */
-const THEMES=['light','dark'], TLBL={light:'Tema claro',dark:'Tema oscuro'};
-let ti=0;
-function applyTheme(){
-  const t=THEMES[ti];
-  const eff = t;
-  document.documentElement.dataset.theme=eff;
-  $('#themeLbl').textContent=TLBL[t];
-}
-$('#btnTheme').onclick=()=>{ti=(ti+1)%2;applyTheme();};
-applyTheme();
 
 /* ---------- helpers ---------- */
 function tagsHTML(v){
@@ -464,7 +451,6 @@ const ejEs=w=>EJ[w.de]?EJ[w.de][1]:'';
 
 /* ===================== VOCABULARIO ===================== */
 const ART={m:'der',f:'die',n:'das',p:'die'};
-const ARTI={m:'ein',f:'eine',n:'ein',p:''};
 
 /* ---------- léxico ampliado por niveles ---------- */
 /* Vocabulario A1 */
@@ -487,12 +473,12 @@ const VOCAB=(function(){
 })();
 const NIVORD={A1:0,A2:1,B1:2,B2:3,C1:4,C2:5};
 const NIV=[
- {k:'A1',n:'Acceso',c:'#8fc4ff',d:'Comprender y emplear expresiones cotidianas y frases muy sencillas destinadas a satisfacer necesidades inmediatas. Presentarse, preguntar y dar datos personales.'},
- {k:'A2',n:'Plataforma',c:'#84dcc0',d:'Comprender frases y expresiones de uso frecuente relacionadas con áreas de experiencia inmediata. Describir el pasado, el entorno y las necesidades inmediatas.'},
- {k:'B1',n:'Umbral',c:'#f2c777',d:'Producir textos sencillos y coherentes sobre temas conocidos, narrar experiencias, justificar opiniones y desenvolverse en la mayor parte de las situaciones de viaje.'},
- {k:'B2',n:'Avanzado',c:'#f4a97f',d:'Comprender las ideas principales de textos complejos, argumentar con matiz, defender un punto de vista y relacionarse con hablantes nativos sin esfuerzo por ninguna de las partes.'},
- {k:'C1',n:'Dominio operativo',c:'#c9aefc',d:'Comprender textos extensos y exigentes, reconocer sentidos implícitos, expresarse con fluidez sin buscar la expresión y usar la lengua con flexibilidad en el ámbito académico y profesional.'},
- {k:'C2',n:'Maestría',c:'#ff9fb0',d:'Comprender sin esfuerzo prácticamente todo lo que oye o lee, reconstruir la información argumentando de manera coherente y expresarse espontáneamente con precisión y matiz estilístico.'}
+ {k:'A1',n:'Acceso',c:'#8fb0c0',d:'Comprender y emplear expresiones cotidianas y frases muy sencillas destinadas a satisfacer necesidades inmediatas. Presentarse, preguntar y dar datos personales.'},
+ {k:'A2',n:'Plataforma',c:'#9db58a',d:'Comprender frases y expresiones de uso frecuente relacionadas con áreas de experiencia inmediata. Describir el pasado, el entorno y las necesidades inmediatas.'},
+ {k:'B1',n:'Umbral',c:'#d9b25a',d:'Producir textos sencillos y coherentes sobre temas conocidos, narrar experiencias, justificar opiniones y desenvolverse en la mayor parte de las situaciones de viaje.'},
+ {k:'B2',n:'Avanzado',c:'#cf8a63',d:'Comprender las ideas principales de textos complejos, argumentar con matiz, defender un punto de vista y relacionarse con hablantes nativos sin esfuerzo por ninguna de las partes.'},
+ {k:'C1',n:'Dominio operativo',c:'#a99bb8',d:'Comprender textos extensos y exigentes, reconocer sentidos implícitos, expresarse con fluidez sin buscar la expresión y usar la lengua con flexibilidad en el ámbito académico y profesional.'},
+ {k:'C2',n:'Maestría',c:'#d79a86',d:'Comprender sin esfuerzo prácticamente todo lo que oye o lee, reconstruir la información argumentando de manera coherente y expresarse espontáneamente con precisión y matiz estilístico.'}
 ];
 const NIVI={}; NIV.forEach((n,i)=>NIVI[n.k]=i);
 /* Categorización visible: tres niveles de base y un grupo B1+ que reúne lo avanzado.
@@ -1143,13 +1129,13 @@ const PREF={
 
 /* ============ ADVERBIOS · TEKAMOLO ============ */
 const TEKA={
- te:{n:'Temporal',pr:'wann? · wie lange? · wie oft?',c:'#6fd3ac',
+ te:{n:'Temporal',pr:'wann? · wie lange? · wie oft?',c:'#93b291',
      l:[['heute','hoy'],['gestern','ayer'],['morgen','mañana'],['jetzt','ahora'],['später','más tarde'],['früh','temprano'],['spät','tarde'],['immer','siempre'],['meistens','casi siempre'],['oft','a menudo'],['manchmal','a veces'],['selten','raramente'],['nie','nunca'],['zuerst','primero'],['danach','después'],['bald','pronto'],['gerade','justo ahora'],['schon','ya'],['noch','todavía'],['wieder','otra vez'],['am Montag','el lunes'],['seit zwei Jahren','desde hace dos años'],['jeden Tag','todos los días'],['um acht Uhr','a las ocho']]},
- ka:{n:'Causal',pr:'warum? · weshalb? · wozu?',c:'#f0c46a',
+ ka:{n:'Causal',pr:'warum? · weshalb? · wozu?',c:'#d2ab55',
      l:[['deshalb','por eso'],['deswegen','por ese motivo'],['darum','por eso'],['trotzdem','a pesar de ello'],['wegen des Wetters','a causa del tiempo'],['aus Angst','por miedo'],['aus diesem Grund','por esta razón'],['dank deiner Hilfe','gracias a tu ayuda']]},
- mo:{n:'Modal',pr:'wie? · womit? · mit wem?',c:'#8fb4ff',
+ mo:{n:'Modal',pr:'wie? · womit? · mit wem?',c:'#93a9c4',
      l:[['gern','con gusto'],['schnell','rápido'],['langsam','despacio'],['gut','bien'],['schlecht','mal'],['laut','en voz alta'],['leise','en voz baja'],['allein','solo'],['zusammen','juntos'],['sehr','muy'],['ziemlich','bastante'],['mit dem Bus','en autobús'],['zu Fuß','a pie'],['mit meiner Schwester','con mi hermana'],['ohne Probleme','sin problemas']]},
- lo:{n:'Local',pr:'wo? · wohin? · woher?',c:'#c3a3f7',
+ lo:{n:'Local',pr:'wo? · wohin? · woher?',c:'#a796b5',
      l:[['hier','aquí'],['dort','allí'],['da','ahí'],['oben','arriba'],['unten','abajo'],['links','a la izquierda'],['rechts','a la derecha'],['geradeaus','todo recto'],['draußen','fuera'],['drinnen','dentro'],['überall','en todas partes'],['nach Hause','a casa (dirección)'],['zu Hause','en casa (posición)'],['im Büro','en la oficina'],['nach Berlin','a Berlín'],['aus Kolumbien','de Colombia']]}
 };
 
@@ -1235,22 +1221,9 @@ const SUB={
  allgemein:[['wortschatz','Wortschatz'],['refer','Theorie'],['satzbau','Satzbau'],['kern','Vocabulario interno']],
   practica:[['hub','Todos los modos'],['conjugar','Conjugar'],['escribir','Escribir'],['tarjetas','Tarjetas'],['genero','Género'],['puzzle','Rompecabezas']]};
 const SECS=['home','nivel','immers','examen','vocab','lista','dic','gram','refer','stories','hub','practica','puzzle','wort','satz','kern'];
-/* Árbol de la barra lateral: grupo → destinos. Un grupo con un solo destino
-   se dibuja como una fila única, sin rótulo redundante.                     */
-const NAVTREE=[
- [null,[['home','Inicio']]],
- ['Niveles',[['nivel','Itinerario'],['immers','Inmersión'],['examen','Prueba de nivel']]],
- ['Léxico',[['palabras','Palabras'],['verbos','Verbos'],['buscar','Buscar']]],
- ['Gramática',[['temas','Temas'],['refer','Referencia']]],
- [null,[['lectura','Lectura']]],
- ['Práctica',[['hub','Todos los modos'],['conjugar','Conjugación'],['escribir','Vocabulario activo'],
-   ['tarjetas','Tarjetas'],['genero','Género'],['puzzle','Rompecabezas']]]
-];
-const NAVDEST=[['nivel','Recorrido'],['palabras','Léxico'],['temas','Gramática'],
- ['lectura','Lectura'],['hub','Práctica'],['immers','Inmersión'],['examen','Prueba de nivel']];
 const NAV=[
  {t:'Inicio', go:'home', ic:'home'},
- {t:'Itinerario', ic:'steps', hijos: [{t:'Todos los cursos', go:'cursos'}].concat(NIV.map(n=>({t:n.k+' · '+n.n, go:'curso', sub:'c:'+n.k})))},
+ {t:'Itinerario', ic:'steps', hijos: [{t:'Todos los cursos', go:'cursos'}].concat(NIV.map(n=>({t:n.k+' · '+n.n, go:'curso', sub:'c:'+n.k, ic:'n'+(NIVI[n.k]+1)})))},
  {t:'Grundlagen', ic:'layers', hijos:[
    {t:'Wortschatz', go:'wortschatz'}, {t:'Theorie', go:'refer'},
    {t:'Satzbau', go:'satzbau'}, {t:'Vocabulario interno', go:'kern'}]},
@@ -1421,39 +1394,11 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.querySele
 $('#subnav').onclick=e=>{const b=e.target.closest('button[data-go]');if(b)goMode(b.dataset.go);};
 
 /* ---------- INICIO ---------- */
-const IC={
- book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
- bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>',
- play:'<circle cx="12" cy="12" r="9.5"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/>',
- chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>',
- puzzle:'<path d="M9 4h6v3a2 2 0 1 0 4 0h1v6h-3a2 2 0 1 0 0 4h3v3H9v-3a2 2 0 1 1-4 0H4V8h1a2 2 0 1 0 4 0z"/>',
- cards:'<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 3h10.5A2.5 2.5 0 0 1 21 5.5V16"/>',
- pen:'<path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/>',
- target:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
- grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
- arrows:'<path d="M7 7h10v10M17 7 7 17"/>',
- home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
- steps:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>',
- layers:'<path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
- tool:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
- head:'<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
- search:'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>',
- read:'<path d="M12 6c-2-1.5-4.4-2.1-7-1.9v13c2.6-.2 5 .4 7 1.9 2-1.5 4.4-2.1 7-1.9v-13c-2.6-.2-5 .4-7 1.9z"/><path d="M12 6v13"/>',
- sigma:'<path d="M18 5H6l6 7-6 7h12"/>',
- flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/>',
- quill:'<path d="M12.7 19a2 2 0 0 0 1.4-.6l6.2-6.2a6 6 0 0 0-8.5-8.5L5.6 9.9A2 2 0 0 0 5 11.3V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22M17.5 15H9"/>'
-};
+const IC=ICONOS;   /* js/iconos.js */
 const svg=k=>'<svg viewBox="0 0 24 24">'+IC[k]+'</svg>';
 /* icono de una hoja de la barra lateral: se deduce del destino */
-const nvi=(go,ic)=>'<svg class="li" viewBox="0 0 24 24">'+(IC[MINI[go]||ic||'grid']||IC.grid)+'</svg>';
+const nvi=(go,ic)=>'<svg class="li" viewBox="0 0 24 24">'+(IC[ic||MINI[go]]||IC.grid)+'</svg>';
 function saludo(){ return ['Willkommen','Bienvenido']; }
-const SECIDX=[
- ['Niveles',[['nivel','Itinerario','Secuencia lineal de A1 a C2'],['immers','Inmersión','Nicos Weg, DW y Nachrichtenleicht'],['examen','Prueba de nivel','Simulacro Goethe y TestDaF']]],
- ['Léxico',[['palabras','Palabras',W.length+' entradas por campo y nivel'],['verbos','Verbos','184 verbos con morfología segmentada'],['buscar','Buscar','Búsqueda interna y salida a DWDS']]],
- ['Gramática',[['temas','Temas','59 unidades con teoría y cuestionario'],['refer','Referencia','Sustantivo, verbo, prefijos y TEKAMOLO']]],
- ['Lectura',[['lectura','Geschichten','14 relatos con audio y ejercicios']]],
- ['Práctica',[['hub','Todos los modos','Índice de los seis entrenamientos'],['conjugar','Conjugación','Siete tiempos y modos'],['escribir','Vocabulario activo','Escritura letra a letra'],['tarjetas','Tarjetas','Repetición espaciada'],['genero','Género','der, die, das con la regla'],['puzzle','Rompecabezas','Orden y función sintáctica']]]
-];
 function homeNiv(){
   const bt=k=>{const n=NIV[NIVI[k]], p=nvProgreso(k);
     return '<button class="hnv" data-hn="'+k+'" style="--sc:'+n.c+'">'
@@ -1496,12 +1441,12 @@ $('#m-home').addEventListener('click',e=>{const c=e.target.closest('[data-go]');
 
 /* ---------- TODOS LOS MODOS DE PRÁCTICA ---------- */
 const MODOS=[
- ['conjugar','chat','#ff9fb0','Conjugación','Escriba la forma pedida de cualquiera de los '+'184'+' verbos en siete tiempos y modos: Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I, Konjunktiv II e Imperativo.'],
- ['escribir','pen','#8fc4ff','Vocabulario activo','Traduzca al alemán letra a letra, con artículo obligatorio en los sustantivos y teclado de Umlaut.'],
- ['tarjetas','cards','#ffa3c8','Tarjetas','Repaso con volteo y cola de repetición espaciada, en ambas direcciones.'],
- ['genero','target','#84dcc0','Género','Entrenador de der, die, das con la regla aplicable y la clase de plural en cada respuesta.'],
- ['puzzle','puzzle','#7fd8c6','Rompecabezas de oraciones','Ordene las piezas y ancle después cada una a su función sintáctica, con código de color por caso.'],
- ['temas','bulb','#f2c777','Cuestionarios de gramática','Diez preguntas por tema en las 59 unidades, con puntuación por rapidez, racha y revisión de errores.']
+ ['conjugar','chat','#d79a86','Conjugación','Escriba la forma pedida de cualquiera de los '+'184'+' verbos en siete tiempos y modos: Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I, Konjunktiv II e Imperativo.'],
+ ['escribir','pen','#8fb0c0','Vocabulario activo','Traduzca al alemán letra a letra, con artículo obligatorio en los sustantivos y teclado de Umlaut.'],
+ ['tarjetas','cards','#c99aa2','Tarjetas','Repaso con volteo y cola de repetición espaciada, en ambas direcciones.'],
+ ['genero','target','#9db58a','Género','Entrenador de der, die, das con la regla aplicable y la clase de plural en cada respuesta.'],
+ ['puzzle','puzzle','#8db5ad','Rompecabezas de oraciones','Ordene las piezas y ancle después cada una a su función sintáctica, con código de color por caso.'],
+ ['temas','bulb','#d9b25a','Cuestionarios de gramática','Diez preguntas por tema en las 59 unidades, con puntuación por rapidez, racha y revisión de errores.']
 ];
 function hubRender(){
   $('#hubOut').innerHTML='<p class="dicintro">Seis modos de entrenamiento independientes. Ninguno depende de otro: puede entrar por donde le convenga y todos registran su propio progreso.</p>'
@@ -1587,7 +1532,7 @@ let kT=null,kI=0,kPts=0,kOk=0,kStreak=0,kTime=20,kInt=null,kLock=false,kWrong=[]
 /* Las opciones se identifican por letra, no por figura geométrica: la letra es
    inequívoca al dictarla en voz alta y permite remitir a una respuesta concreta
    en la corrección. El orden cromático es azul, rojo, verde y amarillo.       */
-const LETRAS=['A','B','C','D','E','F'];
+const LETRAS='abcdef';
 function kStart(i){ histPush({go:'temas',sub:'k:'+i}); kT=i;kI=0;kPts=0;kOk=0;kStreak=0;kWrong=[];kQ(); }
 function kQ(){
   clearInterval(kInt); kLock=false; kTime=20;
@@ -1599,7 +1544,7 @@ function kQ(){
    +'<div class="kprog"><i style="width:'+(kI/t.q.length*100)+'%"></i></div>'
    +'<div class="kq"><h3>'+q[0]+'</h3></div>'
    +'<div class="kmid"><div class="ktimer" id="kTimer">20</div><div class="kcount"><b id="kPtsB">'+kPts+'</b><span>puntos</span></div></div>'
-   +'<div class="kgrid">'+[1,2,3,4].map((n,j)=>'<button class="kopt k'+(j%4)+'" data-a="'+j+'"><span class="sh">'+LETRAS[j%6]+'</span>'+q[n]+'</button>').join('')+'</div>'
+   +'<div class="kgrid">'+[1,2,3,4].map((n,j)=>'<button class="kopt" data-a="'+j+'"><span class="sh">'+LETRAS[j%6]+'</span>'+q[n]+'</button>').join('')+'</div>'
    +'<div class="kfb" id="kFb"></div></div>';
   $('#kQuit').onclick=()=>{clearInterval(kInt);gramList();};
   $('.kgrid').onclick=e=>{const b=e.target.closest('[data-a]');if(b)kAnswer(+b.dataset.a);};
@@ -1616,7 +1561,8 @@ function kAnswer(a){
   if(good){ kOk++; kStreak++; kPts+=Math.round(600+400*(kTime/20))+kStreak*20; }
   else { kStreak=0; kWrong.push({q:p[0],c:p[ok+1],e:p[6],mine:a>=0?p[a+1]:'sin responder'}); }
   $$('.kopt').forEach(b=>{const j=+b.dataset.a;
-    if(j===ok) b.classList.add('win'); else b.classList.add('dim');});
+    b.disabled=true; if(j===ok) b.classList.add('win'); else if(j===a) b.classList.add('mal');});
+  $('#kPtsB').textContent=kPts;
   const fb=$('#kFb');
   fb.className='kfb '+(good?'ok':'no')+' on';
   fb.innerHTML=(good?'<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:var(--ok);stroke-width:2.4;stroke-linecap:round"><path d="m4 12 5.5 5.5L20 7"/></svg>'
@@ -1665,9 +1611,9 @@ function prefRender(){
    +'<tr><td>Con zu</td><td>auf<b>zu</b>stehen</td><td>zu verstehen</td></tr>'
    +'<tr><td>Con modal</td><td>Ich muss <b>aufstehen</b>.</td><td>Ich muss verstehen.</td></tr></table>'
    +'<p style="font-size:.86rem">Los verbos terminados en <b>-ieren</b> tampoco se separan y nunca llevan <i>ge-</i>: <i>studiert, telefoniert, organisiert</i>.</p></div>'
-   +blk('Prefijos separables',PREF.sep, '#f4b183','Siempre tónicos. En la oración principal el prefijo se va al final; en el participio, el <i>ge-</i> se cuela entre el prefijo y la raíz.')
-   +blk('Prefijos inseparables',PREF.insep,'#c9aefc','Siempre átonos. Nunca se separan y su participio no lleva <i>ge-</i>.')
-   +blk('Prefijos de doble comportamiento',PREF.dual,'#f2c777','Separables cuando el sentido es literal y espacial; inseparables cuando es figurado. El significado cambia con el acento.');
+   +blk('Prefijos separables',PREF.sep, '#d39a6c','Siempre tónicos. En la oración principal el prefijo se va al final; en el participio, el <i>ge-</i> se cuela entre el prefijo y la raíz.')
+   +blk('Prefijos inseparables',PREF.insep,'#a99bb8','Siempre átonos. Nunca se separan y su participio no lleva <i>ge-</i>.')
+   +blk('Prefijos de doble comportamiento',PREF.dual,'#d9b25a','Separables cuando el sentido es literal y espacial; inseparables cuando es figurado. El significado cambia con el acento.');
 }
 
 /* ---------- TEKAMOLO ---------- */
@@ -2146,9 +2092,7 @@ $('#dicOut').addEventListener('click',e=>{
 const SPK={v:null,rate:.95,vol:1,volPrev:.85,pausa:false,ready:('speechSynthesis' in window)};
 function pickVoice(){
   if(!SPK.ready) return;
-  const vs=speechSynthesis.getVoices()||[];
-  SPK.v=vs.find(v=>/^de[-_]/i.test(v.lang)&&/google|natural|premium/i.test(v.name))
-      ||vs.find(v=>/^de[-_]/i.test(v.lang))||null;
+  SPK.v=VOZ.mejor('de');   /* la más natural disponible (js/voz.js) */
 }
 if(SPK.ready){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
 /* Chrome interrumpe cualquier enunciado que pase de unos quince segundos y
@@ -2206,7 +2150,7 @@ function say(t,rate,cb,onWord){
   };
   est.next=siguiente;
   /* algunos navegadores tardan en poblar las voces: se reintenta una vez */
-  if(!SPK.v){ pickVoice(); }
+  pickVoice();
   siguiente();
   return est;
 }
@@ -2694,7 +2638,7 @@ function stPruebaQ(){
    +'<button class="btn" id="evQuit">Salir</button></div>'
    +'<div class="kprog"><i style="width:'+(E.i/E.pool.length*100)+'%"></i></div>'
    +'<div class="kq"><h3>'+q.t+'</h3></div>'
-   +'<div class="kgrid">'+q.o.map((o,j)=>'<button class="kopt k'+(j%4)+'" data-a="'+j+'"><span class="sh">'+LETRAS[j%6]+'</span>'+o+'</button>').join('')+'</div>'
+   +'<div class="kgrid">'+q.o.map((o,j)=>'<button class="kopt" data-a="'+j+'"><span class="sh">'+LETRAS[j%6]+'</span>'+o+'</button>').join('')+'</div>'
    +'<div class="kfb" id="evFb"></div></div>';
   $('#evQuit').onclick=()=>stOpen(ST.indexOf(E.s));
   $('.kgrid').onclick=e=>{
@@ -2702,7 +2646,7 @@ function stPruebaQ(){
     const a=+b.dataset.a, bien=a===q.c;
     if(bien){E.ok++;sfx.ok();} else sfx.no();
     E.res.push({t:q.t,mine:q.o[a],c:q.o[q.c],ok:bien,e:q.e});
-    $$('.kopt').forEach(x=>{const j=+x.dataset.a; if(j===q.c)x.classList.add('win'); else x.classList.add('dim');});
+    $$('.kopt').forEach(x=>{const j=+x.dataset.a; x.disabled=true; if(j===q.c)x.classList.add('win'); else if(j===a)x.classList.add('mal');});
     const fb=$('#evFb'); fb.className='kfb '+(bien?'ok':'no')+' on';
     fb.innerHTML='<div><b>'+(bien?'Correcto':'La respuesta correcta es «'+q.o[q.c]+'»')+'</b>'+q.e
       +'<div style="margin-top:12px"><button class="btn pri" id="evNext">'+(E.i+1<E.pool.length?'Siguiente':'Ver resultado')+'</button></div></div>';
@@ -2727,9 +2671,14 @@ function stPruebaFin(){
 }
 /* --- PDF --- */
 function imprimir(html){
-  $('#printArea').innerHTML=html;
+  let pa=$('#printArea');
+  if(!pa){ pa=document.createElement('div'); pa.id='printArea'; document.body.appendChild(pa); }
+  pa.innerHTML=html;
   document.body.classList.add('printing');
-  setTimeout(()=>{ window.print(); setTimeout(()=>document.body.classList.remove('printing'),300); },60);
+  const fin=()=>{ document.body.classList.remove('printing'); window.removeEventListener('afterprint',fin); };
+  window.addEventListener('afterprint',fin);
+  /* se espera a las tipografías: si no, la primera impresión sale con la de reserva */
+  (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>setTimeout(()=>window.print(),60));
 }
 const pHead=(t,st2)=>'<div class="phead"><div class="pbrand">Deutsch im Allgemeinen Atelier</div><h1>'+t+'</h1><p>'+st2+'</p></div>';
 function stPDF(s){
@@ -3420,15 +3369,6 @@ function ambAplica(l){
   if(AMB.niv) l=l.filter(w=>w.lvl===AMB.niv);
   return l;
 }
-function ambBanner(volver){
-  if(ambVacio()) return '';
-  const cl=AMB.cls?(CLS[AMB.cls]||AMB.cls):'todo el léxico';
-  return '<div class="ambbar"><span>Ámbito restringido a <b>'+cl+'</b>'+(AMB.niv?' de nivel <b>'+AMB.niv+'</b>':'')+
-    ' · '+ambAplica(W).length+' entradas</span><button class="btn" id="ambOff">Quitar el filtro</button></div>';
-}
-function ambWire(recarga){
-  const b=$('#ambOff'); if(b) b.onclick=()=>{AMB.cls='';AMB.niv='';sfx.tap();recarga();};
-}
 
 /* ---------- 1 · Allgemeiner Wortschatz: por categoría gramatical ---------- */
 const CLASES=[['s','Sustantivos','Nomen'],['v','Verbos','Verben'],['a','Adjetivos','Adjektive'],
@@ -3713,7 +3653,7 @@ const RECT={home:['Inicio','Portada'],nivel:['Itinerario','Recorrido del nivel']
  conjugar:['Conjugación','Siete tiempos'],escribir:['Vocabulario activo','Escritura'],
  tarjetas:['Tarjetas','Repetición espaciada'],genero:['Género','der, die, das'],
  puzzle:['Rompecabezas','Función sintáctica']};
-function recPush(est){
+function recPush(est){ if(est.go==='portada'||(('cuentos'===est.go||'juegos'===est.go)&&!est.sub)) return;
   if(est.go==='home'||(est.lang&&est.lang!=='de')) return;
   const meta=RECT[est.go]||[est.go,''];
   const id=(est.niv||'')+':'+est.go;
@@ -3732,30 +3672,24 @@ function topWire(){
 }
 
 /* --- portada al modo lista de reproducción --- */
-const MINI={home:'home',nivel:'steps',palabras:'book',verbos:'chat',buscar:'search',temas:'bulb',refer:'quill',
- lectura:'read',hub:'play',immers:'head',examen:'target',wortschatz:'sigma',satzbau:'puzzle',
- kern:'pen',conjugar:'chat',escribir:'pen',tarjetas:'cards',genero:'target',puzzle:'puzzle'};
-const COLOR={nivel:'#8fc4ff',palabras:'#84dcc0',verbos:'#ff9fb0',buscar:'#f4b183',temas:'#f2c777',
- refer:'#c9aefc',lectura:'#f5a9a9',hub:'#c9aefc',immers:'#ffb3a7',examen:'#f4a97f',
- wortschatz:'#84dcc0',satzbau:'#7fd8c6',kern:'#9db4f5',conjugar:'#ff9fb0',escribir:'#8fc4ff',
- tarjetas:'#ffa3c8',genero:'#84dcc0',puzzle:'#7fd8c6'};
+const MINI={home:'home',nivel:'steps',palabras:'book',verbos:'chat',buscar:'xdict',temas:'bulb',refer:'quill',
+ lectura:'read',hub:'play',immers:'head',examen:'xaward',wortschatz:'sigma',satzbau:'puzzle',
+ kern:'kern',xhome:'home',xtemas:'bulb',xrec:'xglobe',xvid:'head',xexam:'xaward',xdic:'xdict',conjugar:'chat',escribir:'pen',tarjetas:'cards',genero:'target',puzzle:'puzzle'};
+const COLOR={nivel:'#8fb0c0',palabras:'#9db58a',verbos:'#d79a86',buscar:'#d39a6c',temas:'#d9b25a',
+ refer:'#a99bb8',lectura:'#d09a90',hub:'#a99bb8',immers:'#d9a08e',examen:'#cf8a63',
+ wortschatz:'#9db58a',satzbau:'#8db5ad',kern:'#9aa8c4',conjugar:'#d79a86',escribir:'#8fb0c0',
+ tarjetas:'#c99aa2',genero:'#9db58a',puzzle:'#8db5ad'};
 function fila(t,d,go,niv,col){
   return '<button class="row2" data-hgo="'+go+'"'+(niv?' data-hniv="'+niv+'"':'')+' style="--pc:'+(col||COLOR[go]||'var(--brand)')+'">'
-   +'<span class="rmini">'+svg(MINI[go]||'grid')+(niv?'<i>'+niv+'</i>':'')+'</span>'
+   +'<span class="rmini">'+svg(niv&&NIVI[niv]>=0&&/^(nivel|curso)$/.test(go)?'n'+(NIVI[niv]+1):MINI[go]||'grid')+(niv?'<i>'+niv+'</i>':'')+'</span>'
    +'<span class="rtxt"><b>'+t+'</b><span>'+d+'</span></span></button>';
 }
 function homeFilas(){
-  const k=nvCur||'A1', n=NIV[NIVI[k]], p=nvProgreso(k);
-  const sig=(CURR[k].gram.find(id=>!nvHecho('gram',id))||'');
-  const sigT=sig?(GRAM.find(t=>t.id===sig)||{}).t:'';
   let h='';
   if(REC.length){
     h+='<div class="rowttl"><h3>Recientes</h3><span>'+REC.length+'</span></div>'
      +'<div class="rowgrid">'+REC.map(r=>fila(r.t+(r.niv?' · '+r.niv:''),r.d,r.go,r.niv)).join('')+'</div>';
   }
-  h+='<div class="rowttl"><h3>Continuar</h3></div>'
-   +'<div class="rowgrid">'+fila('Itinerario '+k+' · '+n.n,
-      p.hechos+' de '+p.total+' unidades'+(sigT?' · siguiente: '+sigT:''),'nivel',k,n.c)+'</div>';
   h+='<div class="rowttl"><h3>Niveles</h3></div>'
    +'<div class="rowgrid">'+NIVBASE.map(x=>{const nn=NIV[NIVI[x]],pp=nvProgreso(x);
       return fila(x+' · '+nn.n,pp.pct+' % · '+CURR[x].gram.length+' unidades','curso',x,nn.c);}).join('')

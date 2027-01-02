@@ -1,10 +1,9 @@
 /* =====================================================================
    IDIOMA DE LA INTERFAZ · español, Deutsch, English, Français
    Traduce la «cáscara» de la aplicación: menú lateral, cabecera, títulos,
-   botones, pie, panel de lectura y bombillo. Las explicaciones y los
+   botones, pie y bombillo. Las explicaciones y los
    ejercicios conservan su metalengua (español para hispanohablantes).
-   El selector está en el panel «Aa» junto con la lengua de estudio y el
-   enfoque (Práctica / Lingüística).
+   El selector está en «Ajustes» (modules/ajustes.js).
    ===================================================================== */
 (function(){
 const KEY='da-ui';
@@ -30,16 +29,16 @@ const T={
 'Árbol sintáctico':['Syntaxbaum','Syntax tree','Arbre syntaxique'],'Inventario fonológico (AFI)':['Lautinventar (IPA)','Sound inventory (IPA)','Inventaire phonologique (API)'],'Segmentador morfológico':['Morphologische Segmentierung','Morphological segmenter','Segmenteur morphologique'],
 'Concordancias (KWIC)':['Konkordanz (KWIC)','Concordance (KWIC)','Concordancier (KWIC)'],'Léxico comparado':['Wortschatzvergleich','Comparative word list','Lexique comparé'],
 'Aviso legal':['Impressum','Legal notice','Mentions légales'],'Derechos de autor':['Urheberrecht','Copyright','Droits d\'auteur'],'Privacidad y cookies':['Datenschutz und Cookies','Privacy and cookies','Confidentialité et cookies'],
-'Preferencias de cookies':['Cookie-Einstellungen','Cookie settings','Préférences de cookies'],'Al azar':['Zufall','Random','Au hasard'],'Unidad':['Einheit','Unit','Unité'],
+'Preferencias de cookies':['Cookie-Einstellungen','Cookie settings','Préférences de cookies'],'Ajustes':['Einstellungen','Settings','Réglages'],'Al azar':['Zufall','Random','Au hasard'],'Unidad':['Einheit','Unit','Unité'],
 'Biblioteca abierta':['Offene Bibliothek','Open library','Bibliothèque ouverte'],'Ámbito lingüístico':['Linguistischer Bereich','Linguistic field','Domaine linguistique'],'Herramientas lingüísticas':['Linguistische Werkzeuge','Linguistic tools','Outils linguistiques'],
-'Fondo':['Hintergrund','Background','Fond'],'Tipo de letra':['Schriftart','Typeface','Police'],'Tamaño':['Größe','Size','Taille'],'Interlineado':['Zeilenabstand','Line spacing','Interligne'],'Márgenes':['Ränder','Margins','Marges'],
-'Alineación':['Ausrichtung','Alignment','Alignement'],'Por defecto':['Standard','Default','Par défaut'],'Se aplica a todas las páginas':['Gilt für alle Seiten','Applies to all pages','S\'applique à toutes les pages'],
-'Idioma de la interfaz':['Sprache der Oberfläche','Interface language','Langue de l\'interface'],'Lengua de estudio':['Lernsprache','Language studied','Langue étudiée'],'Enfoque':['Ausrichtung','Focus','Approche'],
+
+
+'Lengua de estudio':['Lernsprache','Language studied','Langue étudiée'],'Enfoque':['Ausrichtung','Focus','Approche'],
 '¿Qué quieres mejorar?':['Was möchtest du verbessern?','What would you like to improve?','Que veux-tu améliorer ?'],'Recursos oficiales y gratuitos':['Offizielle und kostenlose Quellen','Official free resources','Ressources officielles et gratuites'],
 'Exámenes y niveles':['Prüfungen und Niveaus','Exams and levels','Examens et niveaux'],'Niveles':['Niveaus','Levels','Niveaux'],'Recientes':['Zuletzt besucht','Recent','Récents'],'Continuar':['Weiter','Continue','Continuer'],
-'Blanco':['Weiß','White','Blanc'],'Crema':['Creme','Cream','Crème'],'Sepia':['Sepia','Sepia','Sépia'],'Verde':['Grün','Green','Vert'],'Negro':['Schwarz','Black','Noir'],
-'Compacto':['Kompakt','Compact','Compact'],'Normal':['Normal','Normal','Normal'],'Amplio':['Weit','Wide','Large'],'Estrechos':['Schmal','Narrow','Étroites'],'Normales':['Normal','Normal','Normales'],'Amplios':['Breit','Wide','Larges'],
-'Izquierda':['Links','Left','Gauche'],'Justificada':['Blocksatz','Justified','Justifié'],'Herramientas de análisis':['Analysewerkzeuge','Analysis tools','Outils d\'analyse'],
+'Sepia':['Sepia','Sepia','Sépia'],
+'Normal':['Normal','Normal','Normal'],
+'Herramientas de análisis':['Analysewerkzeuge','Analysis tools','Outils d\'analyse'],
 'A1 · Acceso':['A1 · Einstieg','A1 · Breakthrough','A1 · Découverte'],'A2 · Plataforma':['A2 · Grundlagen','A2 · Waystage','A2 · Survie'],'B1 · Umbral':['B1 · Schwelle','B1 · Threshold','B1 · Seuil'],
 'B2 · Avanzado':['B2 · Fortgeschritten','B2 · Vantage','B2 · Avancé'],'C1 · Dominio operativo':['C1 · Fachkundig','C1 · Effective proficiency','C1 · Autonome'],'C2 · Maestría':['C2 · Meisterschaft','C2 · Mastery','C2 · Maîtrise'],
 'Gramática por niveles':['Grammatik nach Niveau','Grammar by level','Grammaire par niveau'],'Datos':['Daten','Data','Données'],'Ejercicio':['Übung','Exercise','Exercice'],'Lecturas de acceso abierto':['Open-Access-Lektüre','Open-access readings','Lectures en accès libre'],
@@ -65,7 +64,7 @@ function tr(root){
     if(k!==nuevo) n.nodeValue=n.nodeValue.replace(k,nuevo);
   });
 }
-const SEL=['.side','.topbar','.lg-foot','.rf-foot','#rdPanel','.bulb-pan','.modo-pan','.lengua-pan'];
+const SEL=['.side','.topbar','.lg-foot','.rf-foot','.bulb-pan','.modo-pan','.lengua-pan'];
 const CONT=['.cu-sec h2','.cu-crumb','.oe-h','.rowttl h3','.xl-k','.lc-glos h4','.stacts .btn','.cj-dl .btn','.tr-src .btn','#lcQ .btn','#xQuiz .btn'];
 let pend=false;
 let usado=UI!=='es';
@@ -75,22 +74,7 @@ function pide(){ if(pend||(UI==='es'&&!usado)) return; pend=true; requestAnimati
 const mo=new MutationObserver(pide);
 setTimeout(()=>{ SEL.forEach(s=>document.querySelectorAll(s).forEach(el=>mo.observe(el,{childList:true,subtree:true}))); const c=document.querySelector('.content'); if(c) mo.observe(c,{childList:true}); pide(); },0);
 const _gm=goMode; goMode=function(p){ _gm(p); pide(); };
-function setUI(l){ UI=l; if(l!=='es') usado=true; try{ localStorage.setItem(KEY,l); }catch(e){} document.documentElement.lang=l; todo(); if(window.rdRepaint) rdRepaint(); }
+function setUI(l){ UI=l; if(l!=='es') usado=true; try{ localStorage.setItem(KEY,l); }catch(e){} document.documentElement.lang=l; todo(); }
 document.documentElement.lang=UI;
-/* filas extra del panel «Aa» */
-window.rdExtra=function(pan){
-  if(!pan) return;
-  const seg=(k,cur,ops)=>'<div class="rd-seg">'+ops.map(([v,l])=>'<button data-x'+k+'="'+v+'"'+(cur===v?' class="on"':'')+'>'+l+'</button>').join('')+'</div>';
-  const lg=window.IDIOMAS?IDIOMAS.get():'de', md=window.IDIOMAS?IDIOMAS.modo():'prac';
-  const box=document.createElement('div'); box.className='rd-ext';
-  box.innerHTML='<div class="rd-row"><span>Idioma de la interfaz</span>'+seg('ui',UI,[['es','Español'],['de','Deutsch'],['en','English'],['fr','Français']])+'</div>'
-;
-  const f=pan.querySelector('.rd-foot'); if(f) pan.insertBefore(box,f); else pan.appendChild(box);
-  box.querySelectorAll('[data-xui]').forEach(b=>b.onclick=()=>{ setUI(b.dataset.xui); });
-  box.querySelectorAll('[data-xlg]').forEach(b=>b.onclick=()=>{ if(window.IDIOMAS){ IDIOMAS.set(b.dataset.xlg); if(window.rdRepaint) rdRepaint(); } });
-  box.querySelectorAll('[data-xmd]').forEach(b=>b.onclick=()=>{ if(window.IDIOMAS){ IDIOMAS.setModo(b.dataset.xmd); if(window.rdRepaint) rdRepaint(); } });
-  tr(pan);
-};
-if(window.rdRepaint) rdRepaint();
 window.INTERFAZ={set:setUI,get:()=>UI,t:k=>UI==='es'?k:((T[k]||[])[IX[UI]]||k)};
 })();

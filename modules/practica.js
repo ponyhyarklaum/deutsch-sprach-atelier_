@@ -20,13 +20,8 @@ const K=k=>KI[k][L()];
 const PS={pais:null,lect:null,trad:null,q:null,ans:{},sab:0};
 Object.assign(PAGES,{plect:['Lectura crítica','pr','prac'],ptrad:['Traducción sistemática','pr','prac'],pcult:['¿Sabías que…?','pr','prac'],pcura:['Libros y consejos','pr','prac'],pprog:['Mi progreso','pr','prac']});
 SECS.push('prac');
-Object.assign(IC,{plect:'<path d="M3 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/><path d="M6 9h3M6 12h3M15 9h3"/>',
- ptrad:'<path d="M4 5h8M8 3v2M5 13c2-2 4-5 5-8M6 9c1 2 3 3.5 6 4.5"/><path d="m13 21 4-9 4 9M14.5 18h5"/>',
- pcult:'<circle cx="12" cy="12" r="9.5"/><path d="M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19M3 9h18M3 15h18"/>',
- pcura:'<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="m15.5 5 3.8-1 3 15.5-3.8 1z"/>',
- pprog:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'});
 Object.assign(MINI,{plect:'plect',ptrad:'ptrad',pcult:'pcult',pcura:'pcura',pprog:'pprog'});
-Object.assign(COLOR,{plect:'#f5a9a9',ptrad:'#8fc4ff',pcult:'#84dcc0',pcura:'#c9aefc',pprog:'#f2c777'});
+Object.assign(COLOR,{plect:'#d09a90',ptrad:'#8fb0c0',pcult:'#9db58a',pcura:'#a99bb8',pprog:'#d9b25a'});
 Object.assign(RECT,{plect:['Lectura crítica','Textos de dominio público'],ptrad:['Traducción','Noticias y novelas'],pcult:['¿Sabías que…?','Cultura e historia'],pcura:['Libros y consejos','Curaduría'],pprog:['Mi progreso','Avance guardado']});
 window.PRNAV=function(l){
   const H=[{t:'Lectura crítica',go:'plect'},{t:'Traducción sistemática',go:'ptrad'},{t:'¿Sabías que…?',go:'pcult'},{t:'Libros y consejos',go:'pcura'},{t:'Mi progreso',go:'pprog'}];
@@ -42,7 +37,7 @@ function hero(kick,h1,date,p){
   return '<div class="oe-hero xl-hero"><div class="oe-top"><span class="xl-badge">'+L().toUpperCase()+'</span><span class="oe-kick">'+kick+'</span></div><h1>'+h1+'</h1>'
    +(date?'<p class="oe-dateline">'+date+'</p>':'')+(p?'<p>'+p+'</p>':'')+'</div>';
 }
-function hablar(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,' ')); u.lang=VOZ[L()]; u.rate=.92; speechSynthesis.speak(u); }catch(e){} }
+function hablar(t){ VOZ.di(t.replace(/<[^>]+>/g,' '),L(),{vel:.92}); }
 
 /* ---------------- Lectura crítica ---------------- */
 function lista(){ return (LECT[L()]||[]); }
@@ -112,7 +107,7 @@ function vCult(){
   const S=C.sabias, i=PS.sab%S.length;
   return hero(NOMBRE[L()]+' · '+K('cult'),'¿Sabías que…?','Países, variedades, historia y noticieros','La lengua no es solo gramática: se habla en países distintos, con acentos, palabras y culturas propias. Escuche los noticieros de cada variedad y compare.')
    +'<div class="sb-box"><span class="xl-k">¿Sabías que…?</span><p id="sbTxt">'+esc(S[i])+'</p><div class="sb-nav"><button class="btn" id="sbPrev">‹</button><span>'+(i+1)+' / '+S.length+'</span><button class="btn" id="sbNext">›</button></div></div>'
-   +'<div class="oe-h">Dónde se habla <small>pulse un país para ver su vocabulario y sus rasgos</small></div><div class="oe-chips pa-chips" role="tablist">'+C.paises.map(([p,n])=>'<button role="tab" class="oe-chip pa-chip'+(PS.pais===p?' on':'')+'" data-pa="'+esc(p)+'" aria-selected="'+(PS.pais===p)+'"><b>'+esc(p)+'</b><span>'+esc(n)+'</span></button>').join('')+'</div>'
+   +'<div class="oe-h">Dónde se habla <small>pulse un país para ver su vocabulario y sus rasgos</small></div><div class="oe-chips pa-chips" role="group">'+C.paises.map(([p,n])=>'<button role="tab" class="oe-chip pa-chip'+(PS.pais===p?' on':'')+'" data-pa="'+esc(p)+'" aria-selected="'+(PS.pais===p)+'"><b>'+esc(p)+'</b><span>'+esc(n)+'</span></button>').join('')+'</div>'
    +'<div id="paBox">'+paisBox(C)+'</div>'
    +'<div class="oe-h">Una misma lengua, palabras distintas</div><div class="oe-tw"><table class="oe-table"><tr>'+C.voc.cab.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+C.voc.filas.map(f=>'<tr>'+f.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table></div>'
    +'<div class="oe-h">Noticieros por variedad <small>canales oficiales de servicio público o internacionales</small></div><div class="oe-grid">'+C.news.map(([n,v,u])=>'<a class="oe-card oe-link" href="'+u+'" target="_blank" rel="noopener"><div><h3>'+esc(n)+'</h3><p>'+esc(v)+'</p><small>'+u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]+'</small></div></a>').join('')+'</div>'
@@ -162,7 +157,7 @@ function render(p){
   el.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{ try{sfx.nav();}catch(e){} xGo('ptrad','t:'+b.dataset.tr); });
   el.querySelectorAll('[data-pgo]').forEach(b=>b.onclick=()=>{ goDestino(b.dataset.pgo); });
   if(p==='plect'){ const r=lista().find(x=>x.id===PS.lect); if(r){ lcQuiz(r);
-    el.querySelector('#lcOir').onclick=()=>hablar(r.txt.join(' ')); el.querySelector('#lcPara').onclick=()=>{ try{speechSynthesis.cancel();}catch(e){} };
+    el.querySelector('#lcOir').onclick=()=>hablar(r.txt.join(' ')); el.querySelector('#lcPara').onclick=()=>VOZ.para();
     el.querySelectorAll('[data-cr]').forEach(t=>t.oninput=()=>{ PS.ans[r.id+t.dataset.cr]=t.value; }); } }
   if(p==='ptrad'){ const t=(TRAD[L()]||[]).find(x=>x.id===PS.trad); if(t){ el.querySelector('#trOk').onclick=()=>trCheck(t); el.querySelector('#trOir').onclick=()=>hablar(t.src); } }
   if(p==='pcult'){ const C=CULT[L()];

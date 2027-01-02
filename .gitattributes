@@ -2,3 +2,6 @@
 *.woff2 binary
 *.png binary
 *.zip binary
+*.mp3 binary
+*.webp binary
+*.pdf binary

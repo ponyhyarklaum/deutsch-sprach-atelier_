@@ -15,13 +15,12 @@ const VOZ={de:'de-DE',en:'en-GB',fr:'fr-FR',es:'es-ES'};
 const LS={mod:null,area:'fonetica',tool:'arbol',arbol:'',seg:'',kw:'',q:{}};
 Object.assign(PAGES,{lnhome:['Lingüística','ln','ling'],lnarea:['Ámbito lingüístico','ln','ling'],lntool:['Herramientas lingüísticas','ln','ling'],lnbib:['Biblioteca abierta','ln','ling']});
 SECS.push('ling');
-Object.assign(IC,{lnling:'<path d="M4 19V5M4 12h7M11 5v14M15 9a3 3 0 1 1 0 6M15 9h5M20 9v10"/>',lntool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',lnbib:'<path d="M4 4h5v16H4zM10 4h5v16h-5zM16 5l4-1 2 15-4 1z"/>'});
 Object.assign(MINI,{lnhome:'lnling',lnarea:'lnling',lntool:'lntool',lnbib:'lnbib'});
 const TOOLS=[['arbol','Árbol sintáctico','Dibuje la estructura de constituyentes a partir de corchetes etiquetados.'],['afi','Inventario fonológico (AFI)','Sonidos de la lengua con ejemplos que se pueden escuchar.'],['seg','Segmentador morfológico','Separa prefijos, raíz y sufijos frecuentes de una palabra.'],['kwic','Concordancias (KWIC)','Busca una forma en los textos de la app y la muestra en contexto.'],['swadesh','Léxico comparado','Lista básica en cuatro lenguas con notas etimológicas.']];
 window.LNNAV=function(l){
   return [{t:'Inicio lingüístico',go:'lnhome',ic:'home'},
-   {t:'Plan de estudios',ic:'lnling',hijos:LING.areas.map(([k,t])=>({t,go:'lnarea',sub:'a:'+k}))},
-   {t:'Herramientas',ic:'lntool',hijos:TOOLS.map(([k,t])=>({t,go:'lntool',sub:'t:'+k}))},
+   {t:'Plan de estudios',ic:'lnling',hijos:LING.areas.map(([k,t])=>({t,go:'lnarea',sub:'a:'+k,ic:k}))},
+   {t:'Herramientas',ic:'lntool',hijos:TOOLS.map(([k,t])=>({t,go:'lntool',sub:'t:'+k,ic:k}))},
    {t:'Biblioteca',ic:'lnbib',hijos:[{t:'Acceso abierto',go:'lnbib'},{t:'Gramática contrastiva',go:'contr'},{t:'Conjugador',go:'conj'}]}];
 };
 SUBSET.lnarea=s=>{ const p=s.slice(2).split(':'); LS.area=p[0]; LS.mod=p[1]!=null?+p[1]:null; }; SUBSET.lntool=s=>{ LS.tool=s.slice(2); };
@@ -30,7 +29,7 @@ function hero(kick,h1,date,p){
   return '<div class="oe-hero xl-hero ln-hero"><div class="oe-top"><span class="xl-badge">'+L().toUpperCase()+'</span><span class="oe-kick">'+kick+'</span></div><h1>'+h1+'</h1>'
    +(date?'<p class="oe-dateline">'+date+'</p>':'')+(p?'<p>'+p+'</p>':'')+'</div>';
 }
-function hablar(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang=VOZ[L()]; u.rate=.85; speechSynthesis.speak(u); }catch(e){} }
+function hablar(t){ VOZ.di(t,L(),{vel:.85}); }
 
 /* ---------------- portada ---------------- */
 const NOMES={de:'alemán',en:'inglés',fr:'francés',es:'español'};
@@ -48,7 +47,7 @@ function vHome(){
    +'<section class="cu-sec"><h2>Repaso lingüístico</h2><div class="ln-rep">'+LREPASO.map(([k,t,d],i)=>'<div><span>'+(i+1)+' · '+k+'</span><b>'+t+'</b><p>'+d+'</p></div>').join('')+'</div>'
    +'<p class="oe-note">El orden de los cursos sigue ese recorrido: del sonido a la sociedad. Cada curso puede estudiarse por separado si se cumplen sus requisitos.</p></section>'
    +'<section class="cu-sec"><h2>Plan de estudios</h2><div class="cu-cat">'+LING.areas.map(([k,t,d],i)=>{ const a=avArea(l,k);
-     return '<button class="cu-card ln-cc" data-ar="'+k+'" style="--sc:hsl('+(i*40)+' 55% 72%)"><div class="cu-band"><span class="cu-k">'+(i+1)+'</span>'+(a.pct===100?'<span class="cu-done">Completado</span>':'')+'</div>'
+     return '<button class="cu-card ln-cc" data-ar="'+k+'"><div class="cu-band" style="'+RECORTES.tapa(k)+'"><span class="cu-k">'+(i+1)+'</span>'+(a.pct===100?'<span class="cu-done">Completado</span>':'')+'</div>'
       +'<div class="cu-body"><b>'+t+'</b><p>'+d+'</p><ul class="cu-meta"><li>'+svgI(I_RELOJ)+hTot(k)+' h · 3 módulos</li><li>'+svgI(I_LIB)+esc(LCUR[k].m.map(m=>m.t).join(' · '))+'</li></ul>'
       +'<div class="cu-prog"><i style="width:'+a.pct+'%"></i></div><span class="cu-pct">'+a.pct+' % completado</span></div></button>'; }).join('')+'</div></section>'
    +'<section class="cu-sec"><h2>Herramientas</h2><div class="ln-grid tools">'+TOOLS.map(([k,t,d])=>'<button class="ln-card" data-tl="'+k+'"><b>'+t+'</b><span>'+d+'</span></button>').join('')+'</div></section>'
@@ -60,7 +59,7 @@ function vArea(){
   const l=L(), k=LS.area, A=AREA(k)||LING.areas[0], C=LCUR[k], d=LING[l][k], ix=LING.areas.indexOf(A), av=avArea(l,k);
   if(LS.mod!=null) return vModulo();
   const mod=(m,i)=>'<button class="cu-it'+(modOK(l,k,i)?' ok':'')+'" data-md="'+i+'"><span class="cu-dot">'+(modOK(l,k,i)?svgI(I_OK):(i+1))+'</span><span><b>Módulo '+['I','II','III'][i]+' · '+esc(m.t)+'</b><br><small class="ln-ob">'+esc(m.o.join(' · '))+'</small></span><small>'+C.h[i]+' h</small></button>';
-  const side='<aside class="cu-side"><div class="cu-sc"><div class="cu-badge ln-badge"><span>'+(ix+1)+'</span><em>'+esc(A[1])+'</em></div>'
+  const side='<aside class="cu-side"><div class="cu-sc"><div class="cu-badge" style="'+RECORTES.tapa(k)+'"><span>'+(ix+1)+'</span><em>'+esc(A[1])+'</em></div>'
    +'<div class="cu-ring" style="--p:'+av.pct+'"><b>'+av.pct+' %</b><span>completado</span></div>'
    +'<button class="btn pri cu-cta" data-md="'+Math.min(av.d,2)+'">'+(av.d?'Continuar':'Empezar el curso')+'</button>'
    +'<ul class="cu-facts"><li>'+svgI(I_RELOJ)+'<div><b>'+hTot(k)+' h</b><span>de estudio (3 módulos)</span></div></li><li>'+svgI(I_LIB)+'<div><b>3 lecciones</b><span>con aplicación y comparación</span></div></li></ul></div>'

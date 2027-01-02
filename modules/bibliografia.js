@@ -95,15 +95,8 @@ const CAPN={GA:['Grammatik aktiv A1–B1','Kap.'],GB:['Grammatik aktiv B1+','Kap
 /* diccionario temático de grammis según el ámbito de la unidad */
 const TEMA={'Preposiciones':2,'Preposición':2,'Verbo':3,'Casos':3,'Pasado':3,'Futuro':3,'Sintaxis':4};
 
-const I={
- book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
- web:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/>',
- shelf:'<rect x="4" y="3" width="4" height="18" rx="1"/><rect x="10" y="3" width="4" height="18" rx="1"/><path d="m16.5 4 3.8 16.5"/>',
- ext:'<path d="M7 17 17 7M8 7h9v9"/>'
-};
-const ic=k=>'<svg viewBox="0 0 24 24">'+I[k]+'</svg>';
+const ic=k=>'<svg viewBox="0 0 24 24">'+IC[k]+'</svg>';
 const lv=a=>a.length>1?a[0]+'–'+a[a.length-1]:a[0];
-IC.shelf=I.shelf;
 
 function bookCard(b){
   const [k,aut,tit,ed,nv,idi,tipo,nota]=b;
@@ -111,7 +104,7 @@ function bookCard(b){
    +'<h3><i>'+tit+'</i></h3><p class="bk-aut">'+aut+' · '+ed+'</p><p>'+nota+'</p></div>';
 }
 function webCard(w){
-  return '<a class="oe-card oe-link" href="'+w[2]+'" target="_blank" rel="noopener"><div class="oe-ic">'+ic('web')+'</div><div><h3>'+w[0]+'</h3><p>'+w[3]+'</p><small>'+w[1]+'</small></div><svg class="ext" viewBox="0 0 24 24">'+I.ext+'</svg></a>';
+  return '<a class="oe-card oe-link" href="'+w[2]+'" target="_blank" rel="noopener"><div class="oe-ic">'+ic('web')+'</div><div><h3>'+w[0]+'</h3><p>'+w[3]+'</p><small>'+w[1]+'</small></div><svg class="ext" viewBox="0 0 24 24">'+IC.ext+'</svg></a>';
 }
 let fNiv='';
 function render(){
@@ -151,6 +144,8 @@ gramTheory=function(i){
   sq.insertAdjacentHTML('beforebegin',profundizar(GRAM[i]));
   const b=document.querySelector('#gramOut .bk-all'); if(b) b.onclick=()=>{navSel='biblio';goDestino('biblio');sideNav();};
 };
+/* capítulos equivalentes de una unidad: Grammatik aktiv primero; si no la cubre, la siguiente gramática del contraste */
+window.CAPITULOS={de(id){ const c=CAP[id]||{}, k=['GA','GB'].filter(x=>c[x]); return (k.length?k:['MS','OS','ÜG','RU'].filter(x=>c[x]).slice(0,2)).map(x=>[CAPN[x][0],(CAPN[x][1]?CAPN[x][1]+' ':'')+c[x]]); }};
 /* --- registro en la navegación --- */
 PAGES.biblio=['Grammatikbücher','allgemein','bib']; MINI.biblio='shelf'; COLOR.biblio='#8a6fd0';
 RECT.biblio=['Grammatikbücher','Gramáticas recomendadas'];

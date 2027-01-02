@@ -8,6 +8,7 @@
   de nada; el build lo verificó evaluando cada bloque por separado.
 
 ## Capas
+0. `css/temas.css` — la paleta. Cada tema define `--pa`, `--ho`, `--ti`, `--az`…; los nombres antiguos (`--bg`, `--ink`, `--brand`…) son alias.
 1. `css/base.css` — componentes y vistas originales.
 2. `css/theme.css` — redefine tokens (`--bg`, `--card`, `--ink`, `--news`, `--fraktur`…) y superficies.
    Para cambiar la identidad visual, editar solo esta hoja.
@@ -26,6 +27,11 @@
 10. `modules/cuenta.js` (`window.PROG`), `modules/interfaz.js` (traducción de la «cáscara» por nodos de texto) y
    `modules/bombillo.js`.
 11. `js/scorm.js` — puente con el LMS; si no encuentra la API, no hace nada. Guarda también lengua y subestado.
+
+## Páginas a pantalla completa
+`modules/portada.js` registra `portada`, `cuentos` y `juegos`. Al abrirlas, `<html>` recibe la clase `en-foco`, que oculta
+la barra lateral y la cabecera (`css/foco.css`). Su estado viaja en el subestado del historial
+(`n:A2`, `c:de-faust`, `j:quiz`…) y `modules/rutas.js` lo refleja en la dirección.
 
 ## Añadir una sección nueva
 Tomar `modules/oesterreich.js` como plantilla:
@@ -50,3 +56,9 @@ El historial (atrás/adelante) y «Recientes» se alimentan de `histPush({go, ni
 Un elemento de `NAV` con `sub` (p. ej. `{t:'Fonética', go:'lnarea', sub:'a:fonetica'}`) se dibuja con
 `data-sub`; al pulsarlo se llama a `xGo(go, sub)`, que aplica `SUBSET[go](sub)`, anota el historial y abre la
 página. Para restaurar desde el historial, el módulo registra `HSUB[go]`.
+
+## Iconos
+
+`js/iconos.js` contiene todos los dibujos (24 × 24). Para añadir uno: una entrada en `I`, su tinte en `TONO` y, si es de una
+página del menú, su clave en `MINI` (`js/app.js`) o en `ic:` del propio menú. `IGUAL` reúne los nombres que comparten dibujo.
+En HTML fijo basta `<svg viewBox="0 0 24 24" data-ic="clave"></svg>`.

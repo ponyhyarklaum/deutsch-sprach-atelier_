@@ -21,7 +21,6 @@ const col=k=>NIV[NIVI[k]].c;
 const CS={niv:'A1',abierto:{gram:true}};
 Object.assign(PAGES,{cursos:['Cursos','cu','curso'],curso:['Curso','cu','curso']});
 SECS.push('curso');
-Object.assign(IC,{cursos:'<path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.5v5c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-5"/><path d="M21 6.5V12"/>'});
 Object.assign(MINI,{cursos:'cursos',curso:'cursos'});
 SUBSET.curso=s=>{ CS.niv=s.slice(2); };
 HSUB.curso=s=>{ SUBSET.curso(s); render('curso'); };
@@ -103,12 +102,7 @@ function avance(l,k){ const H=hitos(l,k); const t=H.reduce((a,h)=>a+h[3],0), d=H
 const nombreNivel=k=>NIV[NIVI[k]].n;
 
 /* ---------- vistas ---------- */
-const ico={
- reloj:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',libro:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
- ritmo:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',lupa:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
- cert:'<circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7"/>',monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m10 8 4 2-4 2z"/>',
- ok:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',pluma:'<path d="M4 20 14 10M14 10l4-6 2 2-6 4M4 20l3-1"/>'};
-const svg=k=>'<svg viewBox="0 0 24 24">'+ico[k]+'</svg>';
+const svg=k=>'<svg viewBox="0 0 24 24">'+IC[k]+'</svg>';
 function miga(items){ return '<nav class="cu-crumb" aria-label="Ruta">'+items.map((x,i)=>i<items.length-1?'<button data-cgo="'+x[1]+'">'+esc(x[0])+'</button><span>›</span>':'<b>'+esc(x[0])+'</b>').join('')+'</nav>'; }
 
 function vCursos(){
@@ -117,7 +111,7 @@ function vCursos(){
    +'<header class="cu-head"><h1 class="cu-h1">Cursos de '+NOM[l].toLowerCase()+'</h1>'
    +'<p class="cu-lead">Seis cursos en progresión lineal, del primer contacto con la lengua al dominio. Cada curso tiene su ficha técnica: requisitos y horas, temario, criterios del examen oficial y condiciones para darlo por aprobado.</p></header>'
    +'<div class="cu-cat">'+LV.map(k=>{ const a=avance(l,k), U=unidades(l,k), c=CERT[l][k];
-     return '<button class="cu-card" data-cn="'+k+'" style="--sc:'+col(k)+'"><div class="cu-band"><span class="cu-k">'+k+'</span>'+(a.todos?'<span class="cu-done">Completado</span>':'')+'</div>'
+     return '<button class="cu-card" data-cn="'+k+'" style="--sc:'+col(k)+'"><div class="cu-band" style="'+RECORTES.tapa(k)+'"><span class="cu-k">'+k+'</span>'+(a.todos?'<span class="cu-done">Completado</span>':'')+'</div>'
       +'<div class="cu-body"><b>'+NOM[l]+' '+k+' · '+nombreNivel(k)+'</b><p>'+esc(can(l,k))+'</p>'
       +'<ul class="cu-meta"><li>'+svg('reloj')+fh(horasNivel(l,k))+' acumuladas</li><li>'+svg('libro')+U.length+' unidades</li><li>'+svg('cert')+esc(c.n)+'</li></ul>'
       +'<div class="cu-prog"><i style="width:'+a.pct+'%"></i></div><span class="cu-pct">'+a.pct+' % completado</span></div></button>'; }).join('')+'</div>'
@@ -147,7 +141,7 @@ function vCurso(){
     prog+=mod('rec','Módulo '+(m++)+' · Recursos y evaluación','oficiales',it('data-cx="xnivel"','Itinerario detallado del nivel','destrezas, recursos y certificado',false)+it('data-cx="xexam"','Prueba de nivel orientativa','24 preguntas',false)+it('data-cx="xvid"','Vídeo y audio oficiales','por nivel',false));
   }
   const side='<aside class="cu-side"><div class="cu-sc">'
-   +'<div class="cu-badge" style="--sc:'+col(k)+'"><span>'+k+'</span><em>'+NAT[l]+'</em></div>'
+   +'<div class="cu-badge" style="--sc:'+col(k)+';'+RECORTES.tapa(k)+'"><span>'+k+'</span><em>'+NAT[l]+'</em></div>'
    +'<div class="cu-ring" style="--p:'+a.pct+'"><b>'+a.pct+' %</b><span>'+(a.todos?'nivel aprobado':'completado')+'</span></div>'
    +'<button class="btn pri cu-cta" id="cuGo">'+(a.pct?'Continuar':'Empezar el curso')+'</button>'
    +(sig?'<p class="cu-next">Siguiente: <b>'+esc(sig.t)+'</b></p>':'')

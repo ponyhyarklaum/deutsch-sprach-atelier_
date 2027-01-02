@@ -34,7 +34,7 @@ function monta(){
   document.body.appendChild(dlg);
   dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
 }
-function hablar(l,t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang=VOZ[l]; u.rate=.9; speechSynthesis.speak(u); }catch(e){} }
+function hablar(l,t){ VOZ.di(t,l,{vel:.9}); }
 function abre(){
   const l=IDIOMAS.get(), P=pool(l); if(!P.length) return;
   if(!dlg) monta();

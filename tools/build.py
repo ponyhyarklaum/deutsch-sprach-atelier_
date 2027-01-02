@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Compila Deutsch · Atelier en un único HTML autónomo y en un paquete SCORM 1.2.
+"""Compila Deutsch · Atelier en un sitio web y en un paquete SCORM 1.2.
 
 Uso:
-    python tools/build.py            # genera dist/
-    python tools/build.py --check    # además valida el manifiesto y la sintaxis JS (requiere Node)
+    python tools/build.py                  # genera dist/
+    python tools/build.py --check          # además valida el manifiesto, la sintaxis JS y los contenidos (requiere Node)
+    python tools/build.py --scorm-audio    # incluye la narración en el SCORM (pesa unos 45 MB más)
+
+Salidas:
+    dist/web/                         sitio completo: index.html ligero + css/ y js/ en un archivo cada uno
+                                      (con huella en el nombre: se guardan en caché) + media/ + biblioteca/
+    dist/deutsch-atelier-web.zip      lo mismo, comprimido para subirlo a un alojamiento
+    dist/deutsch-atelier.html         la aplicación en un solo archivo (sin narración: usa la voz del dispositivo)
+    dist/deutsch-atelier-scorm12.zip  paquete para Moodle
 
 Solo usa la biblioteca estándar de Python 3.8+.
 """
-import os, base64, mimetypes, re, sys, zipfile, shutil, subprocess
+import os, base64, hashlib, mimetypes, re, sys, zipfile, shutil, subprocess
 from pathlib import Path
 from xml.dom import minidom
 
@@ -17,6 +25,8 @@ DIST = ROOT / "dist"
 HTML_OUT = DIST / "deutsch-atelier.html"
 SCORM_DIR = DIST / "scorm"
 SCORM_ZIP = DIST / "deutsch-atelier-scorm12.zip"
+WEB_DIR = DIST / "web"
+WEB_ZIP = DIST / "deutsch-atelier-web.zip"
 MIME = {".woff2": "font/woff2", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".webp": "image/webp"}
 
 def data_uri(path: Path) -> str:
@@ -60,18 +70,49 @@ def min_css(css: str) -> str:
     return css.strip()
 
 def inline_scripts(html: str) -> str:
-    return re.sub(r'<script src="([^"]+)"( data-web)?></script>',
+    return re.sub(r'<script src="([^"]+)"( data-web)?(?: defer)?></script>',
                   lambda m: "<script>\n%s\n</script>" % min_js((ROOT / m.group(1)).read_text(encoding="utf-8"), m.group(1)).replace("</script", "<\\/script"), html)
 
+def pagina_web(html: str) -> str:
+    """Versión web: una hoja y un script con huella, para que la página pinte antes y el navegador los guarde en caché."""
+    css = "\n".join(min_css((ROOT / f).read_text(encoding="utf-8")) for f in re.findall(r'<link rel="stylesheet" href="([^"]+)">', html))
+    js = "\n;".join(min_js((ROOT / f).read_text(encoding="utf-8"), f) for f in re.findall(r'<script src="([^"]+)"[^>]*></script>', html))
+    def guarda(carpeta, texto, ext):
+        f = "%s/atelier-%s.%s" % (carpeta, hashlib.sha256(texto.encode()).hexdigest()[:10], ext)
+        (WEB_DIR / carpeta).mkdir(exist_ok=True)
+        (WEB_DIR / f).write_text(texto, encoding="utf-8")
+        return f
+    fc, fj = guarda("css", css, "css"), guarda("js", js, "js")
+    html = re.sub(r'<link rel="stylesheet" href="[^"]+">\n?', "", html)
+    html = re.sub(r'<script src="[^"]+"[^>]*></script>\n?', "", html)
+    return html.replace("</head>", '<link rel="stylesheet" href="%s">\n<script src="%s" defer></script>\n</head>' % (fc, fj))
+
+def copia_biblioteca(dest: Path, partes) -> None:
+    for x in partes:
+        src = ROOT / "biblioteca" / x
+        if src.exists():
+            shutil.copytree(src, dest / "biblioteca" / x)
+    # la página de «Alicia» usa las tipografías del proyecto
+    (dest / "css").mkdir(exist_ok=True)
+    shutil.copy(ROOT / "css" / "fonts.css", dest / "css" / "fonts.css")
+    shutil.copytree(ROOT / "media" / "fonts", dest / "media" / "fonts")
+
+def comprime(carpeta: Path, salida: Path) -> None:
+    ya = {".mp3", ".webp", ".woff2", ".pdf"}
+    with zipfile.ZipFile(salida, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        # el manifiesto, si existe, debe quedar en la raíz del zip y en primer lugar
+        for f in sorted((f for f in carpeta.rglob("*") if f.is_file()), key=lambda f: (f.name != "imsmanifest.xml", str(f))):
+            z.write(f, f.relative_to(carpeta).as_posix(), compress_type=zipfile.ZIP_STORED if f.suffix in ya else zipfile.ZIP_DEFLATED)
+
 def build() -> None:
-    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    html = fuente = (ROOT / "index.html").read_text(encoding="utf-8")
     # hojas de estilo
     html = re.sub(r'<link rel="stylesheet" href="([^"]+)">',
                   lambda m: "<style>\n%s\n</style>" % inline_css(m.group(1)), html)
     # imágenes (src / href a media/)
     html = re.sub(r'(src|href)="(media/[^"]+)"', lambda m: '%s="%s"' % (m.group(1), data_uri(ROOT / m.group(2))), html)
     # el paquete SCORM no lleva los scripts marcados como data-web (publicidad)
-    html_scorm = re.sub(r'<script src="[^"]+" data-web></script>\n?', "", html)
+    html_scorm = re.sub(r'<script src="[^"]+" data-web(?: defer)?></script>\n?', "", html)
     html = inline_scripts(html)
     html_scorm = inline_scripts(html_scorm)
     for h in (html, html_scorm):
@@ -83,22 +124,32 @@ def build() -> None:
     SCORM_DIR.mkdir(parents=True)
     HTML_OUT.write_text(html, encoding="utf-8")
     (SCORM_DIR / "index.html").write_text(html_scorm, encoding="utf-8")
-    shutil.copy(ROOT / "scorm" / "imsmanifest.xml", SCORM_DIR / "imsmanifest.xml")
-    with zipfile.ZipFile(SCORM_ZIP, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        # el manifiesto debe quedar en la raíz del zip
-        z.write(SCORM_DIR / "imsmanifest.xml", "imsmanifest.xml")
-        z.write(SCORM_DIR / "index.html", "index.html")
+    # la biblioteca viaja en archivos aparte: el navegador solo descarga lo que se abre
+    audio = "--scorm-audio" in sys.argv
+    copia_biblioteca(SCORM_DIR, ["alice", "recortes"] + (["audio"] if audio else []))
+    WEB_DIR.mkdir()
+    (WEB_DIR / "index.html").write_text(pagina_web(fuente), encoding="utf-8")
+    copia_biblioteca(WEB_DIR, ["alice", "recortes", "audio", "pdf"])
+    shutil.copytree(ROOT / "media", WEB_DIR / "media", dirs_exist_ok=True)
+    # manifiesto SCORM con la lista completa de archivos (algunos LMS solo copian los declarados)
+    man = (ROOT / "scorm" / "imsmanifest.xml").read_text(encoding="utf-8")
+    extra = "".join('\n      <file href="%s"/>' % f.relative_to(SCORM_DIR).as_posix() for f in sorted(SCORM_DIR.rglob("*")) if f.is_file() and f != SCORM_DIR / "index.html")
+    (SCORM_DIR / "imsmanifest.xml").write_text(man.replace('<file href="index.html"/>', '<file href="index.html"/>' + extra), encoding="utf-8")
+    comprime(SCORM_DIR, SCORM_ZIP)
+    comprime(WEB_DIR, WEB_ZIP)
     print("✓ %s  (%.2f MB)%s" % (HTML_OUT.relative_to(ROOT), HTML_OUT.stat().st_size / 1e6, " · minificado" if TERSER else " · sin minificar (instale terser)"))
-    print("✓ %s  (%.2f MB)" % (SCORM_ZIP.relative_to(ROOT), SCORM_ZIP.stat().st_size / 1e6))
+    for z in (SCORM_ZIP, WEB_ZIP):
+        print("✓ %s  (%.2f MB)" % (z.relative_to(ROOT), z.stat().st_size / 1e6))
 
 def check() -> None:
     minidom.parse(str(ROOT / "scorm" / "imsmanifest.xml"))
     print("✓ imsmanifest.xml bien formado")
     if shutil.which("node"):
-        files = sorted(ROOT.glob("data/*.js")) + [ROOT / "js/app.js", ROOT / "js/performance.js"] + sorted(ROOT.glob("modules/*.js")) + [ROOT / "js/scorm.js"]
+        files = sorted(p for d in ("data", "js", "modules") for p in ROOT.glob(d + "/**/*.js"))
         for f in files:
             subprocess.run(["node", "--check", str(f)], check=True)
         print("✓ sintaxis JS correcta (%d archivos)" % len(files))
+        subprocess.run(["node", str(ROOT / "tools" / "validar.js")], check=True)
     else:
         print("· Node no está instalado: se omite la comprobación de sintaxis")
 
